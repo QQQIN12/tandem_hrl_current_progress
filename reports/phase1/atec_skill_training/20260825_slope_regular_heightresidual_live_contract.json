@@ -1,0 +1,41 @@
+{
+  "schema": "tandem.task_a.slope_regular_heightresidual_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243HeightResidualSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+  "passed": true,
+  "policy_shape": [
+    64,
+    243
+  ],
+  "critic_shape": [
+    64,
+    243
+  ],
+  "action_dim": 16,
+  "initialization": {
+    "first53_max_error": 0.0,
+    "appended190_max_abs": 0.0,
+    "other_actor_max_error": 0.0
+  },
+  "optimizer": {
+    "trainable_input_columns": [
+      53,
+      242
+    ],
+    "trainable_input_column_count": 190,
+    "legacy_column_gradient_max_abs": 0.0,
+    "appended_column_gradient_l1": 818363.5,
+    "other_actor_frozen": true,
+    "noise_frozen": true,
+    "critic_trainable": true,
+    "anchor_kl_coef": 0.05
+  },
+  "terrain_subterrains": [
+    "slope_regular"
+  ],
+  "asset_or_physics_changed": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "accepted": false,
+  "interpretation_limit": "Initialization and optimizer partition only; no training or behavior claim."
+}

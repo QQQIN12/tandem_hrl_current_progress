@@ -1,0 +1,150 @@
+{
+  "schema": "tandem.task_a.slope_regular_peakrisk_train5_decision.v1",
+  "date": "2026-08-25",
+  "source_baseline": {
+    "checkpoint": "height-feedback-only residual model_10.pt",
+    "pass": 116,
+    "total": 132,
+    "termination_failures": 0,
+    "wheel_p99_max_radps": 10.2032
+  },
+  "fixed_screen": {
+    "model0": "12/12 safe, wheel p99 max 7.9515",
+    "model2": "12/12 safe, wheel p99 max 8.0271",
+    "model4": "12/12 safe, wheel p99 max 8.5030"
+  },
+  "perturbed_screen": {
+    "0": {
+      "checkpoint": "model_0.pt",
+      "sources": [
+        {
+          "terrain_seed": 5,
+          "reset_seed": 42,
+          "rows": 48
+        },
+        {
+          "terrain_seed": 6,
+          "reset_seed": 43,
+          "rows": 44
+        },
+        {
+          "terrain_seed": 7,
+          "reset_seed": 44,
+          "rows": 40
+        }
+      ],
+      "total": 132,
+      "pass": 117,
+      "safe_pass": 117,
+      "termination_failures": 0,
+      "wheel_p99_max_radps": 13.228888511657715,
+      "max_lateral_m": 0.772613525390625,
+      "max_yaw_rad": 0.9374896883964539,
+      "max_tilt_rad": 0.8330087065696716,
+      "failure_reasons_overlapping": {
+        "termination": 0,
+        "incomplete": 0,
+        "progress_below_1m": 0,
+        "mean_vx_below_0p08": 0,
+        "lateral_over_1m": 0,
+        "yaw_over_0p60": 2,
+        "tilt_over_0p60": 15,
+        "wheel_p99_over_12": 1
+      },
+      "failed_peak_tilt_time_s_median": 7.62,
+      "failed_peak_tilt_progress_m_median": 3.503589630126953,
+      "failed_final_tilt_rad_median": 0.07097729295492172,
+      "accepted": false
+    },
+    "2": {
+      "checkpoint": "model_2.pt",
+      "sources": [
+        {
+          "terrain_seed": 5,
+          "reset_seed": 42,
+          "rows": 48
+        },
+        {
+          "terrain_seed": 6,
+          "reset_seed": 43,
+          "rows": 44
+        },
+        {
+          "terrain_seed": 7,
+          "reset_seed": 44,
+          "rows": 40
+        }
+      ],
+      "total": 132,
+      "pass": 115,
+      "safe_pass": 115,
+      "termination_failures": 0,
+      "wheel_p99_max_radps": 13.912980079650879,
+      "max_lateral_m": 0.6993122100830078,
+      "max_yaw_rad": 1.0492874383926392,
+      "max_tilt_rad": 0.923342764377594,
+      "failure_reasons_overlapping": {
+        "termination": 0,
+        "incomplete": 0,
+        "progress_below_1m": 0,
+        "mean_vx_below_0p08": 0,
+        "lateral_over_1m": 0,
+        "yaw_over_0p60": 3,
+        "tilt_over_0p60": 17,
+        "wheel_p99_over_12": 1
+      },
+      "failed_peak_tilt_time_s_median": 8.18,
+      "failed_peak_tilt_progress_m_median": 3.8554086685180664,
+      "failed_final_tilt_rad_median": 0.0693526640534401,
+      "accepted": false
+    },
+    "4": {
+      "checkpoint": "model_4.pt",
+      "sources": [
+        {
+          "terrain_seed": 5,
+          "reset_seed": 42,
+          "rows": 48
+        },
+        {
+          "terrain_seed": 6,
+          "reset_seed": 43,
+          "rows": 44
+        },
+        {
+          "terrain_seed": 7,
+          "reset_seed": 44,
+          "rows": 40
+        }
+      ],
+      "total": 132,
+      "pass": 116,
+      "safe_pass": 116,
+      "termination_failures": 1,
+      "wheel_p99_max_radps": 10.39991283416748,
+      "max_lateral_m": 0.714630126953125,
+      "max_yaw_rad": 0.7640626430511475,
+      "max_tilt_rad": 0.9944433569908142,
+      "failure_reasons_overlapping": {
+        "termination": 1,
+        "incomplete": 1,
+        "progress_below_1m": 0,
+        "mean_vx_below_0p08": 0,
+        "lateral_over_1m": 0,
+        "yaw_over_0p60": 2,
+        "tilt_over_0p60": 16,
+        "wheel_p99_over_12": 0
+      },
+      "failed_peak_tilt_time_s_median": 8.19,
+      "failed_peak_tilt_progress_m_median": 3.755421757698059,
+      "failed_final_tilt_rad_median": 0.04397144541144371,
+      "accepted": false
+    }
+  },
+  "accepted_checkpoint": null,
+  "decision": "reject all checkpoints and do not extend or retune this thresholded peak-risk branch",
+  "reason": "model0 gained only one behavior pass but violated wheel safety; model2 regressed behavior and wheel safety; model4 matched source behavior but introduced a termination failure",
+  "asset_or_physics_changed": false,
+  "terrain_label_or_scripted_fsm": false,
+  "skill_accepted": false
+}

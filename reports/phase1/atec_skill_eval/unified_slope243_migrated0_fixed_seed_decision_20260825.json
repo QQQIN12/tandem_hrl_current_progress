@@ -1,0 +1,49 @@
+{
+  "schema": "tandem.task_a.unified_slope243_fixed_seed_decision.v1",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope243/2026-08-25_zeroupdate_migration_from_legacy99/model_migrated0.pt",
+  "source_learned_updates_after_migration": 0,
+  "contract_proof_passed": true,
+  "fixed_seed_behavior": {
+    "independent_terrain_columns": 20,
+    "duplicated_env_rollouts_per_column_in_gate": 4,
+    "behavior_pass": 80,
+    "total_rollouts": 80,
+    "failures": 0,
+    "max_lateral_m": 0.36618614196777344,
+    "max_yaw_rad": 0.23014050722122192,
+    "max_tilt_rad": 0.5272821187973022
+  },
+  "corrected_family_assignment": {
+    "basis": "IsaacLab_TerrainGenerator_random_choice_replay_with_seed5_and_interleaved_difficulty_draw",
+    "slope_down_columns": [2, 3, 4, 6, 8, 13, 17, 19],
+    "slope_regular_columns": [0, 1, 5, 7, 9, 10, 11, 12, 14, 15, 16, 18],
+    "supersedes_incorrect_contiguous_half_family_labels_in_raw_gate_reports": true
+  },
+  "wheel_action_diagnosis": {
+    "slope_regular": {
+      "independent_columns": 12,
+      "behavior_pass": 12,
+      "wheel_safety_pass_p99_le_12_radps": 12,
+      "actual_wheel_p99_range_radps": [7.799074172973633, 7.9752044677734375],
+      "raw_actor_p99_range": [1.6233481168746948, 1.734578251838684],
+      "processed_command_p99_range_radps": [8.116740226745605, 8.672891616821289]
+    },
+    "slope_down": {
+      "independent_columns": 8,
+      "behavior_pass": 8,
+      "wheel_safety_pass_p99_le_12_radps": 0,
+      "actual_wheel_p99_range_radps": [15.7155179977417, 16.950849533081055],
+      "raw_actor_p99_range": [2.9181149005889893, 2.9951860904693604],
+      "processed_command_p99_range_radps": [14.590574264526367, 14.975930213928223],
+      "applied_torque_p99_max_nm": 20.0,
+      "mechanism": "actor_commanded_not_passive_downhill_spin"
+    }
+  },
+  "decision": {
+    "combined_bidirectional_slope_skill_accepted": false,
+    "slope_regular_candidate_fixed_seed_gate": "passed_but_not_yet_multiseed_or_perturbation_accepted",
+    "slope_down_candidate": "rejected_on_wheel_safety",
+    "start_generic_wheel_reward_training": false,
+    "next": "evaluate_slope_regular_candidate_under_independent_reset_perturbations_and_multiple_geometry_seeds; design a separately scoped learned downhill skill only after preserving the safe regular candidate"
+  }
+}

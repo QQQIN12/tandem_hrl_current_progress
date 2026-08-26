@@ -1,0 +1,27 @@
+generated_at: "2026-08-18T23:00:54+08:00"
+hash_policy: "No manual SHA256 or MD5 verification"
+artifacts:
+  - path: source/quadruped_arm/quadruped_arm/robots/assets/quadruped_arm_V3_tandem_inertia.usd
+    role: current_tandem_usd
+    status: full_file_present
+    size_bytes: 70049630
+  - path: logs/rsl_rl/maniploco/2026-08-18_09-08-24_wheel_only_signfix_gain8_damp6_teacher_model100/model_25.pt
+    role: stable_lower_teacher_checkpoint
+    status: full_file_present
+    size_bytes: 6231167
+  - path: checkpoints/TANDEM_HRL/model_1023.pt
+    role: tandem_hrl_checkpoint
+    status: full_file_present
+    size_bytes: 20270778
+  - path: reproduction_results/p0_smoke_base_summary.csv
+    role: p0_aggregate
+    status: generated
+  - path: reproduction_results/p0_smoke_base_per_env.csv
+    role: p0_per_env
+    status: generated
+  - path: reproduction_results/p0_smoke_base_steps.csv
+    role: p0_trace
+    status: generated
+  - path: reports/phase0/HRL-EVENT-SPOTCHECK.log
+    role: hrl_event_contract_spotcheck
+    status: generated

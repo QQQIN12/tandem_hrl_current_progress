@@ -1,0 +1,24 @@
+{
+  "schema": "tandem.task_a.unified_slope_regular243_recovery_train.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243Skill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 15,
+  "save_interval": 5,
+  "terrain_family": "slope_regular_only",
+  "pid": 1603649,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_unified_slope_regular243_recovery_from_legacy99_15_env2048_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_unified_slope_regular243_recovery_from_legacy99_15_env2048_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243/2026-08-25_03-57-41_20260825_unified_slope_regular243_recovery_from_legacy99_15_env2048_seed42",
+  "checkpoints": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243/2026-08-25_03-57-41_20260825_unified_slope_regular243_recovery_from_legacy99_15_env2048_seed42/model_0.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243/2026-08-25_03-57-41_20260825_unified_slope_regular243_recovery_from_legacy99_15_env2048_seed42/model_5.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243/2026-08-25_03-57-41_20260825_unified_slope_regular243_recovery_from_legacy99_15_env2048_seed42/model_10.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243/2026-08-25_03-57-41_20260825_unified_slope_regular243_recovery_from_legacy99_15_env2048_seed42/model_14.pt"
+  ],
+  "passed": true,
+  "accepted": false,
+  "interpretation_limit": "Training completion does not qualify a Skill; fixed-seed and perturbation gates remain required."
+}

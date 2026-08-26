@@ -1,0 +1,150 @@
+{
+  "created_utc": "2026-08-24T10:47:59.663906+00:00",
+  "scope": {
+    "seed": 42,
+    "num_levels": 13,
+    "envs_per_level": 20,
+    "steps": 500,
+    "domain_randomization": false
+  },
+  "facts": {
+    "policy_contract": "243D canonical53 + body linear velocity3 + 17x11 height scan187 to 16D leg-wheel action",
+    "route_observability": "actor has no explicit route lateral offset or absolute route heading; global post-lift route reward alone is partially unobservable on a wide platform",
+    "cross14_status": "best aggregate acquisition candidate in this branch, not accepted Skill",
+    "continuous_adapter_status": "rejected; frozen-policy dense13 collapsed to 13/234/13 and fixed4 to 7/70/3",
+    "postlift_adapter_status": "rejected; frozen-policy dense13 collapsed to 38/168/54",
+    "postlift_adapter_training_status": "rejected; all four trained checkpoints remained catastrophic on dense13; fixed4 was not run after primary dense13 gate failed"
+  },
+  "summaries": {
+    "source_cross14": {
+      "report": "unified_traverse_postliftcrosstrack_candidate14_dense13_fullcolumns_seed42.json",
+      "dense13_counts": {
+        "success": 162,
+        "failure": 23,
+        "unfinished": 75
+      },
+      "tail_7_12_counts": {
+        "success": 24,
+        "failure": 22,
+        "unfinished": 74
+      },
+      "tail_median_max_lateral_m": 1.2509651184082031,
+      "tail_median_max_abs_yaw_rad": 0.5590334236621857,
+      "tail_median_max_tilt_norm": 0.581110268831253
+    },
+    "frozen_continuous_adapter": {
+      "report": "unified_traverse_routecommand_frozen_crosstrack14_dense13_fullcolumns_seed42.json",
+      "dense13_counts": {
+        "success": 13,
+        "failure": 234,
+        "unfinished": 13
+      },
+      "tail_7_12_counts": {
+        "success": 1,
+        "failure": 106,
+        "unfinished": 13
+      },
+      "tail_median_max_lateral_m": 0.27323436737060547,
+      "tail_median_max_abs_yaw_rad": 0.25312554836273193,
+      "tail_median_max_tilt_norm": 0.39975452423095703
+    },
+    "frozen_postlift_adapter": {
+      "report": "unified_traverse_postliftroutecommand_frozen_crosstrack14_dense13_fullcolumns_seed42.json",
+      "dense13_counts": {
+        "success": 38,
+        "failure": 168,
+        "unfinished": 54
+      },
+      "tail_7_12_counts": {
+        "success": 7,
+        "failure": 62,
+        "unfinished": 51
+      },
+      "tail_median_max_lateral_m": 1.081742286682129,
+      "tail_median_max_abs_yaw_rad": 0.5822010636329651,
+      "tail_median_max_tilt_norm": 0.5960021317005157
+    },
+    "trained0": {
+      "report": "unified_traverse_postliftroutecmd_candidate0_dense13_fullcolumns_seed42.json",
+      "dense13_counts": {
+        "success": 31,
+        "failure": 168,
+        "unfinished": 61
+      },
+      "tail_7_12_counts": {
+        "success": 6,
+        "failure": 58,
+        "unfinished": 56
+      },
+      "tail_median_max_lateral_m": 1.0956916809082031,
+      "tail_median_max_abs_yaw_rad": 0.723211944103241,
+      "tail_median_max_tilt_norm": 0.5999836921691895
+    },
+    "trained5": {
+      "report": "unified_traverse_postliftroutecmd_candidate5_dense13_fullcolumns_seed42.json",
+      "dense13_counts": {
+        "success": 36,
+        "failure": 164,
+        "unfinished": 60
+      },
+      "tail_7_12_counts": {
+        "success": 4,
+        "failure": 62,
+        "unfinished": 54
+      },
+      "tail_median_max_lateral_m": 1.107686996459961,
+      "tail_median_max_abs_yaw_rad": 0.6501096189022064,
+      "tail_median_max_tilt_norm": 0.6114955246448517
+    },
+    "trained10": {
+      "report": "unified_traverse_postliftroutecmd_candidate10_dense13_fullcolumns_seed42.json",
+      "dense13_counts": {
+        "success": 33,
+        "failure": 162,
+        "unfinished": 65
+      },
+      "tail_7_12_counts": {
+        "success": 4,
+        "failure": 55,
+        "unfinished": 61
+      },
+      "tail_median_max_lateral_m": 1.145101547241211,
+      "tail_median_max_abs_yaw_rad": 0.7267012298107147,
+      "tail_median_max_tilt_norm": 0.6133861839771271
+    },
+    "trained14": {
+      "report": "unified_traverse_postliftroutecmd_candidate14_dense13_fullcolumns_seed42.json",
+      "dense13_counts": {
+        "success": 27,
+        "failure": 170,
+        "unfinished": 63
+      },
+      "tail_7_12_counts": {
+        "success": 3,
+        "failure": 60,
+        "unfinished": 57
+      },
+      "tail_median_max_lateral_m": 1.1972994804382324,
+      "tail_median_max_abs_yaw_rad": 0.7270483672618866,
+      "tail_median_max_tilt_norm": 0.6170536577701569
+    }
+  },
+  "decision": {
+    "accepted_into_skill_library": false,
+    "next_training_source": "none from the route-command branch",
+    "retain_for_regression": [
+      "source_cross14",
+      "stable10",
+      "stable15",
+      "stable19",
+      "source25"
+    ],
+    "do_not_repeat": [
+      "global continuous route-command frozen probe at gains 0.35/0.80/max0.60",
+      "post-lift route-command frozen probe at gains 0.15/0.40/max0.18",
+      "15-iteration post-lift route-command fine-tune from cross14"
+    ],
+    "rationale": "Success, contact safety, lateral recovery, and yaw recovery did not improve jointly. Collision reductions in the reward-only branch were partly converted to unfinished outcomes, while command-adapter branches caused broad illegal contacts."
+  },
+  "next_evidence_step": "Audit existing learned left/right turn checkpoints and their 53D contracts before designing a 243D symmetric yaw-command curriculum; do not change physics, lift reward, or success gate."
+}

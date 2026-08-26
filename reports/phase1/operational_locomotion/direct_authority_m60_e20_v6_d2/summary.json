@@ -1,0 +1,65 @@
+{
+  "gate": "20-D SupportWBC direct executor probe",
+  "counts_as_final_hrl_evaluation": false,
+  "magnitude": 60.0,
+  "settle_steps": 35,
+  "motion_steps": 100,
+  "ramp_steps": 30,
+  "wheel_damping": 2.0,
+  "wheel_effort_limit": 20.0,
+  "wheel_velocity_limit": 6.0,
+  "patterns": [
+    {
+      "pattern": "ideal_yaw",
+      "wheel_FL_FR_RL_RR": [
+        -1.0,
+        1.0,
+        1.0,
+        -1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_body_vx_mps": 0.02479429729282856,
+      "mean_body_vy_mps": -0.011940034106373787,
+      "mean_body_wz_radps": -0.028637155890464783,
+      "world_displacement_xy_m": [
+        0.077811598777771,
+        -0.04129713773727417
+      ],
+      "max_tilt_rad": 0.061469778418540955,
+      "min_base_height_m": 0.5188366174697876,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.11553311347961426
+    },
+    {
+      "pattern": "reverse_yaw",
+      "wheel_FL_FR_RL_RR": [
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_body_vx_mps": 0.009152094833552837,
+      "mean_body_vy_mps": 0.009805681183934212,
+      "mean_body_wz_radps": 0.03282766416668892,
+      "world_displacement_xy_m": [
+        0.02652561664581299,
+        0.030002593994140625
+      ],
+      "max_tilt_rad": 0.062757708132267,
+      "min_base_height_m": 0.5193284749984741,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.11602477729320526
+    }
+  ]
+}

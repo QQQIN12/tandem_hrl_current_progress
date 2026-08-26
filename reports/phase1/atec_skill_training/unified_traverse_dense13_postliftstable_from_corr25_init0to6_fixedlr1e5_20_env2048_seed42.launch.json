@@ -1,0 +1,22 @@
+{
+  "name": "unified_traverse_dense13_postliftstable_from_corr25_init0to6_fixedlr1e5_20_env2048_seed42",
+  "started_at": "2026-08-24T17:53:01.497327+08:00",
+  "pid": 1293939,
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedTraverseDensePostLiftStabilityTailRiserSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_official_riser/2026-08-24_15-58-38_unified_traverse_dense13_liftcorridor_from_lift39_init0to6_fixedlr1e5_30_env2048_seed42/model_25.pt",
+  "num_envs": 2048,
+  "max_iterations": 20,
+  "save_interval": 5,
+  "seed": 42,
+  "learning_rate": 1e-05,
+  "schedule": "fixed",
+  "domain_randomization": false,
+  "pid_path": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/unified_traverse_dense13_postliftstable_from_corr25_init0to6_fixedlr1e5_20_env2048_seed42.pid",
+  "log_path": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/unified_traverse_dense13_postliftstable_from_corr25_init0to6_fixedlr1e5_20_env2048_seed42.log",
+  "exit_path": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/unified_traverse_dense13_postliftstable_from_corr25_init0to6_fixedlr1e5_20_env2048_seed42.exit",
+  "accepted": false,
+  "required_gates": [
+    "fixed4_fullcolumns_seed42",
+    "dense13_fullcolumns_seed42"
+  ]
+}

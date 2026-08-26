@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "test_kind": "stationary_grasp_action_and_negative_event_contract",
+  "seed": 42,
+  "num_envs": 2,
+  "steps": 120,
+  "action_dim": 7,
+  "policy_action_layout": [
+    "arm_joint_target_6",
+    "gripper_closure_1"
+  ],
+  "base_policy_action_dim": 0,
+  "base_command_abs_max": 0.0,
+  "wheel_target_abs_max": 0.0,
+  "actual_wheel_speed_abs_max_radps": 5.022603988647461,
+  "max_base_tilt_rad": 0.09600473195314407,
+  "min_base_height_m": 0.4464811682701111,
+  "max_base_xy_drift_m": 0.034219447523355484,
+  "negative_secure_count": 0,
+  "negative_lift_count": 0,
+  "physics_parameter_sweep": false
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "tandem.task_a.slope_regular_peakrisk_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243PeakRiskSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42/model_10.pt",
+  "passed": true,
+  "policy_shape": [
+    64,
+    243
+  ],
+  "critic_shape": [
+    64,
+    243
+  ],
+  "action_dim": 16,
+  "source_actor_max_error": 0.0,
+  "optimizer": {
+    "trainable_input_columns": [
+      53,
+      242
+    ],
+    "trainable_input_column_count": 190,
+    "legacy_column_gradient_max_abs": 0.0,
+    "appended_column_gradient_l1": 815931.875,
+    "other_actor_frozen": true,
+    "noise_frozen": true,
+    "critic_trainable": true,
+    "anchor_kl_coef": 0.05
+  },
+  "rewards": {
+    "tilt_excess": {
+      "weight": -20.0,
+      "params": {
+        "threshold_rad": 0.5,
+        "maximum_rad": 1.0
+      }
+    },
+    "route_yaw_excess": {
+      "weight": -5.0,
+      "params": {
+        "threshold_rad": 0.35,
+        "maximum_rad": 1.0,
+        "cross_track_gain": 0.08,
+        "max_target_yaw": 0.3
+      }
+    }
+  },
+  "terrain_subterrains": [
+    "slope_regular"
+  ],
+  "asset_or_physics_changed": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "accepted": false,
+  "interpretation_limit": "Live initialization, optimizer, and reward contract only."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "tandem.task_a.unified_slope_regular_robustness_protocol.v1",
+  "status": "predeclared_before_robustness_evaluation",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope243/2026-08-25_zeroupdate_migration_from_legacy99/model_migrated0.pt",
+  "scope": "slope_regular_only_candidate",
+  "evaluations": [
+    {"terrain_seed": 5, "reset_seed": 42},
+    {"terrain_seed": 6, "reset_seed": 43},
+    {"terrain_seed": 7, "reset_seed": 44}
+  ],
+  "per_evaluation": {
+    "envs_per_independent_geometry_column": 4,
+    "keep_bounded_reset_perturbations": true,
+    "steps": 600,
+    "command": [0.4, 0.0, 0.0]
+  },
+  "acceptance_gate": {
+    "behavior_pass_required": "all_rollouts",
+    "wheel_p99_le_12_radps_required": "all_rollouts",
+    "failures_required": 0,
+    "unique_reset_signatures_per_column_required": 4,
+    "all_three_geometry_and_reset_seed_pairs_required": true
+  },
+  "interpretation_limit": "Passing qualifies only SlopeRegular as a lower Skill candidate. It does not qualify SlopeDown, combined bidirectional slope, transitions, the upper PPO, the fixed route, or Task A."
+}

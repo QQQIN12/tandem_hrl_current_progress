@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "test_kind": "learned_bounded_residual_static_place_physical_evaluation",
+  "checkpoint": "logs/rsl_rl/tandem_static_place_residual/2026-08-19_15-42-09/model_20.pt",
+  "seed": 77,
+  "num_envs": 8,
+  "steps": 760,
+  "action_dim": 7,
+  "action_abs_max": 0.3276500105857849,
+  "residual_scale": 0.08,
+  "object_pose_writes_after_reset": false,
+  "physics_parameter_sweep": false,
+  "counts_as_learned_policy_evaluation": true,
+  "place_started_count": 8,
+  "event_counts": {
+    "bilateral": 8,
+    "secure": 8,
+    "lift": 8,
+    "target_support": 3,
+    "release": 3,
+    "settled": 3,
+    "placement": 0,
+    "drop": 7
+  },
+  "event_per_env": {
+    "bilateral": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "secure": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "lift": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "target_support": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "release": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "settled": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "placement": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "drop": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  "final_xy_error_m": [
+    0.06189059093594551,
+    0.06155526638031006,
+    0.009126692079007626,
+    0.0071553559973835945,
+    0.009540203027427197,
+    0.07089152932167053,
+    0.020016545429825783,
+    0.010457637719810009
+  ],
+  "final_object_z_m": [
+    0.7689998745918274,
+    0.7689998745918274,
+    0.8135424852371216,
+    0.8434429168701172,
+    0.8682277202606201,
+    0.7689998149871826,
+    0.9020240306854248,
+    0.8673595190048218
+  ],
+  "finger_platform_collision_steps": [
+    0,
+    0,
+    18,
+    15,
+    42,
+    0,
+    0,
+    0
+  ],
+  "finger_platform_collision_max_streak": [
+    0,
+    0,
+    18,
+    15,
+    42,
+    0,
+    0,
+    0
+  ],
+  "termination_rows": 0
+}

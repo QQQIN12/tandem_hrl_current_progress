@@ -1,0 +1,20 @@
+{
+  "schema": "tandem.task_a.unified_slope_regular243_recovery_smoke.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243Skill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+  "seed": 42,
+  "num_envs": 64,
+  "max_iterations": 1,
+  "actor_observation_dim": 243,
+  "critic_observation_dim": 243,
+  "action_dim": 16,
+  "terrain_family": "slope_regular_only",
+  "terrain_label_observation": false,
+  "pid": 1602727,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_unified_slope_regular243_recovery_from_legacy99_smoke1_env64_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_unified_slope_regular243_recovery_from_legacy99_smoke1_env64_seed42.exit",
+  "exit_code": 0,
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243/2026-08-25_03-56-19_20260825_unified_slope_regular243_recovery_from_legacy99_smoke1_env64_seed42/model_0.pt",
+  "passed": true,
+  "interpretation_limit": "Smoke pass proves registration, partial 53-to-243 initialization, one PPO update and checkpoint serialization only."
+}

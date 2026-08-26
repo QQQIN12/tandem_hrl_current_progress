@@ -1,0 +1,39 @@
+{
+  "schema": "tandem.task_a.route246_recovery_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceRouteRecoverySkill-v0",
+  "passed": true,
+  "policy_shape": [
+    256,
+    246
+  ],
+  "critic_shape": [
+    256,
+    243
+  ],
+  "action_shape": [
+    256,
+    16
+  ],
+  "reset_sample": {
+    "local_y_min_m": -0.5882055163383484,
+    "local_y_max_m": 0.593420147895813,
+    "yaw_min_rad": -0.24584457278251648,
+    "yaw_max_rad": 0.2482086569070816
+  },
+  "observation_errors": {
+    "lateral": 0.0,
+    "sin_yaw": 0.0,
+    "cos_yaw_minus_one": 0.0
+  },
+  "potential_checks": {
+    "reflection_error": 0.0,
+    "recovery_margin": 0.6000000238418579,
+    "heading_alignment_margin": 0.864558219909668,
+    "actual_min": 0.06180517375469208,
+    "actual_max": 2.0801165103912354
+  },
+  "runner_symmetry_cfg": null,
+  "terrain_label": false,
+  "scripted_control": false,
+  "interpretation_limit": "Contract and reset-distribution validation only; no policy-quality claim."
+}

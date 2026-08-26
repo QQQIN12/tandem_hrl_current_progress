@@ -1,0 +1,26 @@
+{
+  "schema": "tandem.task_a.hold_forward_braking_smoke.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedHoldForwardBrakingSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_lateral_recovery/2026-08-24_21-02-05_unified_hold_lateral_recovery_from_transition14_15_env2048_seed42/model_14.pt",
+  "seed": 42,
+  "num_envs": 64,
+  "max_iterations": 1,
+  "actor_observation_dim": 243,
+  "critic_observation_dim": 243,
+  "action_dim": 16,
+  "control_hz": 50,
+  "initial_forward_velocity_range_m_s": [
+    0.45,
+    0.7
+  ],
+  "asset_or_physics_changed": false,
+  "scripted_fsm": false,
+  "pid": 1486323,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_unified_hold_forward_braking_from_lateral14_smoke1_env64_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_unified_hold_forward_braking_from_lateral14_smoke1_env64_seed42.exit",
+  "exit_code": 0,
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_forward_braking/2026-08-25_00-18-38_20260825_unified_hold_forward_braking_from_lateral14_smoke1_env64_seed42/model_0.pt",
+  "passed": true,
+  "policy_quality_evidence": false,
+  "interpretation_limit": "A pass proves only registration, checkpoint resume, one PPO update and serialization."
+}

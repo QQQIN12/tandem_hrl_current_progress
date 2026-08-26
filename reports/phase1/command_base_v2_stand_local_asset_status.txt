@@ -1,0 +1,16 @@
+test=BASE_V2-zero-command-standing-after-local-asset-repair
+date=2026-08-19
+timezone=Asia/Shanghai
+task=ZYB-PhysicalSafeCommandBaseV2StudentLower-v0
+checkpoint=logs/rsl_rl/maniploco/2026-08-19_04-03-28_command_base_v2_resume100/model_99.pt
+num_envs=4
+num_steps=300
+fixed_base_command=0,0,0
+trace_all_envs=true
+timeout_s=180
+remote_status=0
+evaluator_elapsed_s=42.454
+client_observed_wall_s=67.6
+control_csv=present
+remote_asset_hits=none
+decision=standing-gate-valid; zero-command-residual-freeze-retained

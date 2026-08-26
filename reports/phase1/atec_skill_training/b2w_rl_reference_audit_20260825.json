@@ -1,0 +1,35 @@
+{
+  "schema": "tandem.task_a.external_reference_audit.v1",
+  "repository": "https://github.com/LauraMQuiros/b2w-rl",
+  "branch": "master",
+  "commit": "ad82b971bf69a84170f027035c1e2e3bf97e4ef9",
+  "audited_once_on": "2026-08-25",
+  "facts": {
+    "repository_commits_shown": 3,
+    "environment": "flat_plane_only",
+    "hierarchical_rl": false,
+    "policy_observation_dim": 40,
+    "action_dim": 16,
+    "action_semantics": "12_leg_position_plus_4_wheel_velocity",
+    "policy_hz": 50,
+    "wheel_action_scale_radps": 10.0,
+    "terrain_curriculum": false,
+    "stairs_or_slope_skill": false,
+    "readme_claimed_training_iterations": 1500,
+    "readme_claimed_mean_reward": 18.3,
+    "checkpoint_or_machine_readable_eval_in_repository_root": false
+  },
+  "useful_for_task_a": [
+    "independent_confirmation_of_joint_leg_wheel_action_learning_at_50_hz",
+    "candidate_40_dim_flat_locomotion_ablation_or_deployment_baseline",
+    "bounded_reset_velocity_and_pose_perturbation_examples"
+  ],
+  "not_adopted": {
+    "wheel_engagement_reward": "unbounded_positive_reward_proportional_to_absolute_wheel_speed_conflicts_with_measured_actor_commanded_overspeed",
+    "asset_parameters": "not_authoritative_against_ATEC2026_b2w_piper_usda",
+    "wheel_scale_10": "conflicts_with_current_official_scale5_checkpoint_contract",
+    "flat_single_policy_architecture": "does_not_supply_slope_stairs_skill_library_or_learned_upper_task_skill_termination"
+  },
+  "decision": "No direct code or asset transplant. Keep as a minimal flat-policy ablation reference; continue zero-update legacy SlopeTraversal migration before any new PPO training.",
+  "task_a_status_changed": false
+}

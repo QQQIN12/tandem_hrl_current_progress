@@ -1,0 +1,192 @@
+{
+  "schema": "tandem.task_a.rough_forward_perturbed_multiseed_screen.v1",
+  "pid": 1492546,
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/20260825_rough_forward_model14_rows2to5_perturbed_multiseed.exit",
+  "exit_code": 0,
+  "reports": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed17_env80_steps600.json",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed42_env80_steps600.json",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed123_env80_steps600.json"
+  ],
+  "all_executed": true,
+  "results": [
+    {
+      "seed": 17,
+      "summary": {
+        "checkpoint": "model_14.pt",
+        "seed": 17,
+        "steps": 600,
+        "levels": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "keep_reset_perturbations": true,
+        "pass": 65,
+        "total": 80,
+        "failures": 0,
+        "max_lateral_m": 1.543033242225647,
+        "max_yaw_rad": 0.4733197093009949,
+        "max_tilt_rad": 0.2816865146160126,
+        "wheel_p99_max_radps": 12.205318450927734,
+        "wheel_peak_radps": 40.88973617553711,
+        "per_level": {
+          "2": {
+            "family": "rough",
+            "pass": 17,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.5694580078125
+          },
+          "3": {
+            "family": "rough",
+            "pass": 19,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.329124450683594
+          },
+          "4": {
+            "family": "rough",
+            "pass": 16,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.517826080322266
+          },
+          "5": {
+            "family": "rough",
+            "pass": 13,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.246204376220703
+          }
+        },
+        "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed17_env80_steps600.csv"
+      },
+      "passed_execution": true
+    },
+    {
+      "seed": 42,
+      "summary": {
+        "checkpoint": "model_14.pt",
+        "seed": 42,
+        "steps": 600,
+        "levels": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "keep_reset_perturbations": true,
+        "pass": 69,
+        "total": 80,
+        "failures": 0,
+        "max_lateral_m": 1.8937803506851196,
+        "max_yaw_rad": 0.6762405633926392,
+        "max_tilt_rad": 0.3041881024837494,
+        "wheel_p99_max_radps": 12.688377380371094,
+        "wheel_peak_radps": 39.9820556640625,
+        "per_level": {
+          "2": {
+            "family": "rough",
+            "pass": 17,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.5161895751953125
+          },
+          "3": {
+            "family": "rough",
+            "pass": 15,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.286033630371094
+          },
+          "4": {
+            "family": "rough",
+            "pass": 18,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.335227966308594
+          },
+          "5": {
+            "family": "rough",
+            "pass": 19,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.5781402587890625
+          }
+        },
+        "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed42_env80_steps600.csv"
+      },
+      "passed_execution": true
+    },
+    {
+      "seed": 123,
+      "summary": {
+        "checkpoint": "model_14.pt",
+        "seed": 123,
+        "steps": 600,
+        "levels": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "keep_reset_perturbations": true,
+        "pass": 63,
+        "total": 80,
+        "failures": 0,
+        "max_lateral_m": 1.7768423557281494,
+        "max_yaw_rad": 0.6048174500465393,
+        "max_tilt_rad": 0.3453408181667328,
+        "wheel_p99_max_radps": 13.044485092163086,
+        "wheel_peak_radps": 39.39684295654297,
+        "per_level": {
+          "2": {
+            "family": "rough",
+            "pass": 16,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.326087951660156
+          },
+          "3": {
+            "family": "rough",
+            "pass": 13,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.396247863769531
+          },
+          "4": {
+            "family": "rough",
+            "pass": 16,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.384502410888672
+          },
+          "5": {
+            "family": "rough",
+            "pass": 18,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 20,
+            "progress_median_m": 4.614265441894531
+          }
+        },
+        "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed123_env80_steps600.csv"
+      },
+      "passed_execution": true
+    }
+  ],
+  "interpretation_limit": "Promotion still requires explicit per-row behavior, wheel-safety, and independent-initial-state gates."
+}

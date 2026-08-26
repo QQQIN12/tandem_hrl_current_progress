@@ -1,0 +1,93 @@
+{
+  "schema": "tandem.task_a.slope_regular.recovery_outcome.decision.v1",
+  "date": "2026-08-25",
+  "protocol": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/slope_regular_recovery_outcome_protocol_20260825.json",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "training_run": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_recovery_outcome/2026-08-25_09-03-38_20260825_recovery_outcome_from_temporalpeak0_8x64_env2048_seed42",
+  "training_contract": {
+    "num_envs": 2048,
+    "num_steps_per_env": 64,
+    "max_iterations": 8,
+    "environment_steps": 1048576,
+    "seed": 42,
+    "screen_checkpoints": [2, 4, 6, 7],
+    "protected_parameter_max_error": 0.0
+  },
+  "screen_contract": {
+    "terrain_reset_pairs": [[5, 42], [6, 43], [7, 44]],
+    "envs_per_pair": 256,
+    "total_envs": 768,
+    "horizon_steps": 100,
+    "sustained_steps": 20,
+    "candidate_requirement": "strictly exceed source aggregate recovered count, do not regress any pair, zero terminations, and maximum per-environment wheel p99 at or below 12 rad/s"
+  },
+  "source": {
+    "recovered_by_pair": [24, 29, 23],
+    "recovered_total": 76,
+    "terminated_by_pair": [0, 0, 0],
+    "wheel_p99_max_radps_by_pair": [13.540579795837402, 13.110635757446289, 12.490395545959473],
+    "reports": [
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_recovery_outcome_source_t5_r42.json",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_recovery_outcome_source_t6_r43.json",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_recovery_outcome_source_t7_r44.json"
+    ]
+  },
+  "candidates": [
+    {
+      "model": 2,
+      "recovered_by_pair": [27, 27, 30],
+      "recovered_total": 84,
+      "terminated_by_pair": [0, 0, 0],
+      "wheel_p99_max_radps": 15.51816463470459,
+      "no_pair_regression": false,
+      "aggregate_improved": true,
+      "zero_terminations": true,
+      "wheel_safe": false,
+      "eligible": false
+    },
+    {
+      "model": 4,
+      "recovered_by_pair": [26, 30, 24],
+      "recovered_total": 80,
+      "terminated_by_pair": [0, 0, 0],
+      "wheel_p99_max_radps": 15.539774894714355,
+      "no_pair_regression": true,
+      "aggregate_improved": true,
+      "zero_terminations": true,
+      "wheel_safe": false,
+      "eligible": false
+    },
+    {
+      "model": 6,
+      "recovered_by_pair": [27, 31, 24],
+      "recovered_total": 82,
+      "terminated_by_pair": [0, 0, 0],
+      "wheel_p99_max_radps": 15.267145156860352,
+      "no_pair_regression": true,
+      "aggregate_improved": true,
+      "zero_terminations": true,
+      "wheel_safe": false,
+      "eligible": false
+    },
+    {
+      "model": 7,
+      "recovered_by_pair": [24, 30, 24],
+      "recovered_total": 78,
+      "terminated_by_pair": [0, 0, 0],
+      "wheel_p99_max_radps": 13.374261856079102,
+      "no_pair_regression": true,
+      "aggregate_improved": true,
+      "zero_terminations": true,
+      "wheel_safe": false,
+      "eligible": false
+    }
+  ],
+  "all_evaluation_exit_codes_zero": true,
+  "eligible_checkpoint": null,
+  "transition_gate_executed": false,
+  "transition_gate_skip_reason": "no candidate passed the predeclared recovery-outcome screen",
+  "accepted_recovery_skill": null,
+  "decision": "rejected; all checkpoints violated the wheel-p99 gate and model2 also regressed one seed pair",
+  "repeat_extend_retune_or_relax": false,
+  "interpretation_limit": "small aggregate recovery-count gains do not establish a Recovery Skill and do not unblock lower-library freezing or upper PPO training"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "tandem.task_a.hold_forward_braking_training_run.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedHoldForwardBrakingSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_lateral_recovery/2026-08-24_21-02-05_unified_hold_lateral_recovery_from_transition14_15_env2048_seed42/model_14.pt",
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 15,
+  "save_interval": 5,
+  "actor_observation_dim": 243,
+  "critic_observation_dim": 243,
+  "action_dim": 16,
+  "control_hz": 50,
+  "initial_forward_velocity_range_m_s": [
+    0.45,
+    0.7
+  ],
+  "initial_lateral_velocity_range_m_s": [
+    -0.1,
+    0.1
+  ],
+  "target_transition_gate": "cross14_forward_150steps_to_hold_150steps",
+  "asset_or_physics_changed": false,
+  "success_gate_changed": false,
+  "scripted_fsm": false,
+  "pid": 1487189,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_unified_hold_forward_braking_vx0p45to0p70_from_lateral14_15_env2048_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_unified_hold_forward_braking_vx0p45to0p70_from_lateral14_15_env2048_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_forward_braking/2026-08-25_00-20-01_20260825_unified_hold_forward_braking_vx0p45to0p70_from_lateral14_15_env2048_seed42",
+  "checkpoints": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_forward_braking/2026-08-25_00-20-01_20260825_unified_hold_forward_braking_vx0p45to0p70_from_lateral14_15_env2048_seed42/model_0.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_forward_braking/2026-08-25_00-20-01_20260825_unified_hold_forward_braking_vx0p45to0p70_from_lateral14_15_env2048_seed42/model_5.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_forward_braking/2026-08-25_00-20-01_20260825_unified_hold_forward_braking_vx0p45to0p70_from_lateral14_15_env2048_seed42/model_10.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_forward_braking/2026-08-25_00-20-01_20260825_unified_hold_forward_braking_vx0p45to0p70_from_lateral14_15_env2048_seed42/model_14.pt"
+  ],
+  "completed": true,
+  "interpretation_limit": "Training completion is not braking or Skill acceptance; checkpoints require the unchanged Forward-to-Hold transition gate."
+}

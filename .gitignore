@@ -73,3 +73,27 @@ tests/
 # TacSL sensor
 **/tactile_record/*
 **/gelsight_r15_data/*
+
+# Task experiment runtime artifacts (keep curated JSON/Markdown evidence)
+/eval_results/
+/evaluation/
+/reports/**/*.csv
+/reports/**/*.pt
+/reports/**/*.pid
+/reports/**/*.exit
+/reports/**/*.done
+/reports/**/*.status
+/reports/**/*.results
+/reports/**/source_backup*/
+/reports/**/log
+/reports/**/status
+**/pid
+**/exit
+/_model*.csv
+/_model*.exit
+/.done
+/reference_server_data/*.pt
+/reference_server_data/*.tar.gz
+/external_references/**/checkpoints/
+/reference_server_data/*.fetch.status
+/reproduction_results/**/*.csv

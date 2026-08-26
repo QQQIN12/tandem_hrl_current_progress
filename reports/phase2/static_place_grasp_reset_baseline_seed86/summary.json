@@ -1,0 +1,149 @@
+{
+  "status": "complete",
+  "test_kind": "c1_validated_grasp_reset_zero_residual_teacher_baseline",
+  "counts_as_learned_policy_evaluation": false,
+  "counts_as_final_deployment": false,
+  "curriculum_reset_assistance": true,
+  "object_pose_writes_during_episode": 0,
+  "physics_parameter_sweep": false,
+  "task_id": "TANDEM-HRL-ResidualStaticPlaceGraspResetSkill-v0",
+  "seed": 86,
+  "num_envs": 8,
+  "steps": 450,
+  "action_dim": 7,
+  "policy_observation_dim": 53,
+  "validated_reset_flag_count": 8,
+  "initial_placement_count": 0,
+  "zero_residual_effect_abs_max": 0.0,
+  "event_counts": {
+    "bilateral": 8,
+    "secure": 8,
+    "target_support": 8,
+    "release": 0,
+    "settled": 0,
+    "placement": 0,
+    "drop": 0
+  },
+  "event_per_env": {
+    "bilateral": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "secure": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "target_support": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "release": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "settled": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "placement": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "drop": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "max_secure_streak": [
+    224,
+    209,
+    223,
+    217,
+    218,
+    225,
+    227,
+    220
+  ],
+  "finger_platform_collision_steps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "termination_rows": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "final_xy_error_m": [
+    0.03866343945264816,
+    0.031994838267564774,
+    0.03120478056371212,
+    0.036950718611478806,
+    0.04254233092069626,
+    0.039495546370744705,
+    0.041252344846725464,
+    0.03820966184139252
+  ],
+  "final_object_z_m": [
+    0.7689999938011169,
+    0.7689999341964722,
+    0.7689999341964722,
+    0.7689999341964722,
+    0.7689999938011169,
+    0.7689999938011169,
+    0.7689999341964722,
+    0.7689999341964722
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "tandem.task_a.route246_canonical_command_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceRouteCanonicalCommandProbeSkill-v0",
+  "passed": true,
+  "policy_shape": [
+    8,
+    246
+  ],
+  "critic_shape": [
+    8,
+    243
+  ],
+  "action_shape": [
+    8,
+    16
+  ],
+  "zero_command_regression_errors": {
+    "observation": 0.0,
+    "leg_raw_action": 0.0,
+    "wheel_raw_action": 0.0
+  },
+  "negative_command_reflection_errors": {
+    "observation": 0.0,
+    "leg_raw_action": 0.0,
+    "wheel_raw_action": 0.0
+  },
+  "wheel_scale_error_from_5": 0.0,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "interpretation_limit": "ABI contract only; no behavior or Skill claim."
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "tandem.task_a.slope_regular_stabilityresidual_protocol.v1",
+  "date": "2026-08-25",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42/model_10.pt",
+  "evidence": {
+    "source_gate": "116/132, zero termination failures, wheel p99 max 10.2032 rad/s",
+    "remaining_failure": "16 transient tilt peaks, including 4 yaw peaks, with failed root angular velocity xy 1.07-2.57 rad/s",
+    "rejected_predecessor": "height-only thresholded peak-risk model0/2/4 produced 117/115/116 passes and no acceptable checkpoint",
+    "missing_trainable_signal": "previous optimizer froze actor columns 0..5 containing scaled root angular velocity and projected gravity"
+  },
+  "optimizer_partition": {
+    "trainable_first_layer_columns": [[0, 5], [53, 242]],
+    "trainable_column_count": 196,
+    "frozen_first_layer_columns": [6, 52],
+    "frozen": ["all other actor weights", "all actor biases", "action noise"],
+    "critic_trainable": true,
+    "anchor_kl_coef": 0.05
+  },
+  "reward_contract_unchanged_from_predecessor": {
+    "tilt_excess": {"threshold_rad": 0.50, "maximum_rad": 1.00, "weight": -20.0},
+    "route_yaw_excess": {"threshold_rad": 0.35, "maximum_rad": 1.00, "weight": -5.0}
+  },
+  "training": {"iterations": 5, "save_interval": 2, "num_envs": 2048, "seed": 42},
+  "screen_checkpoints": [0, 2, 4],
+  "gates": {
+    "fixed": "12/12 behavior and safe pass, wheel p99 <= 12 rad/s",
+    "perturbed": "132/132 behavior and safe pass, zero termination failures, wheel p99 <= 12 rad/s",
+    "failure_action": "reject without extending iterations, widening trainable columns, or changing reward weights after results"
+  },
+  "asset_or_physics_change": false,
+  "terrain_label_or_scripted_fsm": false
+}

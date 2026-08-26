@@ -1,0 +1,66 @@
+{
+  "schema": "tandem.task_a.slope_regular.attitude_recovery_protocol.v1",
+  "date": "2026-08-25",
+  "objective": "train a separate learned symmetric attitude-recovery Skill instead of adding another late failure reward to SlopeRegular",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "source_evidence": "121/132 safe, zero terminations, wheel p99 max 10.285 rad/s",
+  "contract": {
+    "actor_observation_dim": 243,
+    "critic_observation_dim": 243,
+    "action_dim": 16,
+    "control_hz": 50,
+    "policy": "frozen source-exact actor plus bounded GRU64 residual",
+    "residual_scale": 0.25,
+    "terrain_label_observation": false,
+    "scripted_fsm": false,
+    "asset_or_physics_change": false
+  },
+  "training_distribution": {
+    "terrain": "regular slope only, unchanged 0.39 to 0.40 slope family",
+    "pose_range": {
+      "x_m": [1.0, 1.2],
+      "y_m": [-0.25, 0.25],
+      "z_m": [0.0, 0.03],
+      "roll_rad": [-0.12, 0.12],
+      "pitch_rad": [-0.12, 0.12],
+      "yaw_rad": [-0.12, 0.12]
+    },
+    "velocity_range": {
+      "linear_xyz_mps": [-0.08, 0.08],
+      "roll_pitch_radps": [-0.40, 0.40],
+      "yaw_radps": [-0.20, 0.20]
+    },
+    "left_right_symmetry": "all signed reset ranges are symmetric",
+    "reward": "unchanged base regular-slope locomotion reward; no temporal peak, impact, lift, or terrain-label term"
+  },
+  "runner": {
+    "num_envs": 2048,
+    "num_steps_per_env": 64,
+    "max_iterations": 8,
+    "save_interval": 2,
+    "seed": 42,
+    "learning_rate": 0.0001,
+    "resume_iteration_override": 0,
+    "screen_checkpoints": [2, 4, 6, 7]
+  },
+  "pretraining_gates": [
+    "live config and runtime observation/action contract",
+    "source checkpoint action error zero on first and recurrent steps",
+    "reset distribution symmetric and observed within registered bounds",
+    "256-environment source probe for immediate illegal contact and 64-step survivability",
+    "64-environment 64-step one-update memory smoke and frozen-parameter audit"
+  ],
+  "acceptance": {
+    "nominal_fixed_gate": "12/12 safe with wheel p99 at or below 12 rad/s",
+    "original_mild_reset_gate": "132/132 safe across terrain/reset pairs 5/42, 6/43, 7/44 with zero terminations and wheel p99 at or below 12 rad/s",
+    "broad_recovery_gate": "132/132 safe on the registered attitude-recovery reset distribution with zero terminations and wheel p99 at or below 12 rad/s",
+    "transition_gate": "learned recovery-to-SlopeRegular transition must pass before Skill promotion",
+    "upper_policy_gate": "final Skill selection and termination must be learned by upper PPO; forced switching is diagnostic only"
+  },
+  "stop_rules": [
+    "do not extend or retune if no checkpoint improves both original and broad-reset gates",
+    "do not relax tilt, yaw, lateral, completion, termination, or wheel gates",
+    "do not add a terrain label, scripted selector, fixed recovery duration, or asset parameter change",
+    "do not promote a checkpoint from curriculum reward, a short trace, or a single seed"
+  ]
+}

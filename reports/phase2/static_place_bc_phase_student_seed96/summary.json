@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "method": "trajectory_split_behavior_cloning",
+  "seed": 96,
+  "dataset_paths": [
+    "reports/phase2/static_place_teacher_dataset_seed92/teacher_dataset.pt"
+  ],
+  "total_trajectories": 64,
+  "successful_teacher_trajectories": 16,
+  "training_trajectories": 13,
+  "validation_trajectories": 3,
+  "training_samples": 5200,
+  "validation_samples": 1200,
+  "observation_dim": 54,
+  "action_dim": 7,
+  "append_reference_phase": true,
+  "phase_denominator": 400.0,
+  "best_validation_mse": 0.0013203368289396167,
+  "best_validation_mae": 0.017823373898863792,
+  "per_action_validation_mae": [
+    0.02307247184216976,
+    0.012379209510982037,
+    0.01141105592250824,
+    0.025461381301283836,
+    0.01767585799098015,
+    0.008101752027869225,
+    0.02666190080344677
+  ],
+  "counts_as_closed_loop_policy_evaluation": false
+}

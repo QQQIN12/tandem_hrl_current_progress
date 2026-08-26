@@ -1,0 +1,41 @@
+{
+  "schema": "tandem.task_a.route246_symmetry_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceRouteSymmetrySkill-v0",
+  "passed": true,
+  "policy_shape": [
+    4,
+    246
+  ],
+  "critic_shape": [
+    4,
+    243
+  ],
+  "action_shape": [
+    4,
+    16
+  ],
+  "augmented_policy_shape": [
+    8,
+    246
+  ],
+  "augmented_critic_shape": [
+    8,
+    243
+  ],
+  "augmented_action_shape": [
+    8,
+    16
+  ],
+  "use_data_augmentation": true,
+  "use_mirror_loss": false,
+  "scan_physical_mirror_max_x_error_m": 0.0,
+  "scan_physical_mirror_max_y_sum_error_m": 2.9802322387695312e-08,
+  "augmentation_original_errors": {
+    "policy": 0.0,
+    "critic": 0.0,
+    "action": 0.0
+  },
+  "terrain_label": false,
+  "scripted_control": false,
+  "interpretation_limit": "Live contract smoke only; no training or policy-quality claim."
+}

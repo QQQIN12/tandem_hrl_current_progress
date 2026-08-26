@@ -1,0 +1,4261 @@
+{
+  "schema_version": 1,
+  "audit_kind": "full_git_tracked_file_coverage_without_hash_verification",
+  "repository_name": "Logic-TARS-ATEC2026",
+  "repository_root": "/root/gpufree-data/tandem_hrl_workspace/external_references/Logic-TARS-ATEC2026",
+  "path_prefix": "",
+  "branch": "main",
+  "commit": "b78c4afd1b84302fe8f88bcfd287eac64c33692c",
+  "tracked_file_count": 147,
+  "read_status_counts": {
+    "binary_metadata_only": 14,
+    "full_text_read": 133
+  },
+  "suffix_counts": {
+    ".gif": 5,
+    ".md": 8,
+    ".png": 9,
+    ".py": 98,
+    ".sh": 21,
+    ".toml": 1,
+    ".txt": 1,
+    "[none]": 4
+  },
+  "license_candidates": [
+    "LICENSE"
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "exists": true,
+      "bytes": 2754,
+      "suffix": "[none]",
+      "read_status": "full_text_read",
+      "line_count": 117,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ============================================================",
+        "# API keys and credentials",
+        "# ============================================================",
+        "# ============================================================",
+        "# Agent / local automation state",
+        "# ============================================================",
+        "# ============================================================",
+        "# Isaac Lab — tracked in its own repo, not ours",
+        "# ============================================================",
+        "# ============================================================",
+        "# Large archives and installers",
+        "# ============================================================",
+        "# ============================================================",
+        "# Generated artifacts (videos, submission zips, symlinks)",
+        "# ============================================================",
+        "# ============================================================",
+        "# Training logs, checkpoints, and experiment runs",
+        "# ============================================================",
+        "# Submission source is tracked, but model weights are not",
+        "# ============================================================",
+        "# External dependencies (robot models, third-party)",
+        "# ============================================================",
+        "# ============================================================",
+        "# Python",
+        "# ============================================================",
+        "# ============================================================",
+        "# IDE and editor",
+        "# ============================================================",
+        "# ============================================================",
+        "# OS files",
+        "# ============================================================",
+        "# ============================================================",
+        "# Isaac Sim / Omniverse",
+        "# ============================================================",
+        "# ============================================================",
+        "# Output / temporary",
+        "# ============================================================",
+        "# ============================================================",
+        "# Root ephemera (competition notes, temp files)",
+        "# ============================================================"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "AGENTS.md",
+      "exists": true,
+      "bytes": 5083,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 121,
+      "replacement_character_count": 0,
+      "headings": [
+        "# AGENTS.md",
+        "## Quick Start",
+        "## Environment",
+        "## Critical Flags",
+        "## Core Commands",
+        "# Activate environment (also cd's into ATEC2026/)",
+        "# Verify environment (list registered ATEC tasks)",
+        "# Run Task A B2W (headless)",
+        "# Run Task A B2W (GUI)",
+        "# Record Task A video",
+        "# Train rough-straight from flat checkpoint (short test: ATEC_ROUGH_STRAIGHT_ITERS=200 ATEC_TRAIN_NUM_ENVS=1024)",
+        "# Train 16D omni B2W+Piper for Task D (smoke test: ATEC_B2W_OMNI_ITERS=10 ATEC_TRAIN_NUM_ENVS=64)",
+        "# Train B2W flat omni from scratch (smoke test: ATEC_B2W_FLAT_OMNI_ITERS=10 ATEC_TRAIN_NUM_ENVS=64)",
+        "# TaskF v6 DR hardening — warm-starts from latest TaskF short checkpoint (smoke test: ATEC_TASKF_DR_ITERS=10 ATEC_TRAIN_NUM_ENVS=64)",
+        "# Export latest trained policy to demo/",
+        "# Export omni policy → demo/policy_taskd_omni.pt",
+        "# Export flat omni policy → demo/policy_b2w_flat_omni.pt",
+        "# Task D fine-tune from official checkpoint (difficulty: easy|medium|official; ATEC_TASKD_ITERS=200 for test)",
+        "# Export fine-tuned Task D policy → demo/policy_taskd_finetuned.pt",
+        "# Record Task D video",
+        "## Development",
+        "## Training Parameters",
+        "## Gotchas"
+      ],
+      "keyword_counts": {
+        "action": 2,
+        "command": 4,
+        "state machine": 1,
+        "wheel": 4
+      }
+    },
+    {
+      "path": "CLAUDE.md",
+      "exists": true,
+      "bytes": 13383,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 239,
+      "replacement_character_count": 0,
+      "headings": [
+        "# CLAUDE.md",
+        "## Workspace Layout",
+        "## Environment",
+        "## Two IsaacLab copies — use the workspace one",
+        "## Critical flags for `play_atec_task.py`",
+        "## Core Commands",
+        "# Activate the simulation environment",
+        "# List all registered ATEC environments (safe — no Isaac Sim import)",
+        "# Run Task A B2W headless",
+        "# Run Task A B2W with GUI",
+        "# Record a Task A video",
+        "# Short test run (200 iters, 1024 envs)",
+        "# Full training run (8000 iters, 4096 envs)",
+        "# Export latest trained checkpoint to demo/policy.pt (backs up old one automatically)",
+        "# Train 16D omni B2W+Piper policy (Task D oriented)",
+        "# Export omni policy → demo/policy_taskd_omni.pt (does NOT touch demo/policy.pt)",
+        "# Record Task D video (uses omni policy by default)",
+        "## Development: what you edit and what you don't",
+        "## Training pipeline",
+        "## Omni 16D policy pipeline",
+        "## Flat-omni B2W policy pipeline",
+        "## Task A scoring",
+        "## Task D (Box Push)",
+        "## `solution.py` architecture",
+        "## Submission format",
+        "## Video recording",
+        "### Task A",
+        "### Task D"
+      ],
+      "keyword_counts": {
+        "action": 11,
+        "command": 10,
+        "curriculum": 5,
+        "option": 2,
+        "ppo": 2,
+        "reward": 2,
+        "state machine": 3,
+        "termination": 2,
+        "wheel": 18
+      }
+    },
+    {
+      "path": "LICENSE",
+      "exists": true,
+      "bytes": 1097,
+      "suffix": "[none]",
+      "read_status": "full_text_read",
+      "line_count": 8,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 1
+      }
+    },
+    {
+      "path": "README.md",
+      "exists": true,
+      "bytes": 12301,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 274,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 🤖 ATEC 2026 Embodied RL Simulation Challenge Project (Online)",
+        "## ✅ Highlights / Verifiable Results",
+        "## 🧩 Technical Challenges and Solutions",
+        "## 📊 Project Results",
+        "## 🎯 Task Description and Technical Difficulty",
+        "### Off-Road Navigation",
+        "### Box-Pushing Obstacle Traversal",
+        "## 🧠 Core Approach",
+        "### 1. Multi-Stage Curriculum Learning",
+        "# Rough straight walking from a flat checkpoint",
+        "# B2W + Piper rough omni policy",
+        "# Box-pushing official fine-tuning",
+        "# Flat-walking pre-training -> official box-pushing transfer",
+        "### 2. Box-Pushing Observation and Action Design",
+        "### 3. Official Submission Interface Adapter",
+        "### 4. Online Control Logic in `solution.py`",
+        "## 📁 System Structure",
+        "## 🚀 Core Workflows",
+        "### 1. Environment Check",
+        "### 2. Off-Road Navigation Playback",
+        "### 3. Box-Pushing Training",
+        "# Smoke test",
+        "# Full fine-tuning",
+        "# Export policy",
+        "### 4. Flat-Walking Pre-Training -> Box-Pushing Transfer",
+        "## 🧪 Key Environment IDs",
+        "## Repository Notes",
+        "## License"
+      ],
+      "keyword_counts": {
+        "action": 32,
+        "command": 7,
+        "contact": 5,
+        "curriculum": 7,
+        "heading": 3,
+        "option": 1,
+        "ppo": 6,
+        "reward": 3,
+        "stability": 1,
+        "state machine": 3,
+        "wheel": 8
+      }
+    },
+    {
+      "path": "README.zh-CN.md",
+      "exists": true,
+      "bytes": 11511,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 274,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 🤖 ATEC 2026 具身强化学习仿真挑战项目（线上赛）",
+        "## ✅ 项目亮点 / 可验证结果",
+        "## 🧩 技术挑战与解决方案",
+        "## 📊 项目结果",
+        "## 🎯 任务说明与技术难点",
+        "### 地面越野导航",
+        "### 推箱越障",
+        "## 🧠 核心方案",
+        "### 1. 多阶段课程学习",
+        "# Rough straight walking from a flat checkpoint",
+        "# B2W + Piper rough omni policy",
+        "# 推箱越障 official fine-tuning",
+        "# 平地行走预训练 -> 官方推箱越障迁移",
+        "### 2. 推箱越障观测与动作设计",
+        "### 3. 官方提交接口适配",
+        "### 4. `solution.py` 在线控制逻辑",
+        "## 📁 系统结构",
+        "## 🚀 核心运行流程",
+        "### 1. 环境检查",
+        "### 2. 地面越野导航回放",
+        "### 3. 推箱越障训练",
+        "# Smoke test",
+        "# Full fine-tuning",
+        "# Export policy",
+        "### 4. 平地行走预训练 → 推箱越障迁移",
+        "## 🧪 Key Environment IDs",
+        "## Repository Notes",
+        "## License"
+      ],
+      "keyword_counts": {
+        "action": 12,
+        "command": 5,
+        "contact": 1,
+        "curriculum": 3,
+        "heading": 3,
+        "option": 1,
+        "ppo": 5,
+        "reward": 2,
+        "state machine": 1,
+        "wheel": 4
+      }
+    },
+    {
+      "path": "assets/media/B2.png",
+      "exists": true,
+      "bytes": 347804,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/G1.png",
+      "exists": true,
+      "bytes": 360526,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/Tron1.png",
+      "exists": true,
+      "bytes": 232670,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/Tron2Legged.png",
+      "exists": true,
+      "bytes": 415780,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/Tron2Wheel.png",
+      "exists": true,
+      "bytes": 477754,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/b2w.png",
+      "exists": true,
+      "bytes": 378463,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/baseline.gif",
+      "exists": true,
+      "bytes": 6709616,
+      "suffix": ".gif",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/baseline_act.gif",
+      "exists": true,
+      "bytes": 2630369,
+      "suffix": ".gif",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/piper.png",
+      "exists": true,
+      "bytes": 199967,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/robot.png",
+      "exists": true,
+      "bytes": 660800,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/task_a.gif",
+      "exists": true,
+      "bytes": 4112153,
+      "suffix": ".gif",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/task_b.gif",
+      "exists": true,
+      "bytes": 1488330,
+      "suffix": ".gif",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/task_d.gif",
+      "exists": true,
+      "bytes": 22388868,
+      "suffix": ".gif",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "assets/media/training_curves.png",
+      "exists": true,
+      "bytes": 358360,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "docs/experiments/policy-analysis-2026-06-24.md",
+      "exists": true,
+      "bytes": 1379,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 22,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Policy Analysis Log (2026-06-24)",
+        "## 结论",
+        "## 根因分析",
+        "## 下一步建议"
+      ],
+      "keyword_counts": {
+        "action": 1
+      }
+    },
+    {
+      "path": "docs/upstream/challenge-readme.md",
+      "exists": true,
+      "bytes": 9311,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 238,
+      "replacement_character_count": 0,
+      "headings": [
+        "## 1. Introduction",
+        "### 1.2 Robots and Sensors",
+        "### 1.3 Challenge Arenas",
+        "### 1.4 Environment Matrix",
+        "## 2. Installation",
+        "### 2.1 Setup",
+        "## 3. Running the Environments",
+        "### 3.1 Environment Check",
+        "### 3.2 Visualization Utilities",
+        "### 3.3 Submission and Evaluation",
+        "#### Implementation Requirement",
+        "### 3.4 Observations and Actions",
+        "#### Tasks A / B / D",
+        "#### Task E (Manipulation-only)",
+        "#### Action Space",
+        "##### Scaling rules",
+        "## Contributors",
+        "## License"
+      ],
+      "keyword_counts": {
+        "action": 13,
+        "command": 5,
+        "ppo": 3,
+        "wheel": 20
+      }
+    },
+    {
+      "path": "docs/upstream/deployment-guide-original.md",
+      "exists": true,
+      "bytes": 6031,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 222,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ATEC 2026 线上赛·赛道1 部署指南",
+        "## 版本约束",
+        "## 硬件最低要求",
+        "## 分步部署",
+        "### 步骤 1：安装系统基础依赖",
+        "### 步骤 2：创建 Python 虚拟环境",
+        "### 步骤 3：安装 PyTorch 和 CUDA",
+        "### 步骤 4：安装 Isaac Lab v2.3.2",
+        "### 步骤 5：安装 ATEC 赛事扩展",
+        "### 步骤 6：环境验证",
+        "## 开发规范",
+        "### 代码结构",
+        "### 必须实现的接口",
+        "### 控制参数规范",
+        "## 提交规则",
+        "## 行走组（任务 A）专项部署与优化建议",
+        "## 常见问题排查"
+      ],
+      "keyword_counts": {
+        "action": 2
+      }
+    },
+    {
+      "path": "docs/upstream/example-guide.md",
+      "exists": true,
+      "bytes": 2518,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 95,
+      "replacement_character_count": 0,
+      "headings": [
+        "## 1. Example Code Guide",
+        "## 2. RL for Locomotion",
+        "### 2.1 Train a PPO Policy (Example)",
+        "### 2.2 Evaluate the Trained Policy",
+        "### 2.3 Test Locally",
+        "## 3. IL for Manipoulation",
+        "### 3.1 Collect Demonstrations",
+        "### 3.2 Train ACT Policy",
+        "### 3.3 Run the Trained Policy"
+      ],
+      "keyword_counts": {
+        "action": 2,
+        "command": 3,
+        "place": 1,
+        "ppo": 1
+      }
+    },
+    {
+      "path": "pyproject.toml",
+      "exists": true,
+      "bytes": 863,
+      "suffix": ".toml",
+      "read_status": "full_text_read",
+      "line_count": 39,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "wheel": 1
+      }
+    },
+    {
+      "path": "scripts/env/activate-atec2026-sim.sh",
+      "exists": true,
+      "bytes": 442,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 18,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/env/activate-atec2026.sh",
+      "exists": true,
+      "bytes": 393,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 16,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/evaluate/play-env-generic.sh",
+      "exists": true,
+      "bytes": 6934,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 220,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ------------------------------------------------------------------",
+        "# Generic policy playback/video wrapper for any registered Isaac Lab environment.",
+        "# Usage: ./scripts/evaluate/play-env.sh --task <env_id> [extra_args...]",
+        "# Examples:",
+        "#   ./scripts/evaluate/play-env.sh --task ATEC-Isaac-Velocity-Flat-TaskF-Unitree-B2W-Piper-v0 \\",
+        "#       --num_envs 1 --checkpoint outputs/rsl_rl/unitree_b2w_flat_omni/<run>/model_1000.pt",
+        "#   ./scripts/evaluate/play-env.sh --task ATEC-Isaac-Velocity-Flat-Omni-B2W-Piper-v0 \\",
+        "#       --num_envs 1 --load_run <run_name>",
+        "#   ./scripts/evaluate/play-env.sh --task ATEC-Isaac-Velocity-Flat-TaskF-Unitree-B2W-Piper-v0 \\",
+        "#       --num_envs 1 --load_run <run_name> --video --video_length 300",
+        "# ------------------------------------------------------------------",
+        "# Require at least --task",
+        "# Source environment",
+        "# Forward all args to the play script"
+      ],
+      "keyword_counts": {
+        "option": 1
+      }
+    },
+    {
+      "path": "scripts/evaluate/play-env.sh",
+      "exists": true,
+      "bytes": 6934,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 220,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ------------------------------------------------------------------",
+        "# Generic policy playback/video wrapper for any registered Isaac Lab environment.",
+        "# Usage: ./scripts/evaluate/play-env.sh --task <env_id> [extra_args...]",
+        "# Examples:",
+        "#   ./scripts/evaluate/play-env.sh --task ATEC-Isaac-Velocity-Flat-TaskF-Unitree-B2W-Piper-v0 \\",
+        "#       --num_envs 1 --checkpoint outputs/rsl_rl/unitree_b2w_flat_omni/<run>/model_1000.pt",
+        "#   ./scripts/evaluate/play-env.sh --task ATEC-Isaac-Velocity-Flat-Omni-B2W-Piper-v0 \\",
+        "#       --num_envs 1 --load_run <run_name>",
+        "#   ./scripts/evaluate/play-env.sh --task ATEC-Isaac-Velocity-Flat-TaskF-Unitree-B2W-Piper-v0 \\",
+        "#       --num_envs 1 --load_run <run_name> --video --video_length 300",
+        "# ------------------------------------------------------------------",
+        "# Require at least --task",
+        "# Source environment",
+        "# Forward all args to the play script"
+      ],
+      "keyword_counts": {
+        "option": 1
+      }
+    },
+    {
+      "path": "scripts/evaluate/record-task-a-video.sh",
+      "exists": true,
+      "bytes": 1724,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 57,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/evaluate/record-task-d-video.sh",
+      "exists": true,
+      "bytes": 3082,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 95,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "command": 1
+      }
+    },
+    {
+      "path": "scripts/evaluate/run-task-a-gui.sh",
+      "exists": true,
+      "bytes": 459,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 21,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/evaluate/task-a-video-config.sh",
+      "exists": true,
+      "bytes": 753,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 21,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Task A 录视频配置。以后主要改这个文件就行。",
+        "# 视频长度，单位是“帧”。当前录制约 50 帧/秒。",
+        "# 500 约 10 秒，1500 约 30 秒，3000 约 60 秒。",
+        "# 摄像机模式：",
+        "# follow = 摄像机固定在狗后方，并跟随狗运动",
+        "# fixed  = 远处固定俯视相机",
+        "# none   = 不手动控制相机",
+        "# 是否禁用 Fabric：",
+        "# 0 = 正常，推荐，视频里狗会视觉同步移动",
+        "# 1 = 回退模式，可能出现“物理在动但视频里狗不动”",
+        "# 视频最终保存目录。默认放在 artifacts 下面，省得翻很深的 logs 目录。"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/evaluate/view-env.sh",
+      "exists": true,
+      "bytes": 2174,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 57,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ------------------------------------------------------------------",
+        "# Generic visualization/video wrapper for any ManagerBasedRLEnvCfg.",
+        "# Usage: ./scripts/evaluate/view-env.sh --env_cfg <module_path>:<ClassName> [--video] [--num_envs N]",
+        "# Examples:",
+        "#   ./scripts/evaluate/view-env.sh \\\\",
+        "#       --env_cfg atec_rl_lab.train.locomotion.velocity.config.quadruped.unitree_b2.task_f_flat_env_cfg:UnitreeB2WTaskFFlatEnvCfg \\\\",
+        "#       --video --video_length 300 --num_envs 1",
+        "#   ./scripts/evaluate/view-env.sh \\\\",
+        "#       --env_cfg atec_rl_lab.tasks.task_a.env_cfg:TaskAEnvB2WCfg \\\\",
+        "#       --video --video_length 300 --num_envs 1",
+        "# ------------------------------------------------------------------",
+        "# Source environment",
+        "# Forward all args to the Python visualization script"
+      ],
+      "keyword_counts": {
+        "command": 1,
+        "option": 2
+      }
+    },
+    {
+      "path": "scripts/export/export-b2w-flat-omni-policy-to-submission.sh",
+      "exists": true,
+      "bytes": 992,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 36,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Find the latest checkpoint.",
+        "# 2>/dev/null suppresses find's \"No such file or directory\" when the experiment",
+        "# directory does not exist yet.  || true keeps set -e from aborting on that case."
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/export/export-latest-b2w-omni-policy-to-submission.sh",
+      "exists": true,
+      "bytes": 1757,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 60,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Find the latest checkpoint, excluding any flat_bootstrap or other bootstrap dirs.",
+        "# Back up old Task D omni policy if one exists."
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/export/export-latest-rough-straight-policy-to-submission.sh",
+      "exists": true,
+      "bytes": 1369,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 53,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/export/export-taskd-finetune-policy.sh",
+      "exists": true,
+      "bytes": 1706,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 61,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Back up old finetuned policy if one exists"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/train/train-b2-rough-straight-from-flat.sh",
+      "exists": true,
+      "bytes": 918,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 33,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "curriculum": 1
+      }
+    },
+    {
+      "path": "scripts/train/train-b2w-flat-omni.sh",
+      "exists": true,
+      "bytes": 1640,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 50,
+      "replacement_character_count": 0,
+      "headings": [
+        "# --- Warm-start checkpoint resolution ---",
+        "# 1. Latest model checkpoint from rough-omni training",
+        "# 2. Fall back to submission/policy_taskd_omni.pt"
+      ],
+      "keyword_counts": {
+        "curriculum": 1,
+        "stability": 1
+      }
+    },
+    {
+      "path": "scripts/train/train-b2w-rough-omni-from-straight.sh",
+      "exists": true,
+      "bytes": 1185,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 38,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Find the latest rough-straight checkpoint to warm-start from."
+      ],
+      "keyword_counts": {
+        "curriculum": 1
+      }
+    },
+    {
+      "path": "scripts/train/train-env.sh",
+      "exists": true,
+      "bytes": 2136,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 64,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ------------------------------------------------------------------",
+        "# Generic training wrapper for any registered Isaac Lab environment.",
+        "# Usage: ./scripts/train/train-env.sh --task <env_id> [extra_args...]",
+        "# Examples:",
+        "#   ./scripts/train/train-env.sh --task ATEC-Isaac-Velocity-Flat-TaskF-Unitree-B2W-Piper-v0 \\",
+        "#       --headless --enable_cameras --disable_fabric --num_envs 64 --max_iterations 1000",
+        "#   ./scripts/train/train-env.sh --task ATEC-Isaac-Velocity-Flat-Omni-B2W-Piper-v0 \\",
+        "#       --headless --enable_cameras --disable_fabric --num_envs 256 --max_iterations 10000",
+        "# ------------------------------------------------------------------",
+        "# Require at least --task",
+        "# Source environment",
+        "# Forward all args to the train script"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/train/train-taskd-finetune.sh",
+      "exists": true,
+      "bytes": 1952,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 75,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Find warm-start checkpoint"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/train/train-taskd-from-flat-pretrain.sh",
+      "exists": true,
+      "bytes": 1129,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 33,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "scripts/train/train-taskf-short-omni-dr.sh",
+      "exists": true,
+      "bytes": 1299,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 40,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/__init__.py",
+      "exists": true,
+      "bytes": 0,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 0,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": []
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/__init__.py",
+      "exists": true,
+      "bytes": 442,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 11,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/01/28.",
+        "# Support override via environment variable"
+      ],
+      "keyword_counts": {
+        "ppo": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "os"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/objects/__init__.py",
+      "exists": true,
+      "bytes": 284,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 8,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/01/28."
+      ],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "task_b.object",
+          "task_e.basket",
+          "task_e.table"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/objects/task_b/object.py",
+      "exists": true,
+      "bytes": 4001,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 121,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/09."
+      ],
+      "keyword_counts": {
+        "contact": 4
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "Banana_cfg",
+          "Mustard_cfg",
+          "Sugar_cfg",
+          "Cracker_cfg"
+        ],
+        "imports": [
+          "os",
+          "isaaclab.sim",
+          "isaaclab.assets",
+          "atec_rl_lab.assets"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/objects/task_e/__init__.py",
+      "exists": true,
+      "bytes": 0,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 0,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": []
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/objects/task_e/basket.py",
+      "exists": true,
+      "bytes": 900,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 27,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/09."
+      ],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "Basket_cfg"
+        ],
+        "imports": [
+          "isaaclab.sim",
+          "isaaclab.assets",
+          "os",
+          "atec_rl_lab.assets"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/objects/task_e/table.py",
+      "exists": true,
+      "bytes": 523,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 20,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "Table_cfg"
+        ],
+        "imports": [
+          "os",
+          "isaaclab.sim",
+          "isaaclab.assets",
+          "atec_rl_lab.assets"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/robots/__init__.py",
+      "exists": true,
+      "bytes": 1039,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 36,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/01/28."
+      ],
+      "keyword_counts": {
+        "wheel": 7
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "b2",
+          "b2w",
+          "g1.g1_29dof_dex1",
+          "atec_rl_lab.assets.robots.piper",
+          "tron1a",
+          "tron2a",
+          "cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/robots/b2.py",
+      "exists": true,
+      "bytes": 4051,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 115,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/01/28."
+      ],
+      "keyword_counts": {
+        "contact": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Configuration for Unitree robots.\nReference: https://github.com/unitreerobotics/unitree_rl_lab",
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "os",
+          "numpy",
+          "copy",
+          "isaaclab.sim",
+          "isaaclab.actuators",
+          "atec_rl_lab.assets.robots.cfg",
+          "isaaclab.sensors",
+          "atec_rl_lab.assets",
+          "scipy.spatial.transform"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/robots/b2w.py",
+      "exists": true,
+      "bytes": 2713,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 72,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "wheel": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "This file contains the configurations for the Unitree b2w and b2w with Piper arm mounted,\nwhich are extended from the Unitree b2 robot configuration.",
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "os",
+          "numpy",
+          "isaaclab.actuators",
+          "copy",
+          "scipy.spatial.transform",
+          "isaaclab.sensors",
+          "atec_rl_lab.assets.robots",
+          "atec_rl_lab.assets"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/robots/cfg.py",
+      "exists": true,
+      "bytes": 798,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 19,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "option": 3,
+        "wheel": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "ATECArticulationCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.assets.articulation",
+          "isaaclab.sensors.camera",
+          "isaaclab.utils.configclass",
+          "typing"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/robots/g1/g1_29dof_dex1.py",
+      "exists": true,
+      "bytes": 7795,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 232,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/03/15."
+      ],
+      "keyword_counts": {
+        "contact": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "os",
+          "scipy.spatial.transform",
+          "isaaclab.actuators",
+          "isaaclab.sensors.camera",
+          "isaaclab.sim",
+          "atec_rl_lab.assets.robots.cfg",
+          "atec_rl_lab.assets"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/robots/piper.py",
+      "exists": true,
+      "bytes": 2122,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 65,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "contact": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "isaaclab.sim",
+          "isaaclab.actuators",
+          "isaaclab.assets.articulation",
+          "os",
+          "atec_rl_lab.assets",
+          "atec_rl_lab.assets.robots.cfg",
+          "isaaclab.sensors",
+          "scipy.spatial.transform",
+          "numpy"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/robots/tron1a.py",
+      "exists": true,
+      "bytes": 4031,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 128,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "contact": 1,
+        "wheel": 10
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "os",
+          "numpy",
+          "scipy.spatial.transform",
+          "copy",
+          "isaaclab.sim",
+          "isaaclab.actuators",
+          "atec_rl_lab.assets.robots.cfg",
+          "atec_rl_lab.assets"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/assets/robots/tron2a.py",
+      "exists": true,
+      "bytes": 5422,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 172,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 5/15/26."
+      ],
+      "keyword_counts": {
+        "contact": 1,
+        "wheel": 17
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "os",
+          "numpy",
+          "scipy.spatial.transform",
+          "copy",
+          "isaaclab.sim",
+          "isaaclab.actuators",
+          "atec_rl_lab.assets.robots.cfg",
+          "atec_rl_lab.assets"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/__init__.py",
+      "exists": true,
+      "bytes": 98,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 4,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_a/__init__.py",
+      "exists": true,
+      "bytes": 1641,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 58,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "wheel": 4
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "gymnasium",
+          "env_cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_a/env_cfg.py",
+      "exists": true,
+      "bytes": 8869,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 245,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/06."
+      ],
+      "keyword_counts": {
+        "action": 18,
+        "contact": 6,
+        "place": 12,
+        "reward": 6,
+        "termination": 13,
+        "wheel": 24
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Implementation of Task A environment configuration with different robots.",
+        "classes": [
+          "TaskATerminationsCfg",
+          "RewardsCfg",
+          "TaskAEnvCfg",
+          "TaskAEnvG1Cfg",
+          "TaskAEnvTron1Cfg",
+          "TaskAEnvTron2ALeggedCfg",
+          "TaskAEnvTron2AWheelCfg",
+          "TaskAEnvB2Cfg",
+          "TaskAEnvB2WCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.utils",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "atec_rl_lab.tasks.task_base",
+          "isaaclab.managers",
+          "atec_rl_lab.tasks.task_base",
+          "terrain",
+          "atec_rl_lab.tasks.task_a.mdp"
+        ]
+      },
+      "manager_term_counts": {
+        "RewTerm(": 1,
+        "DoneTerm(": 1
+      }
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_a/mdp/__init__.py",
+      "exists": true,
+      "bytes": 51,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 3,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "reward": 1,
+        "termination": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "rewards",
+          "terminations"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_a/mdp/rewards.py",
+      "exists": true,
+      "bytes": 11359,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 305,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "reward": 56
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "CrossXMulti"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.sim",
+          "isaaclab.managers.manager_base"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_a/mdp/terminations.py",
+      "exists": true,
+      "bytes": 452,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 19,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "robot_x_greater_than"
+        ],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_a/terrain.py",
+      "exists": true,
+      "bytes": 3217,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 88,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/06."
+      ],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "isaaclab.terrains",
+          "isaaclab.terrains",
+          "isaaclab.sim",
+          "atec_rl_lab.tasks.task_base",
+          "atec_rl_lab.assets"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_b/__init__.py",
+      "exists": true,
+      "bytes": 1641,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 58,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "wheel": 4
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "gymnasium",
+          "env_cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_b/env_cfg.py",
+      "exists": true,
+      "bytes": 10223,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 280,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/09."
+      ],
+      "keyword_counts": {
+        "action": 18,
+        "contact": 6,
+        "grasp": 6,
+        "place": 12,
+        "reward": 10,
+        "termination": 14,
+        "wheel": 24
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "RewardsCfg",
+          "TaskBTerminationsCfg",
+          "TaskBEnvCfg",
+          "TaskBEnvG1Cfg",
+          "TaskBEnvTron1Cfg",
+          "TaskBEnvTron2ALeggedCfg",
+          "TaskBEnvTron2AWheelCfg",
+          "TaskBEnvB2Cfg",
+          "TaskBEnvB2WCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.utils",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.assets",
+          "isaaclab.sim",
+          "terrain",
+          "atec_rl_lab.tasks.task_base",
+          "atec_rl_lab.tasks.task_base.envs_base_cfg",
+          "atec_rl_lab.assets.objects",
+          "atec_rl_lab.tasks.task_b.mdp.terminations",
+          "atec_rl_lab.tasks.task_b.mdp"
+        ]
+      },
+      "manager_term_counts": {
+        "RewTerm(": 2,
+        "DoneTerm(": 1
+      }
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_b/mdp/__init__.py",
+      "exists": true,
+      "bytes": 51,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 2,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "reward": 1,
+        "termination": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "rewards",
+          "terminations"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_b/mdp/rewards.py",
+      "exists": true,
+      "bytes": 4708,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 143,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "grasp": 6,
+        "ppo": 1,
+        "reward": 9
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "ObjectsInCircle",
+          "GraspedObjectsByEE"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.managers",
+          "isaaclab.managers.manager_base"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_b/mdp/terminations.py",
+      "exists": true,
+      "bytes": 1301,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 43,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 4/4/26."
+      ],
+      "keyword_counts": {
+        "termination": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "ObjectsInCircleDone"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.managers",
+          "isaaclab.managers.manager_base"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_b/terrain.py",
+      "exists": true,
+      "bytes": 3615,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 118,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "FlatTerrainWithTrashBinCfg"
+        ],
+        "functions": [
+          "flat_terrain_with_trash_bin"
+        ],
+        "imports": [
+          "__future__",
+          "isaaclab.terrains",
+          "trimesh",
+          "numpy",
+          "isaaclab.utils",
+          "isaaclab.sim",
+          "atec_rl_lab.assets",
+          "atec_rl_lab.tasks.task_base"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_base/__init__.py",
+      "exists": true,
+      "bytes": 405,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 8,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/06."
+      ],
+      "keyword_counts": {
+        "reward": 2,
+        "termination": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "envs_base",
+          "envs_base_cfg",
+          "terrain_base"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_base/envs_base.py",
+      "exists": true,
+      "bytes": 551,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 16,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/03/03."
+      ],
+      "keyword_counts": {
+        "action": 2,
+        "reward": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "BaseRLEnv"
+        ],
+        "functions": [],
+        "imports": [
+          "torch",
+          "isaaclab.envs"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_base/envs_base_cfg.py",
+      "exists": true,
+      "bytes": 13901,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 395,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/06."
+      ],
+      "keyword_counts": {
+        "action": 10,
+        "command": 11,
+        "contact": 8,
+        "heading": 4,
+        "reward": 6,
+        "termination": 7,
+        "wheel": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "ATEC environment base class, implementing basic I/O.",
+        "classes": [
+          "BaseSceneCfg",
+          "CommandsCfg",
+          "ActionsCfg",
+          "ObservationsCfg",
+          "EventCfg",
+          "RewardsCfg",
+          "TerminationsCfg",
+          "BaseEnvCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.sim",
+          "dataclasses",
+          "isaaclab.assets",
+          "isaaclab.envs",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.scene",
+          "isaaclab.sensors",
+          "isaaclab.utils.noise",
+          "isaaclab.utils",
+          "atec_rl_lab.tasks.task_base.mdp",
+          "atec_rl_lab.assets",
+          "atec_rl_lab.assets.robots",
+          "terrain_base"
+        ]
+      },
+      "manager_term_counts": {
+        "ObsTerm(": 14,
+        "RewTerm(": 2,
+        "EventTerm(": 3,
+        "DoneTerm(": 4
+      }
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_base/mdp/__init__.py",
+      "exists": true,
+      "bytes": 62,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 3,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/07."
+      ],
+      "keyword_counts": {
+        "reward": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "rewards"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_base/mdp/rewards.py",
+      "exists": true,
+      "bytes": 1081,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 43,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/07."
+      ],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "ATEC scoring criteria",
+        "classes": [],
+        "functions": [
+          "elapsed_time",
+          "distance_from_origin"
+        ],
+        "imports": [
+          "__future__",
+          "torch",
+          "typing",
+          "isaaclab.assets",
+          "isaaclab.managers"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_base/terrain_base.py",
+      "exists": true,
+      "bytes": 7076,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 170,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/06.",
+        "# copy from btx0424"
+      ],
+      "keyword_counts": {
+        "ppo": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "BetterTerrainImporter",
+          "GroundPlaneCfg",
+          "BetterTerrainGeneratorCfg",
+          "BetterTerrainGenerator"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__",
+          "trimesh",
+          "numpy",
+          "isaaclab.terrains",
+          "isaaclab.sim",
+          "isaaclab.utils",
+          "isaaclab.terrains",
+          "isaaclab.sim.spawners.spawner_cfg",
+          "isaaclab.sim.spawners.from_files",
+          "isaaclab.sim.spawners",
+          "atec_rl_lab.assets"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_d/__init__.py",
+      "exists": true,
+      "bytes": 1683,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 61,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "wheel": 4
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "gymnasium",
+          "terrain",
+          "env_cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_d/env_cfg.py",
+      "exists": true,
+      "bytes": 11627,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 310,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/06."
+      ],
+      "keyword_counts": {
+        "action": 18,
+        "contact": 5,
+        "place": 12,
+        "reward": 10,
+        "termination": 14,
+        "wheel": 23
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Implementation of Task D environment configuration with different robots.",
+        "classes": [
+          "RewardsCfg",
+          "TaskDTerminationsCfg",
+          "TaskDEnvCfg",
+          "TaskDEnvG1Cfg",
+          "TaskDEnvTron1Cfg",
+          "TaskDEnvTron2ALeggedCfg",
+          "TaskDEnvTron2AWheelCfg",
+          "TaskDEnvB2Cfg",
+          "TaskDEnvB2WCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "copy",
+          "isaaclab.utils",
+          "atec_rl_lab.tasks.task_d.mdp",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.assets",
+          "isaaclab.sensors",
+          "isaaclab.sim",
+          "atec_rl_lab.tasks.task_base",
+          "atec_rl_lab.tasks.task_base.envs_base_cfg",
+          "terrain"
+        ]
+      },
+      "manager_term_counts": {
+        "RewTerm(": 2,
+        "DoneTerm(": 1
+      }
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_d/mdp/__init__.py",
+      "exists": true,
+      "bytes": 51,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 2,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "reward": 1,
+        "termination": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "rewards",
+          "terminations"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_d/mdp/rewards.py",
+      "exists": true,
+      "bytes": 13055,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 352,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "reward": 76
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "RewardCrossX",
+          "RewardBoxXInRange"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__",
+          "torch",
+          "typing",
+          "isaaclab.sim",
+          "isaaclab.managers.manager_base"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_d/mdp/terminations.py",
+      "exists": true,
+      "bytes": 569,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 21,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 4/4/26."
+      ],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "robot_x_greater_than"
+        ],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.managers"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_d/terrain.py",
+      "exists": true,
+      "bytes": 6739,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 173,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "PitAndPlatformTerrainCfg",
+          "PlatformTerrainCfg"
+        ],
+        "functions": [
+          "pit_and_platform_terrain",
+          "platform_terrain"
+        ],
+        "imports": [
+          "__future__",
+          "trimesh",
+          "numpy",
+          "random",
+          "isaaclab.sim",
+          "isaaclab.terrains",
+          "isaaclab.terrains.trimesh.utils",
+          "isaaclab.utils",
+          "atec_rl_lab.assets",
+          "atec_rl_lab.tasks.task_base"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_e/__init__.py",
+      "exists": true,
+      "bytes": 327,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 14,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "gymnasium",
+          "env_cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_e/env_cfg.py",
+      "exists": true,
+      "bytes": 10020,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 261,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Per-object 2-D bounding-box half-extents (world XY, metres, scale=1).",
+        "# Must stay in sync with OBJ_HALF_EXTENTS in scripts/act/task_e/config.py.",
+        "# Task-E global camera used by ACT evaluation/deployment."
+      ],
+      "keyword_counts": {
+        "action": 5,
+        "command": 2,
+        "contact": 1,
+        "grasp": 3,
+        "place": 8,
+        "reward": 6,
+        "termination": 10,
+        "wheel": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "TaskERewardsCfg",
+          "TaskETerminationsCfg",
+          "TaskEObservationsCfg",
+          "TaskESceneCfg",
+          "TaskEEnvCfg",
+          "TaskEEnvPiperCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.utils",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.envs",
+          "isaaclab.sensors",
+          "isaaclab.utils.noise",
+          "isaaclab.sim",
+          "atec_rl_lab.tasks.task_base",
+          "atec_rl_lab.tasks.task_base.envs_base_cfg",
+          "atec_rl_lab.tasks.task_base.envs_base_cfg",
+          "atec_rl_lab.assets.objects",
+          "atec_rl_lab.tasks.task_e.mdp.terminations",
+          "atec_rl_lab.tasks.task_e.mdp",
+          "terrain"
+        ]
+      },
+      "manager_term_counts": {
+        "ObsTerm(": 7,
+        "RewTerm(": 2,
+        "DoneTerm(": 1
+      }
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_e/mdp/__init__.py",
+      "exists": true,
+      "bytes": 51,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 2,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "reward": 1,
+        "termination": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "rewards",
+          "terminations"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_e/mdp/rewards.py",
+      "exists": true,
+      "bytes": 3827,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 122,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "grasp": 12,
+        "reward": 7
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "ObjectsInBasket",
+          "GraspedObjectsByEE"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.managers",
+          "isaaclab.managers.manager_base"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_e/mdp/terminations.py",
+      "exists": true,
+      "bytes": 1472,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 45,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 4/4/26."
+      ],
+      "keyword_counts": {
+        "termination": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "ObjectsInBasketDone"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.managers",
+          "isaaclab.managers.manager_base"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/tasks/task_e/terrain.py",
+      "exists": true,
+      "bytes": 724,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 21,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "isaaclab.terrains",
+          "isaaclab.terrains",
+          "isaaclab.sim",
+          "atec_rl_lab.tasks.task_base",
+          "atec_rl_lab.assets"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/__init__.py",
+      "exists": true,
+      "bytes": 27,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 2,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "locomotion"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/act/__init__.py",
+      "exists": true,
+      "bytes": 20,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 2,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "act"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/act/act/detr/backbone.py",
+      "exists": true,
+      "bytes": 4915,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 129,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved"
+      ],
+      "keyword_counts": {
+        "place": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Backbone modules.",
+        "classes": [
+          "FrozenBatchNorm2d",
+          "BackboneBase",
+          "Backbone",
+          "Joiner"
+        ],
+        "functions": [
+          "build_backbone"
+        ],
+        "imports": [
+          "collections",
+          "torch",
+          "torch.nn.functional",
+          "torchvision",
+          "torch",
+          "torchvision.models._utils",
+          "typing",
+          "atec_rl_lab.train.act.act.utils",
+          "atec_rl_lab.train.act.act.detr.position_encoding",
+          "IPython"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/act/act/detr/detr_vae.py",
+      "exists": true,
+      "bytes": 6920,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 141,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved"
+      ],
+      "keyword_counts": {
+        "action": 15
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "DETR model and criterion classes.",
+        "classes": [
+          "DETRVAE"
+        ],
+        "functions": [
+          "reparametrize",
+          "get_sinusoid_encoding_table",
+          "build_encoder"
+        ],
+        "imports": [
+          "torch",
+          "torch",
+          "torch.autograd",
+          "atec_rl_lab.train.act.act.detr.transformer",
+          "numpy",
+          "IPython"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/act/act/detr/position_encoding.py",
+      "exists": true,
+      "bytes": 3411,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 93,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved"
+      ],
+      "keyword_counts": {
+        "ppo": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Various positional encodings for the transformer.",
+        "classes": [
+          "PositionEmbeddingSine",
+          "PositionEmbeddingLearned"
+        ],
+        "functions": [
+          "build_position_encoding"
+        ],
+        "imports": [
+          "math",
+          "torch",
+          "torch",
+          "atec_rl_lab.train.act.act.utils",
+          "IPython"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/act/act/detr/transformer.py",
+      "exists": true,
+      "bytes": 12985,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 313,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved"
+      ],
+      "keyword_counts": {
+        "option": 39
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "DETR Transformer class.\n\nCopy-paste from torch.nn.Transformer with modifications:\n    * positional encodings are passed in MHattention\n    * extra LN at the end of encoder is removed\n    * decoder returns a stack of activations from all decoding layers",
+        "classes": [
+          "Transformer",
+          "TransformerEncoder",
+          "TransformerDecoder",
+          "TransformerEncoderLayer",
+          "TransformerDecoderLayer"
+        ],
+        "functions": [
+          "_get_clones",
+          "build_transformer",
+          "_get_activation_fn"
+        ],
+        "imports": [
+          "copy",
+          "typing",
+          "torch",
+          "torch.nn.functional",
+          "torch",
+          "IPython"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/act/act/utils.py",
+      "exists": true,
+      "bytes": 5800,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 161,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 6,
+        "option": 2,
+        "ppo": 1,
+        "reward": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "NestedTensor",
+          "IterationBasedBatchSampler"
+        ],
+        "functions": [
+          "is_dist_avail_and_initialized",
+          "get_rank",
+          "is_main_process",
+          "worker_init_fn",
+          "load_content_from_h5_file",
+          "load_hdf5",
+          "load_traj_hdf5",
+          "load_demo_dataset"
+        ],
+        "imports": [
+          "torch.utils.data.sampler",
+          "numpy",
+          "torch",
+          "torch.distributed",
+          "torch",
+          "h5py",
+          "typing"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/__init__.py",
+      "exists": true,
+      "bytes": 74,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 3,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Locomotion environments for legged robots.",
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "velocity"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/__init__.py",
+      "exists": true,
+      "bytes": 235,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 9,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "command": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Locomotion environments with velocity-tracking commands.\n\nThese environments are based on the `legged_gym` environments provided by Rudin et al.\n\nReference:\n    https://github.com/leggedrobotics/legged_gym",
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "config"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/__init__.py",
+      "exists": true,
+      "bytes": 143,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 5,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Configurations for velocity-based locomotion environments.",
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "quadruped"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/__init__.py",
+      "exists": true,
+      "bytes": 143,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 5,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Configurations for velocity-based locomotion environments.",
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "unitree_b2"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/__init__.py",
+      "exists": true,
+      "bytes": 5802,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 159,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab",
+        "# Register Gym environments."
+      ],
+      "keyword_counts": {
+        "ppo": 30
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "gymnasium",
+          ""
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/agents/__init__.py",
+      "exists": true,
+      "bytes": 0,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 0,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": []
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/agents/rsl_rl_ppo_cfg.py",
+      "exists": true,
+      "bytes": 1479,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 53,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {
+        "ppo": 9
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "UnitreeB2RoughPPORunnerCfg",
+          "UnitreeB2FlatPPORunnerCfg",
+          "UnitreeB2RoughStraightPPORunnerCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.utils",
+          "isaaclab_rl.rsl_rl"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/agents/rsl_rl_ppo_flat_b2w_omni_cfg.py",
+      "exists": true,
+      "bytes": 546,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 14,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "ppo": 7
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "UnitreeB2WPiperFlatOmniPPORunnerCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.utils",
+          "rsl_rl_ppo_omni_cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/agents/rsl_rl_ppo_omni_cfg.py",
+      "exists": true,
+      "bytes": 478,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 14,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "ppo": 6
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "UnitreeB2WPiperRoughOmniPPORunnerCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.utils",
+          "rsl_rl_ppo_cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/agents/rsl_rl_ppo_taskd_cfg.py",
+      "exists": true,
+      "bytes": 4214,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 139,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "ppo": 32
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "TaskDOmniPPORunnerCfg",
+          "TaskDOmniEasyPPORunnerCfg",
+          "TaskDOmniMediumPPORunnerCfg",
+          "TaskDOmniOfficialPPORunnerCfg",
+          "TaskDFlatPretrainPPORunnerCfg",
+          "TaskFShortWalkPPORunnerCfg",
+          "TaskFShortOmniPPORunnerCfg",
+          "TaskFShortOmniFastPPORunnerCfg",
+          "TaskFShortOmniRobustPPORunnerCfg",
+          "TaskFShortOmniBalancedPPORunnerCfg",
+          "TaskFShortOmniDRPPORunnerCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.utils",
+          "rsl_rl_ppo_cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/b2w_omni_env_cfg.py",
+      "exists": true,
+      "bytes": 8859,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 192,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 10,
+        "command": 7,
+        "contact": 9,
+        "curriculum": 3,
+        "heading": 3,
+        "place": 2,
+        "reward": 45,
+        "termination": 2,
+        "wheel": 18
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "UnitreeB2WPiperRoughOmniEnvCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.utils",
+          "atec_rl_lab.train.locomotion.velocity.velocity_env_cfg",
+          "atec_rl_lab.assets.robots",
+          "atec_rl_lab.train.locomotion.velocity.mdp"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/flat_b2w_omni_env_cfg.py",
+      "exists": true,
+      "bytes": 1693,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 49,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {
+        "curriculum": 2,
+        "place": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "UnitreeB2WPiperFlatOmniEnvCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.utils",
+          "b2w_omni_env_cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/flat_env_cfg.py",
+      "exists": true,
+      "bytes": 1005,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 28,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {
+        "curriculum": 2,
+        "reward": 5
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "UnitreeB2FlatEnvCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.utils",
+          "atec_rl_lab.train.locomotion.velocity.config.quadruped.unitree_b2.rough_env_cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/rough_env_cfg.py",
+      "exists": true,
+      "bytes": 9460,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 191,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {
+        "action": 7,
+        "command": 20,
+        "contact": 11,
+        "curriculum": 9,
+        "heading": 4,
+        "place": 2,
+        "reward": 57,
+        "termination": 3,
+        "wheel": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "UnitreeB2RoughEnvCfg",
+          "UnitreeB2RoughStraightEnvCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "isaaclab.utils",
+          "atec_rl_lab.train.locomotion.velocity.velocity_env_cfg",
+          "atec_rl_lab.assets.robots"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/task_f_flat_env_cfg.py",
+      "exists": true,
+      "bytes": 23150,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 580,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 7,
+        "command": 45,
+        "contact": 10,
+        "curriculum": 3,
+        "heading": 5,
+        "place": 5,
+        "reward": 57,
+        "stability": 1,
+        "termination": 15,
+        "wheel": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Flat-terrain version of official Task D (B2W omni, pit-and-platform replaced by plane, box pushing).\n\nExtends ``TaskDOmniEnvOfficialCfg`` with:\n- Flat plane terrain (no pit, no platform)\n- All other official Task D settings unchanged (box, 61D obs, rewards, terminations, episode length)",
+        "classes": [
+          "UnitreeB2WTaskFFlatEnvCfg",
+          "UnitreeB2WTaskFShortWalkEnvCfg",
+          "UnitreeB2WTaskFShortOmniEnvCfg",
+          "UnitreeB2WTaskFShortOmniFastEnvCfg",
+          "UnitreeB2WTaskFShortOmniRobustEnvCfg",
+          "UnitreeB2WTaskFShortOmniBalancedEnvCfg",
+          "UnitreeB2WTaskFShortOmniDREnvCfg"
+        ],
+        "functions": [
+          "_taskf_stage_progress_gated",
+          "_taskf_success_termination",
+          "_short_walk_distance_reached",
+          "_short_walk_distance_reward",
+          "_short_walk_robot_x_progress",
+          "_short_walk_timeout_penalty",
+          "_taskf_box_local_x_progress",
+          "_taskf_push_ready_reward"
+        ],
+        "imports": [
+          "isaaclab.sim",
+          "isaaclab.utils.math",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.utils",
+          "torch",
+          "atec_rl_lab.train.locomotion.velocity.mdp",
+          "taskd_omni_env_cfg"
+        ]
+      },
+      "manager_term_counts": {
+        "RewTerm(": 10,
+        "EventTerm(": 6,
+        "DoneTerm(": 3
+      }
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/config/quadruped/unitree_b2/taskd_omni_env_cfg.py",
+      "exists": true,
+      "bytes": 8299,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 214,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 2,
+        "command": 2,
+        "curriculum": 4,
+        "place": 1,
+        "reward": 19,
+        "termination": 3
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Task D fine-tuning env configs for B2W omni (pit-and-platform terrain, box pushing).\n\nExtends ``UnitreeB2WPiperRoughOmniEnvCfg`` with:\n- Pit-and-platform terrain (parameterized width/height)\n- Pushable box in the scene\n- 8 extra observation terms (61D total)\n- Task D dense rewards (replacing velocity-tracking)",
+        "classes": [
+          "TaskDOmniEnvCfg",
+          "TaskDOmniEnvEasyCfg",
+          "TaskDOmniEnvMediumCfg",
+          "TaskDOmniEnvOfficialCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "copy",
+          "isaaclab.sim",
+          "isaaclab.assets",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.utils",
+          "atec_rl_lab.train.locomotion.velocity.mdp",
+          "atec_rl_lab.tasks.task_d.mdp",
+          "atec_rl_lab.tasks.task_d.terrain",
+          "b2w_omni_env_cfg"
+        ]
+      },
+      "manager_term_counts": {
+        "ObsTerm(": 5,
+        "RewTerm(": 7,
+        "EventTerm(": 1,
+        "DoneTerm(": 1
+      }
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/mdp/__init__.py",
+      "exists": true,
+      "bytes": 728,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 14,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "command": 1,
+        "curriculum": 1,
+        "reward": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "This sub-module contains the functions that are specific to the locomotion environments.",
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "isaaclab.envs.mdp",
+          "isaaclab_tasks.manager_based.locomotion.velocity.mdp",
+          "atec_rl_lab.train.locomotion.velocity.mdp.commands",
+          "curriculums",
+          "atec_rl_lab.train.locomotion.velocity.mdp.events",
+          "observations",
+          "atec_rl_lab.train.locomotion.velocity.mdp.rewards",
+          "utils",
+          "taskd_observations",
+          "taskd_rewards"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/mdp/commands.py",
+      "exists": true,
+      "bytes": 11202,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 287,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {
+        "action": 1,
+        "command": 108,
+        "heading": 9,
+        "place": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "UniformThresholdVelocityCommand",
+          "UniformThresholdVelocityCommandCfg",
+          "DiscreteCommandController",
+          "ModeBasedVelocityCommand",
+          "ModeBasedVelocityCommandCfg",
+          "DiscreteCommandControllerCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "__future__",
+          "collections.abc",
+          "typing",
+          "torch",
+          "isaaclab.managers",
+          "isaaclab.utils",
+          "atec_rl_lab.train.locomotion.velocity.mdp",
+          "utils"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/mdp/curriculums.py",
+      "exists": true,
+      "bytes": 4619,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 96,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {
+        "command": 19,
+        "curriculum": 5,
+        "reward": 16
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Common functions that can be used to create curriculum for the learning environment.\n\nThe functions can be passed to the :class:`isaaclab.managers.CurriculumTermCfg` object to enable\nthe curriculum introduced by the function.",
+        "classes": [],
+        "functions": [
+          "command_levels_lin_vel",
+          "command_levels_ang_vel"
+        ],
+        "imports": [
+          "__future__",
+          "collections.abc",
+          "typing",
+          "torch"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/mdp/events.py",
+      "exists": true,
+      "bytes": 11655,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 270,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {
+        "option": 2,
+        "ppo": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "randomize_rigid_body_inertia",
+          "randomize_com_positions",
+          "_randomize_prop_by_op",
+          "reset_root_state_uniform"
+        ],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.utils.math",
+          "isaaclab.assets",
+          "isaaclab.managers",
+          "utils"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/mdp/observations.py",
+      "exists": true,
+      "bytes": 1368,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 34,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {
+        "wheel": 4
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "joint_pos_rel_without_wheel",
+          "phase"
+        ],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.assets",
+          "isaaclab.managers"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/mdp/rewards.py",
+      "exists": true,
+      "bytes": 32774,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 686,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab",
+        "# def smoothness_1(env: ManagerBasedRLEnv) -> torch.Tensor:",
+        "#     # Penalize changes in actions",
+        "#     diff = torch.square(env.action_manager.action - env.action_manager.prev_action)",
+        "#     diff = diff * (env.action_manager.prev_action[:, :] != 0)  # ignore first step",
+        "#     return torch.sum(diff, dim=1)",
+        "# def smoothness_2(env: ManagerBasedRLEnv) -> torch.Tensor:",
+        "#     # Penalize changes in actions",
+        "#     diff = torch.square(",
+        "#         env.action_manager.action - 2 * env.action_manager.prev_action",
+        "#         + env.action_manager.prev_prev_action",
+        "#     )",
+        "#     diff = diff * (env.action_manager.prev_action[:, :] != 0)  # ignore first step",
+        "#     diff = diff * (env.action_manager.prev_prev_action[:, :] != 0)  # ignore second step",
+        "#     return torch.sum(diff, dim=1)"
+      ],
+      "keyword_counts": {
+        "action": 41,
+        "command": 80,
+        "contact": 97,
+        "ppo": 4,
+        "reward": 175,
+        "wheel": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "GaitReward"
+        ],
+        "functions": [
+          "track_lin_vel_xy_exp",
+          "track_ang_vel_z_exp",
+          "track_lin_vel_xy_yaw_frame_exp",
+          "track_ang_vel_z_world_exp",
+          "joint_power",
+          "stand_still",
+          "joint_pos_penalty",
+          "wheel_vel_penalty",
+          "joint_mirror",
+          "action_mirror",
+          "action_sync",
+          "feet_air_time",
+          "feet_air_time_positive_biped",
+          "feet_air_time_variance_penalty",
+          "feet_contact",
+          "feet_contact_without_cmd",
+          "feet_stumble",
+          "feet_distance_y_exp",
+          "feet_distance_xy_exp",
+          "feet_height",
+          "feet_height_body",
+          "feet_slide",
+          "upward",
+          "base_height_l2",
+          "lin_vel_z_l2",
+          "ang_vel_xy_l2",
+          "undesired_contacts",
+          "flat_orientation_l2"
+        ],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.utils.math",
+          "isaaclab.assets",
+          "isaaclab.envs",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.sensors",
+          "isaaclab.utils.math"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/mdp/taskd_observations.py",
+      "exists": true,
+      "bytes": 8557,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 245,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Custom observation term functions for Task D (B2W omni fine-tuning).\n\nEach function matches ``ObsTerm.func`` signature ``(env, **kwargs) -> torch.Tensor``.",
+        "classes": [],
+        "functions": [
+          "_ensure_taskd_score_buffers",
+          "taskd_reset_buffers",
+          "_compute_pseudo_score",
+          "taskd_score_norm",
+          "taskd_stage_onehot",
+          "taskd_box_detected",
+          "taskd_box_bearing",
+          "taskd_box_distance_norm"
+        ],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.assets",
+          "isaaclab.managers",
+          "isaaclab.utils.math"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/mdp/taskd_rewards.py",
+      "exists": true,
+      "bytes": 10355,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 308,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Copyright (c) 2026, ATEC 2026 Project Developers.",
+        "# All rights reserved.",
+        "# SPDX-License-Identifier: BSD-3-Clause"
+      ],
+      "keyword_counts": {
+        "action": 16,
+        "reward": 24,
+        "termination": 3
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Custom reward terms for Task D (box-pushing) fine-tuning.\n\nEach function matches the ``RewardTerm.func`` signature\n``(env, **kwargs) -> torch.Tensor`` and returns a 1-D tensor of shape\n``[num_envs]``.",
+        "classes": [],
+        "functions": [
+          "box_x_progress",
+          "stage_progress",
+          "alignment_with_box",
+          "taskd_fall_penalty",
+          "taskd_action_smoothness",
+          "distance_to_box_exp",
+          "stage_progress_gated",
+          "taskd_success"
+        ],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch",
+          "isaaclab.utils.math",
+          "isaaclab.assets",
+          "isaaclab.managers"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/mdp/utils.py",
+      "exists": true,
+      "bytes": 5469,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 126,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab"
+      ],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Utility functions for terrain-aware operations.",
+        "classes": [],
+        "functions": [
+          "_get_terrain_column_range",
+          "is_env_assigned_to_terrain",
+          "is_robot_on_terrain"
+        ],
+        "imports": [
+          "__future__",
+          "typing",
+          "torch"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/train/locomotion/velocity/velocity_env_cfg.py",
+      "exists": true,
+      "bytes": 23295,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 736,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Reference: https://github.com/fan-ziqi/robot_lab",
+        "# Pre-defined configs",
+        "# Scene definition",
+        "# MDP settings",
+        "# Environment configuration"
+      ],
+      "keyword_counts": {
+        "action": 18,
+        "command": 34,
+        "contact": 29,
+        "curriculum": 11,
+        "heading": 4,
+        "reward": 19,
+        "termination": 7,
+        "wheel": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "MySceneCfg",
+          "CommandsCfg",
+          "ActionsCfg",
+          "ObservationsCfg",
+          "EventCfg",
+          "RewardsCfg",
+          "TerminationsCfg",
+          "CurriculumCfg",
+          "LocomotionVelocityRoughEnvCfg"
+        ],
+        "functions": [],
+        "imports": [
+          "math",
+          "dataclasses",
+          "isaaclab.sim",
+          "isaaclab.assets",
+          "isaaclab.envs",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.managers",
+          "isaaclab.scene",
+          "isaaclab.sensors",
+          "isaaclab.terrains",
+          "isaaclab.utils",
+          "isaaclab.utils.noise",
+          "atec_rl_lab.train.locomotion.velocity.mdp",
+          "atec_rl_lab.assets",
+          "isaaclab.terrains.config.rough"
+        ]
+      },
+      "manager_term_counts": {
+        "ObsTerm(": 17,
+        "RewTerm(": 39,
+        "EventTerm(": 10,
+        "DoneTerm(": 3,
+        "CurrTerm(": 3
+      }
+    },
+    {
+      "path": "src/atec_rl_lab/utils/__init__.py",
+      "exists": true,
+      "bytes": 89,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 3,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": [
+          "cartesian_controller"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "src/atec_rl_lab/utils/cartesian_controller.py",
+      "exists": true,
+      "bytes": 9897,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 260,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "command": 22,
+        "option": 3,
+        "ppo": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Cartesian-space IK interface for robot end-effector control.\n\nExample usage::\n\n    from atec_rl_lab.utils import CartesianController\n\n    ctrl = CartesianController(\n        robot=env.scene.articulations[\"robot\"],\n        ee_body_name=\"gripper_base\",\n        arm_joint_names=[\"joint1\", \"joint2\", \"joint3\", \"joint4\", \"joint5\", \"joint6\"],\n        num_envs=env.num_envs,\n        device=env.device,\n    )\n    ctrl.reset()\n\n    # In simulation loop:\n    arm_jpos_des = ctrl.compute(ee_pos_w, ee_quat_w)  # world-frame target\n    # or\n    arm_jpos_des = ctrl.compute_base(ee_pos_b, ee_quat_b)  # base-frame target",
+        "classes": [
+          "CartesianController"
+        ],
+        "functions": [],
+        "imports": [
+          "torch",
+          "isaaclab.assets",
+          "isaaclab.controllers",
+          "isaaclab.utils.math"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "submission/Dockerfile",
+      "exists": true,
+      "bytes": 2150,
+      "suffix": "[none]",
+      "read_status": "full_text_read",
+      "line_count": 63,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 基础镜像（选手可自由选择）",
+        "# 设置时区（不要改）",
+        "# 基础设置（不要改）",
+        "# 将镜像自带的 python ac2 虚拟环境所有者改为 admin 用户（选手根据实际情况调整）",
+        "# 设置 pip 源（选手根据实际情况调整）",
+        "# 使用 admin 用户运行（不要改）",
+        "# 工作目录（不要改）",
+        "# 选手的文件都要放到 solution 目录下（不要改）",
+        "# 通用文件：run.sh，requirements.txt，server.py",
+        "# 主入口文件",
+        "# Policy files (required for inference)",
+        "# 赋予 run.sh 可执行权限（不要改）",
+        "# 在工作目录下创建虚拟环境软链接，复用镜像自带的 python ac2 虚拟环境（选手根据实际情况调整）",
+        "# python 虚拟环境设置，并安装HTTP服务所需依赖（不要改）",
+        "# 依赖安装（选手根据实际情况调整）",
+        "# 选手镜像启动命令（不要改）"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "submission/__init__.py",
+      "exists": true,
+      "bytes": 0,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 0,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [],
+        "imports": []
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "submission/models/.gitkeep",
+      "exists": true,
+      "bytes": 1,
+      "suffix": "[none]",
+      "read_status": "full_text_read",
+      "line_count": 1,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "submission/requirements.txt",
+      "exists": true,
+      "bytes": 38,
+      "suffix": ".txt",
+      "read_status": "full_text_read",
+      "line_count": 4,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "submission/run.sh",
+      "exists": true,
+      "bytes": 227,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 6,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "submission/server.py",
+      "exists": true,
+      "bytes": 5220,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 157,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Setup logging"
+      ],
+      "keyword_counts": {
+        "action": 2,
+        "option": 6,
+        "ppo": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "setup_logging",
+          "step",
+          "reset",
+          "synchronize",
+          "health",
+          "stop",
+          "quit"
+        ],
+        "imports": [
+          "fastapi",
+          "fastapi.responses",
+          "logging",
+          "os",
+          "sys",
+          "signal",
+          "threading",
+          "base64",
+          "torch",
+          "pickle",
+          "json",
+          "io",
+          "numpy",
+          "typing"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "submission/solution.py",
+      "exists": true,
+      "bytes": 74893,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 1608,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 240,
+        "command": 51,
+        "contact": 25,
+        "heading": 16,
+        "place": 1,
+        "state machine": 5,
+        "wheel": 41
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "AlgSolution"
+        ],
+        "functions": [],
+        "imports": [
+          "os",
+          "importlib",
+          "numpy",
+          "torch"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/debug_task_a_motion.py",
+      "exists": true,
+      "bytes": 3637,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 99,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Ensure repo root is on sys.path so we can import submission/.",
+        "# The activation scripts add src/ to PYTHONPATH for atec_rl_lab."
+      ],
+      "keyword_counts": {
+        "action": 16,
+        "reward": 9,
+        "wheel": 6
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "main"
+        ],
+        "imports": [
+          "argparse",
+          "os",
+          "sys",
+          "isaaclab.app",
+          "gymnasium",
+          "torch",
+          "isaaclab.envs",
+          "isaaclab_tasks.utils",
+          "atec_rl_lab.tasks",
+          "submission.solution"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/list_envs.py",
+      "exists": true,
+      "bytes": 4327,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 135,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "List Gym environments registered by ATEC files without importing Isaac Sim/Kit.\n\nThis script avoids `import atec_rl_lab.tasks` because that may import IsaacLab/Omniverse modules (e.g., `carb`)\nin a pure Python environment. Instead, it scans task modules and executes only `gym.register(...)` statements.",
+        "classes": [],
+        "functions": [
+          "_project_root",
+          "_find_python_files",
+          "_exec_only_gym_register",
+          "_module_name_for_file",
+          "_registration_roots",
+          "discover_tasks_without_import",
+          "main"
+        ],
+        "imports": [
+          "__future__",
+          "ast",
+          "sys",
+          "types",
+          "pathlib",
+          "gymnasium",
+          "prettytable"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/play_task.py",
+      "exists": true,
+      "bytes": 39328,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 1056,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/02/07.",
+        "# Ensure repo root is on sys.path so we can import submission/.",
+        "# The activation scripts add src/ to PYTHONPATH for atec_rl_lab.",
+        "# -----------------------------------------------------------------------------",
+        "# CLI",
+        "# -----------------------------------------------------------------------------",
+        "# Isaac Sim / Kit args",
+        "# If recording video, need cameras enabled in IsaacLab/Kit",
+        "# -----------------------------------------------------------------------------",
+        "# Launch Isaac Sim / Kit",
+        "# -----------------------------------------------------------------------------",
+        "# -----------------------------------------------------------------------------",
+        "# Imports AFTER simulation_app is created (IsaacLab pattern)",
+        "# -----------------------------------------------------------------------------"
+      ],
+      "keyword_counts": {
+        "action": 27,
+        "command": 58,
+        "option": 1,
+        "place": 1,
+        "release": 1,
+        "reward": 15
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "IsaacKeyboardTeleop",
+          "WebTeleopState"
+        ],
+        "functions": [
+          "_make_web_teleop_handler",
+          "_start_web_teleop_server",
+          "_apply_robot_teleport",
+          "_video_timestamp",
+          "_video_output_dir",
+          "_video_output_path",
+          "_apply_camera_mode",
+          "_capture_manual_frame",
+          "play"
+        ],
+        "imports": [
+          "argparse",
+          "io",
+          "os",
+          "sys",
+          "time",
+          "json",
+          "threading",
+          "http.server",
+          "isaaclab.app",
+          "gymnasium",
+          "imageio.v2",
+          "numpy",
+          "torch",
+          "isaaclab.envs",
+          "isaaclab.utils.dict",
+          "atec_rl_lab.tasks",
+          "isaaclab_tasks.utils",
+          "rl_utils",
+          "submission.solution"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/plot_training_curves.py",
+      "exists": true,
+      "bytes": 5899,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 198,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 1,
+        "reward": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Plot README-ready training curves from local TensorBoard event logs.",
+        "classes": [
+          "ScalarSeries"
+        ],
+        "functions": [
+          "_project_root",
+          "_ensure_plot_deps",
+          "_ema",
+          "_load_scalar",
+          "_parse_run_specs",
+          "_plot",
+          "main"
+        ],
+        "imports": [
+          "__future__",
+          "argparse",
+          "os",
+          "sys",
+          "dataclasses",
+          "pathlib"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/rl_utils.py",
+      "exists": true,
+      "bytes": 2761,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 73,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "camera_follow",
+          "set_fixed_camera"
+        ],
+        "imports": [
+          "torch",
+          "isaaclab.utils.math"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/rsl_rl/cli_args.py",
+      "exists": true,
+      "bytes": 3423,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 86,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 1,
+        "command": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "add_rsl_rl_args",
+          "parse_rsl_rl_cfg",
+          "update_rsl_rl_cfg"
+        ],
+        "imports": [
+          "__future__",
+          "argparse",
+          "random",
+          "typing"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/rsl_rl/play.py",
+      "exists": true,
+      "bytes": 9105,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 238,
+      "replacement_character_count": 0,
+      "headings": [
+        "# local imports",
+        "# add argparse arguments",
+        "# append RSL-RL cli arguments",
+        "# append AppLauncher cli args",
+        "# parse the arguments",
+        "# always enable cameras to record video",
+        "# clear out sys.argv for Hydra",
+        "# launch omniverse app",
+        "# PLACEHOLDER: Extension template (do not remove this comment)"
+      ],
+      "keyword_counts": {
+        "action": 8,
+        "command": 2,
+        "curriculum": 3,
+        "distill": 3,
+        "place": 1,
+        "ppo": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Script to play a checkpoint if an RL agent from RSL-RL.",
+        "classes": [],
+        "functions": [
+          "main"
+        ],
+        "imports": [
+          "argparse",
+          "os",
+          "sys",
+          "isaaclab.app",
+          "cli_args",
+          "os",
+          "time",
+          "gymnasium",
+          "torch",
+          "rsl_rl.runners",
+          "isaaclab.envs",
+          "isaaclab.managers",
+          "isaaclab.utils.assets",
+          "isaaclab.utils.dict",
+          "isaaclab_rl.rsl_rl",
+          "isaaclab_rl.utils.pretrained_checkpoint",
+          "isaaclab_tasks.utils",
+          "isaaclab_tasks.utils.hydra",
+          "atec_rl_lab.train",
+          "rl_utils"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/rsl_rl/train.py",
+      "exists": true,
+      "bytes": 17671,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 432,
+      "replacement_character_count": 0,
+      "headings": [
+        "# local imports",
+        "# add argparse arguments",
+        "# append RSL-RL cli arguments",
+        "# append AppLauncher cli args",
+        "# always enable cameras to record video",
+        "# clear out sys.argv for Hydra",
+        "# launch omniverse app",
+        "# check minimum supported rsl-rl version",
+        "# import logger",
+        "# PLACEHOLDER: Extension template (do not remove this comment)"
+      ],
+      "keyword_counts": {
+        "action": 11,
+        "command": 3,
+        "distill": 5,
+        "option": 1,
+        "place": 1,
+        "ppo": 5,
+        "wheel": 4
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Script to train RL agent with RSL-RL.",
+        "classes": [],
+        "functions": [
+          "_segmented_col_transfer_45_53",
+          "_segmented_col_transfer_53_61",
+          "_load_actor_weights_only",
+          "main"
+        ],
+        "imports": [
+          "argparse",
+          "sys",
+          "isaaclab.app",
+          "cli_args",
+          "importlib.metadata",
+          "platform",
+          "packaging",
+          "logging",
+          "os",
+          "time",
+          "datetime",
+          "gymnasium",
+          "torch",
+          "rsl_rl.runners",
+          "isaaclab.envs",
+          "isaaclab.utils.dict",
+          "isaaclab.utils.io",
+          "isaaclab_rl.rsl_rl",
+          "isaaclab_tasks.utils",
+          "isaaclab_tasks.utils.hydra",
+          "atec_rl_lab.train"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/view_env.py",
+      "exists": true,
+      "bytes": 6448,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 188,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ------------------------------------------------------------------",
+        "# Parse arguments",
+        "# ------------------------------------------------------------------",
+        "# Launch Omniverse app",
+        "# ------------------------------------------------------------------",
+        "# Imports that must come after AppLauncher",
+        "# ------------------------------------------------------------------",
+        "# Import the atec_rl_lab.train package so custom envs are registered"
+      ],
+      "keyword_counts": {
+        "action": 7,
+        "option": 1,
+        "reward": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Generic visualization script for any ManagerBasedRLEnvCfg.\n\nUsage:\n    python tools/atec/view_env.py --env_cfg <module_path>:<ClassName> [--num_envs N]\n\nExample:\n    python tools/atec/view_env.py \\\n        --env_cfg atec_rl_lab.train.locomotion.velocity.config.quadruped.unitree_b2.task_f_flat_env_cfg:UnitreeB2WTaskFFlatEnvCfg \\\n        --num_envs 1",
+        "classes": [],
+        "functions": [
+          "import_env_cfg",
+          "default_video_path",
+          "main"
+        ],
+        "imports": [
+          "argparse",
+          "datetime",
+          "importlib",
+          "itertools",
+          "pathlib",
+          "torch",
+          "isaaclab.app",
+          "imageio.v2",
+          "isaaclab.envs",
+          "isaaclab.envs",
+          "atec_rl_lab.train"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/view_robots.py",
+      "exists": true,
+      "bytes": 4354,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 109,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/01/28.",
+        "# create argparser",
+        "# append AppLauncher cli args",
+        "# parse the arguments",
+        "# launch omniverse app"
+      ],
+      "keyword_counts": {
+        "place": 11,
+        "wheel": 10
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "ATECSceneCfg"
+        ],
+        "functions": [
+          "main"
+        ],
+        "imports": [
+          "argparse",
+          "itertools",
+          "isaaclab.app",
+          "isaaclab.sim",
+          "isaaclab.assets",
+          "isaaclab.scene",
+          "dataclasses",
+          "atec_rl_lab.assets.robots"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/view_task_a.py",
+      "exists": true,
+      "bytes": 1703,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 57,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/01/28.",
+        "# create argparser",
+        "# append AppLauncher cli args",
+        "# parse the arguments",
+        "# launch omniverse app"
+      ],
+      "keyword_counts": {
+        "action": 5,
+        "reward": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "main"
+        ],
+        "imports": [
+          "argparse",
+          "itertools",
+          "torch",
+          "isaaclab.app",
+          "isaaclab.envs",
+          "atec_rl_lab.tasks.task_a"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/view_task_b.py",
+      "exists": true,
+      "bytes": 1704,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 58,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/01/28.",
+        "# create argparser",
+        "# append AppLauncher cli args",
+        "# parse the arguments",
+        "# launch omniverse app"
+      ],
+      "keyword_counts": {
+        "action": 5,
+        "reward": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "main"
+        ],
+        "imports": [
+          "argparse",
+          "itertools",
+          "torch",
+          "isaaclab.app",
+          "isaaclab.envs",
+          "atec_rl_lab.tasks.task_b"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/view_task_d.py",
+      "exists": true,
+      "bytes": 1712,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 58,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Created by skywoodsz on 2026/01/28.",
+        "# create argparser",
+        "# append AppLauncher cli args",
+        "# parse the arguments",
+        "# launch omniverse app"
+      ],
+      "keyword_counts": {
+        "action": 5,
+        "reward": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "main"
+        ],
+        "imports": [
+          "argparse",
+          "itertools",
+          "torch",
+          "isaaclab.app",
+          "isaaclab.envs",
+          "atec_rl_lab.tasks.task_d"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "tools/atec/view_task_e.py",
+      "exists": true,
+      "bytes": 1712,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 57,
+      "replacement_character_count": 0,
+      "headings": [
+        "# create argparser",
+        "# append AppLauncher cli args",
+        "# parse the arguments",
+        "# launch omniverse app"
+      ],
+      "keyword_counts": {
+        "action": 5,
+        "reward": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "main"
+        ],
+        "imports": [
+          "argparse",
+          "itertools",
+          "torch",
+          "isaaclab.app",
+          "isaaclab.sim",
+          "isaaclab.envs",
+          "atec_rl_lab.tasks.task_e.env_cfg"
+        ]
+      },
+      "manager_term_counts": {}
+    }
+  ]
+}

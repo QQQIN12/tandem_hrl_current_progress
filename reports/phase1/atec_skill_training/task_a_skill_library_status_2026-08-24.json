@@ -1,0 +1,875 @@
+{
+  "schema": "tandem.task_a.skill_library_status.v24",
+  "created_date": "2026-08-24",
+  "authoritative_scope": "current server evidence after slope family correction, temporal-impact and two independent learned Recovery PPO rejections, matched contact tracing, and rejected airborne pre-contact and late front-descent diagnostics",
+  "robot": "Unitree B2-W + Piper",
+  "asset_authority": "ATEC2026 official b2w_piper.usda",
+  "library_state": "provisional_candidates_only",
+  "production_mature_skill_count": 0,
+  "lower_frozen": false,
+  "upper_training_unblocked": false,
+  "common_unified_contract": {
+    "actor_observation_dim": 243,
+    "actor_observation_order": [
+      "canonical53",
+      "body_linear_velocity3",
+      "height_scan17x11"
+    ],
+    "critic_observation_dim": 243,
+    "critic_observation_order": [
+      "body_linear_velocity3",
+      "canonical53",
+      "height_scan17x11"
+    ],
+    "action_dim": 16,
+    "action_ownership": "legs12+wheels4",
+    "control_hz": 50,
+    "simulation_dt_s": 0.005,
+    "decimation": 4,
+    "leg_joint_order": [
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint",
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint",
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint",
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint"
+    ],
+    "wheel_joint_order": [
+      "FR_foot_joint",
+      "FL_foot_joint",
+      "RR_foot_joint",
+      "RL_foot_joint"
+    ],
+    "wheel_joint_order_basis": "active official B2-W action-term resolution; legacy canonical constants with *_foot_wheel_joint names are not the current official action ABI",
+    "leg_action_scale": {
+      "hip": 0.125,
+      "thigh_and_calf": 0.25
+    },
+    "canonical_wheel_action_scale": 5.0,
+    "wheel_action_clip": [-20.0, 20.0],
+    "arm_action_owned": false,
+    "actor_class": "ActorCritic",
+    "recurrent_state": null,
+    "terrain_label_observation": false,
+    "scripted_fsm": false
+  },
+  "status_semantics": {
+    "acquisition_candidate": "passes useful bounded gates but is not eligible for frozen deployment",
+    "legacy_candidate": "useful evidence under an older incompatible observation contract",
+    "rejected_branch": "evaluated and explicitly not eligible for promotion or identical retraining",
+    "accepted": "all independent, transition, safety, terrain, fixed-route and required robustness gates pass"
+  },
+  "unified_candidates": [
+    {
+      "name": "Traverse",
+      "status": "acquisition_candidate",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_official_riser/2026-08-24_18-11-54_unified_traverse_dense13_postliftcrosstrack_from_stable19_init0to6_fixedlr1e5_15_env2048_seed42/model_14.pt",
+      "evidence": [
+        {
+          "gate": "dense13_seed42_260env",
+          "success": 162,
+          "collision": 23,
+          "unfinished": 75,
+          "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_traverse_postliftcrosstrack_candidate14_dense13_fullcolumns_seed42.json"
+        },
+        {
+          "gate": "fixed4_seed42_80env",
+          "success": 54,
+          "collision": 9,
+          "unfinished": 17,
+          "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_traverse_postliftcrosstrack_candidate14_fixed4_fullcolumns_seed42.json"
+        }
+      ],
+      "open_failures": [
+        "high-riser completion remains weak",
+        "post-lift lateral and yaw stability is not accepted",
+        "single-seed acquisition evidence only",
+        "flat Turn composition collapsed to 40 success, 153 collision and 67 unfinished"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "Turn",
+      "status": "acquisition_candidate",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-33-46_unified_turn_canonical243_driftl1_wheelexcess_final_from_contm14_15_env2048_seed42/model_14.pt",
+      "evidence": [
+        {
+          "gate": "flat_nominal_bilateral_seed42",
+          "success": 32,
+          "envs": 32,
+          "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_final14_candidate_report.json"
+        },
+        {
+          "gate": "flat_perturbed_bilateral_seed42",
+          "success": 24,
+          "envs": 32,
+          "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_final14_candidate_report.json"
+        }
+      ],
+      "open_failures": [
+        "perturbed flat gate is 24/32",
+        "rare wheel-speed transients exceed 12 rad/s",
+        "terrain-contact deployment is rejected",
+        "not validated as a fixed-route Skill"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "HoldLateral",
+      "status": "acquisition_candidate",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_lateral_recovery/2026-08-24_21-02-05_unified_hold_lateral_recovery_from_transition14_15_env2048_seed42/model_14.pt",
+      "evidence": [
+        {
+          "gate": "hold_turn_hold_wz0p40_pre50_three_seeds",
+          "success": 96,
+          "envs": 96,
+          "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_hold_variable_command_duration_decision.json"
+        },
+        {
+          "gate": "variable_command_and_duration_matrix",
+          "success_range": [94, 96],
+          "envs_per_case": 96,
+          "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_hold_variable_command_duration_decision.json"
+        }
+      ],
+      "open_failures": [
+        "variable command-duration aggregate gate did not fully pass",
+        "isolated wheel-speed peaks remain",
+        "Forward-to-Hold nominal gate is 27/32 and the matched-speed braking branch did not improve the pass count",
+        "no learned upper termination evidence"
+      ],
+      "accepted": false
+    }
+  ],
+  "legacy_candidates_requiring_unified_contract_revalidation": [
+    {
+      "name": "RoughForward",
+      "status": "legacy_candidate",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_rough_taska/2026-08-22_04-48-49_rough_rows2to5_from_slope99_100_env2048/model_99.pt",
+      "known_scope": "fixed rough entry 8/8 bootstrap",
+      "accepted": false
+    },
+    {
+      "name": "SlopeTraversal",
+      "status": "legacy_candidate",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+      "known_scope": "old 53D contract; independent two-seed gate 249/256 and integrated forced-Skill gate 52/64 in 2026-08-22 report",
+      "accepted": false
+    }
+  ],
+  "rejected_branches": [
+    {
+      "name": "WheelOutputOnlyDenseSafePPO5",
+      "rejected_checkpoints": [
+        0,
+        2,
+        4
+      ],
+      "live_contract_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_wheeloutputonly_densesafe_live_contract.json",
+      "training_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42.json",
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_wheeloutputonly_densesafe_full15_comparison_decision_seed42.json",
+      "all_parameter_audits_passed": true,
+      "frozen_actor_max_deltas": {
+        "trunk": 0.0,
+        "leg_head": 0.0,
+        "leg_noise": 0.0
+      },
+      "best_checkpoint": "model0",
+      "best_forward_behavior_rows": "10/11",
+      "best_forward_behavior_and_wheel_rows": "8/11",
+      "best_failed_behavior_levels": [
+        8
+      ],
+      "best_inverted_slope_wheel_p99_radps": {
+        "7": 14.537,
+        "9": 15.692
+      },
+      "paired_signed_command_eval_executed": false,
+      "reason": "bit-exact actor trunk and leg preservation proved the remaining failure is not leg-policy drift; wheel-row-only PPO with dense coordinate cost still failed regular slope behavior and both inverted-slope wheel gates, while later checkpoints regressed",
+      "repeat": false
+    },
+    {
+      "name": "CanonicalLegAnchoredWheelSafePPO5",
+      "rejected_checkpoints": [
+        0,
+        2,
+        4
+      ],
+      "mechanism_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_canonical_anchored_model0_levels3_7_9_wheel_action_diagnostic_seed42.json",
+      "live_contract_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_canonical_leganchored_wheelsafe_live_contract.json",
+      "training_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_canonical_leganchored_wheelsafe_rows0to9_from_anchored0_5_env2048_seed42.json",
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_canonical_leganchored_wheelsafe_full15_comparison_decision_seed42.json",
+      "best_checkpoints": [
+        "model0",
+        "model4"
+      ],
+      "best_forward_behavior_rows": "9/11",
+      "best_forward_behavior_and_wheel_rows": "7/11",
+      "remaining_inverted_slope_wheel_p99_radps": {
+        "model0_level7": 15.692,
+        "model0_level9": 14.942,
+        "model4_level7": 14.366,
+        "model4_level9": 14.638
+      },
+      "paired_signed_command_eval_executed": false,
+      "reason": "leg-only KL anchoring plus a normalized threshold wheel-command barrier failed to preserve the 11-of-11 source behavior and did not bring either inverted-slope wheel row below 12 rad/s; barrier episode logging remained effectively zero, showing insufficient dense coverage rather than a reason to increase the same weight",
+      "repeat": false
+    },
+    {
+      "name": "CanonicalAnchoredCommandPPO10",
+      "rejected_checkpoints": [
+        0,
+        5,
+        9
+      ],
+      "live_contract_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_canonical_anchored_command_live_contract.json",
+      "training_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_canonical_anchored_command_rows0to9_from_symmetry5_10_env2048_seed42.json",
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_canonical_anchored_command_full15_comparison_decision_seed42.json",
+      "best_checkpoint": "model0",
+      "best_forward_behavior_rows": "11/11",
+      "best_forward_behavior_and_wheel_rows": "8/11",
+      "best_behavior_failed_levels": [],
+      "best_wheel_failed_levels_with_p99_radps": {
+        "3": 12.437,
+        "7": 14.918,
+        "9": 15.173
+      },
+      "anchor_kl_first_last": [
+        0.0032,
+        0.0016
+      ],
+      "paired_signed_command_eval_executed": false,
+      "reason": "the frozen-source straight-partition anchor recovered all 11 zero-yaw behavior rows at model0, but three wheel-p99 rows remained unsafe, dominated by both inverted slopes; later checkpoints regressed behavior, so no checkpoint qualified for paired signed-command evaluation",
+      "repeat": false
+    },
+    {
+      "name": "ForwardSurfaceRoute246PotentialRecovery",
+      "rejected_checkpoints": [
+        0,
+        5,
+        10,
+        14
+      ],
+      "training_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_route246_recovery_rows0to9_from_symmetry5_15_env2048_seed42.json",
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_route246_recovery_full15_comparison_decision_seed42.json",
+      "best_checkpoint": "model14",
+      "best_forward_behavior_rows": "9/11",
+      "best_forward_behavior_and_wheel_rows": "7/11",
+      "actor_sensitivity_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/route246_recovery_command_vs_route_sensitivity.json",
+      "reason": "potential-decrease recovery training did not pass the unchanged fixed gate; route-state action sensitivity remained hundreds of times smaller than command-yaw sensitivity, and model14 lost both regular-slope rows while retaining unsafe inverted-slope wheel speed",
+      "repeat": false
+    },
+    {
+      "name": "CanonicalMixedCommandPPO15",
+      "rejected_checkpoints": [
+        0,
+        5,
+        10,
+        14
+      ],
+      "training_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_canonical_mixed_command_rows0to9_from_symmetry5_15_env2048_seed42.json",
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_canonical_mixed_command_full15_comparison_decision_seed42.json",
+      "best_checkpoint": "model10",
+      "best_forward_behavior_rows": "9/11",
+      "best_forward_behavior_and_wheel_rows": "7/11",
+      "failed_behavior_levels": [
+        0,
+        14
+      ],
+      "failed_wheel_levels_with_p99_radps": {
+        "7": 15.424,
+        "9": 14.59
+      },
+      "paired_signed_command_eval_executed": false,
+      "reason": "no checkpoint passed the predeclared zero-yaw 11-row behavior-plus-wheel retention gate; model10 was best but lost two flat rows and remained unsafe on both inverted slopes, so the protocol prohibited the subsequent paired signed-command evaluation",
+      "repeat": false
+    },
+    {
+      "name": "ForwardSurfaceRoute246LeftRightDataAugmentation",
+      "rejected_checkpoints": [0, 5, 10, 14],
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_route246_symmetry_full15_comparison_decision_seed42.json",
+      "best_checkpoint": "model5",
+      "best_forward_behavior_rows": "10/11",
+      "best_forward_behavior_and_wheel_rows": "8/11",
+      "equivariance_audit": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/route246_symmetry_checkpoint_audit.json",
+      "reason": "data augmentation alone improved the fixed behavior screen but failed the unchanged all-row gate; inverted-slope wheel p99 remained unsafe and synthetic policy equivariance improved by less than 0.1 percent",
+      "repeat": false
+    },
+    {
+      "name": "ForwardSurfaceRoute246MirrorLoss0p01",
+      "rejected_checkpoints": [0, 5, 9],
+      "training_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_route246_mirrorloss0p01_rows0to9_from_symmetry5_10_env2048_seed42.json",
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_route246_mirrorloss0p01_full15_comparison_decision_seed42.json",
+      "equivariance_audit": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/route246_mirrorloss0p01_checkpoint_equivariance_audit.json",
+      "best_checkpoint": "model5",
+      "best_forward_behavior_rows": "10/11",
+      "best_forward_behavior_and_wheel_rows": "8/11",
+      "best_flat_rows": "3/3",
+      "best_rough_rows": "4/4",
+      "best_regular_slope_rows": "1/2",
+      "best_inverted_slope_behavior_and_wheel_rows": "0/2",
+      "best_stairs_behavior_and_wheel_rows": "1/4",
+      "best_stairs_max_lateral_m": 3.1660680770874023,
+      "best_stairs_max_wheel_p99_radps": 18.387300491333008,
+      "logged_symmetry_loss_first_last": [1.1082, 1.5838],
+      "best_equivariance_error_ratio_vs_source": 0.9992296940874426,
+      "reason": "no checkpoint passed the unchanged 11-row behavior-plus-wheel gate; explicit mirror loss did not materially reduce synthetic equivariance error and did not resolve inverted-slope wheel speed or stair lateral stability",
+      "repeat": false
+    },
+    {
+      "name": "ForwardSurface243Model14AsRoughForward",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface/2026-08-24_22-23-37_20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42/model_14.pt",
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_rough_forward_model14_perturbed_multiseed_decision.json",
+      "scope": "rough rows 2 to 5; seeds 17,42,123; 20 independently perturbed resets per row; 600 steps; nominal physics",
+      "aggregate_behavior_pass": "197/240",
+      "failures": 0,
+      "unfinished": 0,
+      "observed_max_lateral_m": 1.8937803506851196,
+      "observed_max_yaw_rad": 0.6762405633926392,
+      "observed_max_wheel_p99_radps": 13.044485092163086,
+      "reset_sensitivity_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_reset_sensitivity.json",
+      "directional_asymmetry": {
+        "negative_initial_yaw_pass": "78/105",
+        "nonnegative_initial_yaw_pass": "119/135",
+        "negative_initial_yaw_mean_max_lateral_m": 0.7425178301476297,
+        "nonnegative_initial_yaw_mean_max_lateral_m": 0.5184864341108887,
+        "signed_initial_yaw_to_max_lateral_pearson": -0.3228874746840959
+      },
+      "paired_yaw_diagnostic": {
+        "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_paired_yaw_decision.json",
+        "negative_yaw_mean_max_route_lateral_m": 0.945561945438385,
+        "positive_yaw_mean_max_route_lateral_m": 0.4982352275401354,
+        "negative_yaw_max_route_lateral_m": 1.9755706787109375,
+        "positive_yaw_max_route_lateral_m": 1.057784914970398,
+        "interpretation": "aggregate asymmetry is driven by rough rows 2 and 3; rows 4 and 5 do not share the same directional pattern, so a global one-sided correction is not justified"
+      },
+      "reason": "all 12 seed-row gates failed despite zero collision and zero unfinished episodes; bounded reset perturbations expose lateral and yaw recovery weakness hidden by the fixed-zero-reset screen",
+      "repeat": false
+    },
+    {
+      "name": "HoldForwardBrakingVx0p45To0p70",
+      "rejected_checkpoints": [0, 5, 10, 14],
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_forward_to_hold_braking_branch_decision_seed42.json",
+      "reason": "all checkpoints remained 27/32 on the unchanged Forward-to-Hold gate; model14 removed the missing sustained-stop case but retained four latency failures and one final-speed failure",
+      "repeat": false
+    },
+    {
+      "name": "ForwardSurfaceRoute246CorridorHeading15",
+      "rejected_checkpoints": [0, 5, 10, 14],
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_forward_surface_route246_branch_decision_seed42.json",
+      "best_checkpoint": "model10",
+      "best_forward_behavior_rows": "8/11",
+      "best_forward_behavior_and_wheel_rows": "6/11",
+      "reason": "route channels remained weakly coupled to actions; flat, rough and inverted-slope wheel gates did not pass jointly, and model14 regressed",
+      "repeat": false
+    },
+    {
+      "name": "TraverseRouteCommandAdapters",
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/postlift_crosstrack_routecommand_decision_seed42.json",
+      "reason": "continuous and post-lift frozen adapters plus the 15-iteration post-lift fine-tune caused broad illegal contacts or catastrophic dense13 results",
+      "repeat": false
+    },
+    {
+      "name": "ForwardSurfaceRows0To9Corridor243",
+      "rejected_checkpoints": [0, 5, 10, 14],
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_forward_surface_full15_comparison_decision_seed42.json",
+      "reason": "no checkpoint passed the 11-row flat_rough_slope plus wheel-p99 preliminary gate; model14 improved rough to 4/4 but flat remained 0/3 and inverted-slope p99 remained above 12 rad/s",
+      "repeat": false
+    },
+    {
+      "name": "TraverseCross14PlusFlatTurn14GeometryOracle",
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_traverse_cross14_flatturn14_oracle_decision_seed42.json",
+      "repeat": false
+    },
+    {
+      "name": "TerrainTurnRecoveryFeedForward",
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_terrain_recovery_branch_decision_seed42.json",
+      "aggregate_success": 0,
+      "aggregate_envs": 160,
+      "repeat": false
+    },
+    {
+      "name": "AlignedRewardUpperPPO",
+      "rejected_checkpoints": [0, 5, 10, 14],
+      "repeat": false
+    }
+  ],
+  "forward_surface_observability_audit": {
+    "current_actor_dim": 243,
+    "current_actor_has_accumulated_route_lateral_error": false,
+    "current_actor_has_absolute_route_heading_error": false,
+    "corridor_reward_reads_local_lateral_error": true,
+    "yaw_reward_tracks_zero_yaw_rate_not_absolute_route_heading": true,
+    "observed_fixed_seed_pattern": "model14 reached rough 4/4 but flat 0/3; flat maximum lateral drift remained 1.4552 m and inverted-slope wheel p99 reached 14.8214 rad/s",
+    "existing_deployable_route_state_implementation": {
+      "function": "atec_wheel_leg_full_terrain_route_policy_state",
+      "dim": 246,
+      "appended_fields": [
+        "normalized_local_lateral_offset1",
+        "sin_route_yaw_error1",
+        "cos_route_yaw_error_minus_one1"
+      ],
+      "terrain_label": false,
+      "scripted_control": false
+    },
+    "decision": "243D reward-only and the tested route246 corridor-plus-absolute-heading branch are both rejected; do not add identical iterations or revive route-command adapters",
+    "route246_contract_regression_passed": true,
+    "route246_best_fixed_seed_forward_gate": "model10 behavior 8/11 and behavior_plus_wheel 6/11",
+    "route246_accepted": false
+  },
+  "canonical_command_abi_audit": {
+    "root_cause": "negative yaw commands were canonicalized in the 53D policy state while the old action path and route-height extensions were not fully canonicalized",
+    "repair": "canonical leg and wheel action terms plus mirrored height scan, route lateral error, and route sine-heading channels for negative yaw commands",
+    "live_contract_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_route246_canonical_command_live_contract_retry3.json",
+    "frozen_source_probe_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/route246_source_symmetry5_canonicalabi_small_yaw_command_probe_decision_seed42.json",
+    "frozen_source_probe": {
+      "negative_command_no_failure_rows": "11/11",
+      "positive_command_no_failure_rows": "11/11",
+      "negative_command_correct_sign_rows": "11/11",
+      "positive_command_correct_sign_rows": "11/11",
+      "tracking_error_le_0p05_rows_each_sign": "7/11",
+      "wheel_safe_rows_negative": "9/11",
+      "wheel_safe_rows_positive": "8/11"
+    },
+    "status": "ABI repair validated; frozen source is diagnostic only and no trained checkpoint qualifies as a Skill"
+  },
+  "wheel_action_mechanism_audit": {
+    "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_canonical_anchored_model0_levels3_7_9_wheel_action_diagnostic_seed42.json",
+    "checkpoint": "canonical anchored model0",
+    "levels": [
+      3,
+      7,
+      9
+    ],
+    "inverted_slope_actor_raw_wheel_p99": [
+      3.117,
+      3.07
+    ],
+    "inverted_slope_processed_command_p99_radps": [
+      15.585,
+      15.348
+    ],
+    "inverted_slope_actual_wheel_p99_radps": [
+      15.399,
+      15.204
+    ],
+    "inverted_slope_applied_torque_p99_nm": 20.0,
+    "conclusion": "wheel overspeed is commanded by the actor and tracks the processed command; it is not evidence for changing physical damping"
+  },
+  "unified_slope243_migration": {
+    "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+    "migrated_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope243/2026-08-25_zeroupdate_migration_from_legacy99/model_migrated0.pt",
+    "learned_updates_after_migration": 0,
+    "contract": "243_actor_observation_243_critic_observation_16_action_50Hz_official_scale5",
+    "parameter_equivalence": {
+      "first53_max_error": 0.0,
+      "appended190_max_abs": 0.0,
+      "other_actor_max_error": 0.0,
+      "cross_device_action_max_error": 7.152557373046875e-06,
+      "cross_device_tolerance": 1e-05
+    },
+    "fixed_seed_behavior": {
+      "independent_geometry_columns": 20,
+      "rollouts_with_four_deterministic_duplicates_per_column": 80,
+      "behavior_pass": 80,
+      "failures": 0,
+      "wheel_safe_pass": 48,
+      "duplicate_rollouts_are_not_independent_samples": true
+    },
+    "corrected_family_evidence": {
+      "assignment_basis": "IsaacLab noncurriculum random-terrain generator replay with seed5",
+      "slope_regular_columns": 12,
+      "slope_regular_behavior_pass": 12,
+      "slope_regular_wheel_safe_pass": 12,
+      "slope_down_columns": 8,
+      "slope_down_behavior_pass": 8,
+      "slope_down_wheel_safe_pass": 0,
+      "slope_down_raw_actor_p99_range": [2.9181149005889893, 2.9951860904693604],
+      "slope_down_processed_command_p99_range_radps": [14.590574264526367, 14.975930213928223],
+      "slope_down_actual_wheel_p99_range_radps": [15.7155179977417, 16.950849533081055]
+    },
+    "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_slope243_migrated0_fixed_seed_decision_20260825.json",
+    "combined_bidirectional_accepted": false,
+    "slope_regular_status": "fixed_seed_candidate_only",
+    "slope_down_status": "rejected_on_actor_commanded_wheel_safety"
+  },
+  "unified_slope_regular243_recovery": {
+    "unconstrained_actor_train15": {
+      "fixed_seed_checkpoints_passed": [0, 5, 10, 14],
+      "zero_update_source_perturbed_behavior": "109/132",
+      "model0_perturbed_behavior": "105/132",
+      "model5_perturbed_behavior": "99/132",
+      "model10_perturbed_behavior": "104/132",
+      "model14_perturbed_behavior": "105/132",
+      "decision": "rejected; every learned checkpoint regressed the zero-update perturbed gate and introduced lateral, wheel, tilt, or termination failures",
+      "repeat": false,
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_slope_regular243_recovery_train15_decision_20260825.json"
+    },
+    "height_feedback_only_residual": {
+      "optimizer_contract": "freeze all legacy actor parameters and action noise; train only actor first-layer columns 53..242 plus critic",
+      "live_contract_passed": true,
+      "smoke_parameter_audit": {
+        "legacy53_max_abs_delta": 0.0,
+        "appended190_max_abs_delta": 0.0005356075707823038,
+        "other_actor_max_abs_delta": 0.0,
+        "action_noise_max_abs_delta": 0.0,
+        "critic_max_abs_delta": 0.000553324818611145
+      },
+      "fixed_seed_checkpoints_passed": [0, 5, 10, 14],
+      "perturbed_behavior": {
+        "zero_update_source": "109/132",
+        "model0": "118/132 with one termination failure and wheel p99 max 11.811",
+        "model5": "112/132 with zero termination failures and wheel p99 max 13.716",
+        "model10": "116/132 with zero termination failures and wheel p99 max 10.203",
+        "model14": "114/132 with zero termination failures and wheel p99 max 12.648"
+      },
+      "best_behavior_checkpoint": "model0 acquisition only",
+      "best_no_termination_wheel_margin_checkpoint": "model10 acquisition only",
+      "accepted_checkpoint": null,
+      "decision": "materially improves the zero-update source but no checkpoint passes 132/132; do not extend identical training",
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_heightresidual_train15_decision_20260825.json"
+    },
+    "thresholded_peak_risk": {
+      "source_checkpoint": "height-feedback-only residual model10",
+      "optimizer_contract": "freeze actor columns 0..52 and every other actor parameter; train only first-layer body-linear-plus-height columns 53..242 and critic",
+      "live_contract_passed": true,
+      "smoke_parameter_audit": {
+        "legacy53_max_abs_delta": 0.0,
+        "appended190_max_abs_delta": 0.0005571135552600026,
+        "other_actor_max_abs_delta": 0.0,
+        "action_noise_max_abs_delta": 0.0,
+        "critic_max_abs_delta": 0.0005514770746231079
+      },
+      "reward_contract": {
+        "tilt_excess": "threshold 0.50 rad, maximum 1.00 rad, weight -20",
+        "route_yaw_excess": "threshold 0.35 rad, maximum 1.00 rad, weight -5"
+      },
+      "fixed_seed_checkpoints_passed": [0, 2, 4],
+      "perturbed_behavior": {
+        "source_model10": "116/132 with zero termination failures and wheel p99 max 10.203",
+        "model0": "117/132 with zero termination failures and wheel p99 max 13.229",
+        "model2": "115/132 with zero termination failures and wheel p99 max 13.913",
+        "model4": "116/132 with one termination failure and wheel p99 max 10.400"
+      },
+      "accepted_checkpoint": null,
+      "decision": "rejected; model0 gained only one behavior pass but violated wheel safety, model2 regressed, and model4 introduced a termination failure",
+      "repeat_or_retune": false,
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_peakrisk_train5_decision_20260825.json"
+    },
+    "stability_signal_residual": {
+      "source_checkpoint": "height-feedback-only residual model10",
+      "optimizer_contract": "train only first-layer root-angular/projected-gravity columns 0..5 and body-linear-plus-height columns 53..242 plus critic; freeze columns 6..52 and every other actor parameter and action noise",
+      "live_contract_passed": true,
+      "smoke_parameter_audit": {
+        "stability_columns_0_to_5_max_abs_delta": 0.0005369186401367188,
+        "protected_columns_6_to_52_max_abs_delta": 0.0,
+        "columns_53_to_242_max_abs_delta": 0.0005569069762714207,
+        "other_actor_max_abs_delta": 0.0,
+        "action_noise_max_abs_delta": 0.0,
+        "critic_max_abs_delta": 0.0005514547228813171
+      },
+      "fixed_seed_checkpoints_passed": [0, 2, 4],
+      "perturbed_behavior": {
+        "source_model10": "116/132 with zero termination failures and wheel p99 max 10.203",
+        "model0": "117/132 with zero termination failures and wheel p99 max 12.166",
+        "model2": "118/132 with zero termination failures and wheel p99 max 12.570",
+        "model4": "112/132 with one termination failure and wheel p99 max 10.273"
+      },
+      "accepted_checkpoint": null,
+      "decision": "rejected; opening measured stability columns improved at most two behavior rows but model0/model2 violated wheel safety and model4 regressed with a termination",
+      "repeat_or_widen": false,
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_stabilityresidual_train5_decision_20260825.json"
+    },
+    "bounded_temporal_residual": {
+      "source_checkpoint": "height-feedback-only residual model10",
+      "architecture": "frozen source-exact 243-to-16 actor plus zero-init GRU64 residual bounded to 0.25 normalized action; frozen source critic plus temporal critic; frozen action noise",
+      "live_contract_passed": true,
+      "source_action_error_first_and_second_step": 0.0,
+      "smoke_checkpoint_partition_passed": true,
+      "training_instrumentation_fix": "RSL recurrent minibatch unpadding was applied equally to frozen base actor and critic; first main attempt produced no checkpoint and is not a behavior experiment",
+      "fixed_seed_checkpoints_passed": [0, 5, 9],
+      "perturbed_behavior": {
+        "source_model10": "116/132 with zero termination failures and wheel p99 max 10.203",
+        "model0": "112/132 with zero termination failures and wheel p99 max 11.333",
+        "model5": "112/132 with one termination failure and wheel p99 max 10.289",
+        "model9": "121/132 with zero termination failures and wheel p99 max 12.663"
+      },
+      "model9_failure_composition": "11 tilt-over-0.60 failures, including 3 yaw-over-0.60; no progress, mean-vx, lateral, incomplete, or termination failures; one failed row also exceeds wheel p99 12 rad/s",
+      "best_acquisition_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalresidual/2026-08-25_06-09-38_20260825_slope_regular_temporalresidual_from_heightresidual10_10_env2048_seed42_retry1/model_9.pt",
+      "accepted_checkpoint": null,
+      "decision": "materially improves the source behavior count but fails 132/132 and wheel safety; acquisition candidate only and do not extend identical training",
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_temporalresidual_train10_decision_20260825.json"
+    },
+    "temporal_peak_increment": {
+      "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalresidual/2026-08-25_06-09-38_20260825_slope_regular_temporalresidual_from_heightresidual10_10_env2048_seed42_retry1/model_9.pt",
+      "architecture": "same frozen source-exact actor plus bounded GRU64 residual contract as bounded_temporal_residual",
+      "reward_contract": "replace dense per-step tilt excess with the per-episode increment in maximum normalized squared tilt excess; threshold 0.50 rad, maximum 1.00 rad, weight -500; retain yaw excess weight -5",
+      "live_contract_passed": true,
+      "fixed_seed_checkpoints_passed": [0, 2, 4],
+      "perturbed_behavior": {
+        "source_temporal_model9": "121/132 with zero termination failures and wheel p99 max 12.663",
+        "model0": "121/132 safe passes with zero termination failures and wheel p99 max 10.285",
+        "model2": "116/132 safe passes with zero termination failures and wheel p99 max 13.363",
+        "model4": "121/132 safe passes with zero termination failures and wheel p99 max 14.197"
+      },
+      "model0_failure_composition": "11 tilt-over-0.60 failures; no yaw-over-0.60, progress, mean-vx, lateral, incomplete, termination, or wheel-p99-over-12 failures; failed peak median time 7.8 s and progress 3.599 m; final tilt median recovered to 0.0577 rad",
+      "matched_failure_comparison": {
+        "matched_rows": 132,
+        "max_initial_reset_field_error": 0.0,
+        "shared_failures": 9,
+        "source_only_failures_repaired": 2,
+        "candidate_only_failures_introduced": 2,
+        "interpretation": "the peak-increment objective migrated two tilt failures to different matched geometry-reset rows rather than reducing the total failure count; wheel safety improved but tilt robustness did not",
+        "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_temporalpeak_model0_vs_temporal_model9_matched_failures_20260825.json"
+      },
+      "best_acquisition_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+      "accepted_checkpoint": null,
+      "decision": "rejected for Skill acceptance; model0 preserves 121/132 while restoring wheel safety, but the same 11 transient tilt failures remain; do not extend or retune this branch",
+      "repeat_or_retune": false,
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_temporalpeak_train5_decision_20260825.json"
+    },
+    "matched_front_foot_impact_diagnostic": {
+      "scope": "matched failures and paired passes for temporal-residual model9 versus temporal-peak model0",
+      "shared_failures": 9,
+      "source_only_repaired": 2,
+      "candidate_only_introduced": 2,
+      "dominant_contact": "FL_foot in all 13 implicated peak-load events",
+      "failure_preimpact_vertical_speed_mps": "approximately -0.31",
+      "paired_pass_preimpact_vertical_speed_mps": "approximately -0.22 to -0.23",
+      "failure_peak_load_n": "382 to 421",
+      "paired_pass_peak_load_n": "304 to 315",
+      "event_order": "front-left load precedes the tilt peak by about 0.08 s in candidate-only failures; large action delta is usually a response after load onset",
+      "interpretation": "front-foot downward impact is a localized correlate and plausible mechanism, not causal proof",
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_temporalpeak_fl_foot_kinematics_20260825.json"
+    },
+    "front_tilt_impact_metric": {
+      "naive_all_foot_episode_peak": "rejected before training because benign upright early contacts saturated the metric in both passes and failures",
+      "context_metric": "squared normalized previous downward front-foot velocity times normalized current load times normalized current tilt; FL and FR symmetric maximum; positive episode-peak increments only",
+      "combined_diagnostic_rows": 264,
+      "pass_rows": 242,
+      "failure_rows": 22,
+      "predeclared_threshold": 0.1,
+      "false_positives": 0,
+      "detected_failures": "22/22",
+      "interpretation": "strong association on the measured source/candidate population only; not independent generalization or policy success",
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_tiltimpact_front_full132_diagnostic_20260825.json"
+    },
+    "temporal_impact_short_horizon": {
+      "source_checkpoint": "temporal-peak model0",
+      "rollout_contract": "24 steps per environment for 5 updates, 120 policy steps total",
+      "rejected_checkpoints": [0, 2, 4],
+      "reason": "training-distribution probe placed risk over 0.10 at median step 332 and p90 step 426, outside the entire run; checkpoints are rejected but this run did not adjudicate the mechanism",
+      "repeat_or_extend": false,
+      "decision_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/slope_regular_temporalimpact_train5_decision_20260825.json",
+      "exposure_probe": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/temporalimpact_training_exposure_seed42_256env500steps.json"
+    },
+    "temporal_impact_exposure_corrected": {
+      "source_checkpoint": "temporal-peak model0",
+      "architecture": "frozen source-exact actor plus bounded GRU64 residual; protected parameter partition preserved exactly",
+      "reward_contract": "front-foot context impact peak-increment weight -100 plus route-yaw excess; no old tilt-peak term",
+      "rollout_contract": "192 steps per environment for 6 updates, 2048 environments, seed42; 2359296 environment steps",
+      "target_reward_exposed": true,
+      "protected_parameter_max_error": 0.0,
+      "fixed_seed_safe_pass": {
+        "model2": "12/12, wheel p99 8.251974",
+        "model4": "12/12, wheel p99 8.183908",
+        "model5": "12/12, wheel p99 8.183250"
+      },
+      "perturbed_behavior": {
+        "source_temporalpeak_model0": "121/132 safe, zero terminations, wheel p99 10.285",
+        "model2": "119/132 safe, zero terminations, wheel p99 10.395",
+        "model4": "120/132 safe, zero terminations, wheel p99 10.626",
+        "model5": "119/132 safe, zero terminations, wheel p99 12.075"
+      },
+      "failure_composition": "12 to 13 rows exceed tilt 0.60 rad and 2 to 4 rows exceed yaw 0.60 rad; model5 also violates the wheel-p99 gate",
+      "best_checkpoint_by_safe_pass": "model4, still one row worse than source",
+      "accepted_checkpoint": null,
+      "decision": "rejected; correcting reward exposure produced a valid mechanism test but every checkpoint regressed the unchanged 132-row gate",
+      "repeat_extend_or_retune": false,
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/slope_regular_temporalimpact_exposure_train6_decision_20260825.json"
+    },
+    "airborne_precontact_descent_diagnostic": {
+      "hypothesis": "penalize rapid front-foot descent only when the wheel-foot link is close to terrain and nearly unloaded",
+      "replay": "121/132 safe, zero terminations, exact source baseline",
+      "pass_risk": "all 121 rows zero",
+      "failure_risk": "all 11 rows zero",
+      "auc": 0.5,
+      "decision": "rejected before training; the B2-W foot link is a continuously loaded rolling body, so an airborne pre-contact gate is an invalid morphology assumption",
+      "trained": false,
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_front_precontact_descent_diagnostic_20260825.json"
+    },
+    "front_descent_tilt_diagnostic": {
+      "contract": "squared normalized max FL/FR downward speed times normalized tilt, with no terrain label, clearance, or force gate",
+      "full132_discrimination": {
+        "pass_rows": 121,
+        "pass_risk_max": 0.4918932318687439,
+        "failure_rows": 11,
+        "failure_risk_min": 1.0,
+        "auc": 1.0
+      },
+      "saved_trace_timing": {
+        "traced_failures": 9,
+        "threshold": 0.5,
+        "crossing_before_tilt_gate": "3/9",
+        "median_lead_steps": -22,
+        "policy_step_s": 0.02
+      },
+      "decision": "rejected as a standalone reward branch; it identifies failures but usually crosses after the existing tilt gate and lacks reliable proactive control lead",
+      "trained": false,
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_front_descent_tilt_diagnostic_20260825.json",
+      "timing_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_front_descent_trace_timing_20260825.json"
+    },
+    "symmetric_attitude_reset_recovery": {
+      "objective": "separate learned recovery Skill with broad symmetric roll, pitch, angular-velocity, lateral, and yaw resets; unchanged base regular-slope reward",
+      "live_contract_passed": true,
+      "source_checkpoint": "temporal-peak model0",
+      "source_broad_reset_probe": "256/256 survived 64 steps, zero terminations, 163/256 reduced final tilt, wheel p99 max 14.639",
+      "training_contract": "2048 environments, 64 steps per environment, 8 PPO updates, frozen source actor plus bounded GRU64 residual",
+      "protected_parameter_max_error": 0.0,
+      "fixed_screen": {
+        "model2": "12/12 safe",
+        "model4": "12/12 safe",
+        "model6": "12/12 safe",
+        "model7": "12/12 safe"
+      },
+      "mild_reset_screen": {
+        "source": "121/132 safe, zero terminations, wheel p99 10.285",
+        "model2": "116/132 safe, zero terminations, wheel p99 12.234",
+        "model4": "118/132 safe, zero terminations, wheel p99 12.917",
+        "model6": "119/132 safe, one termination, wheel p99 10.761",
+        "model7": "118/132 safe, zero terminations, wheel p99 10.352"
+      },
+      "broad_recovery_screen_executed": false,
+      "broad_recovery_screen_skip_reason": "every checkpoint regressed the original mild-reset source-retention gate",
+      "accepted_checkpoint": null,
+      "decision": "rejected; a valid recovery curriculum did not produce a retained or deployable learned Skill",
+      "repeat_extend_or_retune": false,
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/slope_regular_attitude_recovery_train8_decision_20260825.json"
+    },
+    "independent_recovery_outcome_skill": {
+      "objective": "learn a separate Recovery option judged only through sustained recovery outcome and an eligible-candidate handoff gate, rather than requiring Recovery to traverse a whole slope segment",
+      "live_contract_passed": true,
+      "source_checkpoint": "temporal-peak model0",
+      "architecture": "frozen source-exact 243-to-16 actor plus bounded GRU64 residual; no terrain label, FSM, fixed recovery duration, asset change, or physics change",
+      "training_contract": "2048 environments, 64 steps per environment, 8 PPO updates, seed42; 1048576 environment steps",
+      "protected_parameter_max_error": 0.0,
+      "source_recovery_screen": {
+        "recovered_by_pair": [24, 29, 23],
+        "aggregate": "76/768",
+        "terminations": 0,
+        "wheel_p99_max_radps": 13.540579795837402
+      },
+      "candidate_recovery_screen": {
+        "model2": "84/768 recovered, one seed-pair regression, zero terminations, wheel p99 max 15.518",
+        "model4": "80/768 recovered, no seed-pair regression, zero terminations, wheel p99 max 15.540",
+        "model6": "82/768 recovered, no seed-pair regression, zero terminations, wheel p99 max 15.267",
+        "model7": "78/768 recovered, no seed-pair regression, zero terminations, wheel p99 max 13.374"
+      },
+      "eligible_checkpoint": null,
+      "transition_gate_executed": false,
+      "transition_gate_skip_reason": "all checkpoints violated the predeclared wheel-p99 gate; model2 also regressed a seed pair",
+      "accepted_checkpoint": null,
+      "decision": "rejected; small aggregate recovery-count gains did not satisfy the fixed safety screen and cannot establish a deployable Recovery Skill",
+      "repeat_extend_retune_or_relax": false,
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/slope_regular_recovery_outcome_train8_decision_20260825.json"
+    }
+  },
+  "upper_contract": {
+    "observation_dim": 97,
+    "action_dim": 17,
+    "task_logits": 4,
+    "skill_logits": 7,
+    "task_subgoal_dim": 2,
+    "skill_parameter_dim": 2,
+    "task_termination_logits": 1,
+    "skill_termination_logits": 1,
+    "acceptable_checkpoint": null,
+    "training_state": "blocked_by_unfrozen_lower_library"
+  },
+  "recurrent_reference_assessment": {
+    "source": "leggedrobotics/sru-robot-deployment",
+    "current_243d_is_temporal_history": false,
+    "current_243d_is_single_frame_full_height_scan": true,
+    "isaac_lab_recurrent_ppo_available": true,
+    "direct_feed_forward_checkpoint_resume_compatible": false,
+    "status": "runner_and_checkpoint_serialization_compatibility_passed",
+    "compatibility_smoke": {
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260824_unified_turn_recurrent_compatibility_smoke1_env64_seed42.json",
+      "seed": 42,
+      "num_envs": 64,
+      "iterations": 1,
+      "exit_code": 0,
+      "checkpoint_contains_actor_and_critic_lstm_keys": true,
+      "policy_quality_evidence": false
+    },
+    "guardrail": "do not repeat the rejected TerrainTurnRecovery reward/reset design with only a recurrent class substitution"
+  },
+  "b2w_rl_reference_assessment": {
+    "source": "LauraMQuiros/b2w-rl",
+    "reviewed_once": true,
+    "directly_transferable": [
+      "single PPO actor jointly owning 12 leg position targets and 4 wheel velocity targets",
+      "50 Hz policy rate from 0.005 s simulation dt and decimation 4",
+      "broad velocity-command sampling and bounded reset velocity perturbations as acquisition curriculum",
+      "observation corruption and interval pushes as later robustness stages"
+    ],
+    "already_present_in_current_project": [
+      "unified 16-D learned leg-wheel action",
+      "50 Hz control contract",
+      "PPO through RSL-RL",
+      "command-conditioned observations and bounded reset perturbations"
+    ],
+    "not_transferable_or_not_evidence": [
+      "its converted standalone B2-W USD and private actuator values are not authoritative for the official ATEC B2-W+Piper asset",
+      "its task is flat-plane velocity tracking with a 40-D observation and does not test rough terrain slopes stairs arm coupling transitions HRL or a 286 m route",
+      "its positive wheel-engagement reward grows with absolute wheel speed and conflicts with the current measured wheel-p99 safety failure",
+      "its instantaneous low-velocity termination can shorten hard samples and is not a substitute for Task-A success gates",
+      "README training curves and claimed 33-minute training time are not independent Skill acceptance evidence"
+    ],
+    "decision": "use only as support for unified hybrid action and future broad command perturbation curriculum; it does not supply a shortcut for the current lateral and yaw recovery bottleneck and no code or dynamics are copied"
+  },
+  "next_required_gates": [
+    "retain regular-slope height-residual model0 and model10 only as diagnostic acquisition candidates; neither is accepted because the unchanged perturbed gate is below 132/132",
+    "do not repeat or retune the thresholded peak-risk branch while its residual is restricted to columns 53..242; all 15-to-17 failures remain transient tilt peaks and the best safe checkpoint did not exceed the 116/132 source",
+    "do not repeat or widen the stability-signal residual branch; opening columns 0..5 improved at most two rows and introduced wheel-safety regressions without resolving transient tilt peaks",
+    "retain temporal-peak model0 only as the safest regular-slope acquisition candidate; it is not accepted at 121/132 despite zero terminations and wheel p99 max 10.285",
+    "do not extend or retune the temporal peak-increment branch; it restored wheel safety relative to temporal-residual model9 but did not remove any of the 11 transient tilt failures",
+    "matched-row tracing has localized the remaining regular-slope instability to excessive front-left downward landing speed and load before tilt onset; preserve this evidence as a diagnostic, not causal proof",
+    "do not repeat, extend, or retune either temporal-impact run: the short-horizon run lacked exposure, while the corrected 192-step run exposed the reward and regressed to at most 120/132 safe",
+    "do not train the airborne pre-contact or front-descent-only reward hypotheses: the former is morphologically invalid and the latter crosses before the tilt gate in only 3/9 traced failures",
+    "do not repeat or extend the symmetric attitude-reset branch with the unchanged base slope reward; all four checkpoints regressed the original mild-reset source gate",
+    "do not repeat, extend, retune, or relax the independent Recovery Outcome branch; all four checkpoints violated the fixed wheel-p99 gate, and none is eligible for Recovery-to-Traverse transition testing",
+    "for any new separate Recovery Skill, do not require it to masquerade as a full SlopeTraversal policy; predeclare a recovery-outcome and recovery-to-Traverse transition contract, train new weights, and keep the current rejected checkpoints ineligible for post-hoc promotion",
+    "the final HRL upper policy may learn to select and terminate a separately accepted Recovery Skill, but no terrain label, scripted switch, fixed recovery duration, or fixed sequence may be used for final acceptance",
+    "preserve the validated input-column optimizer partition if model0/model10 are used as references; do not unfreeze the legacy actor because unconstrained train15 regressed below the zero-update source",
+    "stop forcing one ForwardSurface actor to qualify flat, rough and bidirectional slope simultaneously; Task A HRL permits separately learned lower Skills selected by a learned upper policy",
+    "preserve the zero-update unified243 SlopeRegular candidate and evaluate it with independent reset perturbations and multiple geometry seeds before any acceptance",
+    "do not promote the combined bidirectional SlopeTraversal: downhill behavior passes but all 8 independent downhill columns violate the wheel-p99 gate due actor-commanded 14.59-to-14.98 rad/s commands",
+    "scope any future downhill intervention as a separately learned Skill with predeclared retention and wheel-safety gates; do not repeat generic mixed-surface wheel reward branches",
+    "do not repeat wheel-output-only dense-cost PPO5 or vary its weight; exact leg freezing did not resolve the measured inverted-slope failure",
+    "do not repeat the leg-anchored threshold wheel-barrier PPO5 branch or increase its barrier weight; it lost behavior while inverted-slope wheel p99 remained unsafe",
+    "before another wheel-safety training branch, register an optimization structure that freezes the validated leg actor exactly and limits learning to wheel-output parameters; reward-only retuning is insufficient evidence",
+    "do not repeat the canonical anchored-command PPO10 branch; it established 11/11 behavior retention at model0 but failed wheel safety on rough row 3 and both inverted slopes",
+    "treat inverted-slope wheel-p99 safety as the immediate measured bottleneck; any next branch must preserve the frozen-source retention mechanism and predeclare a learned wheel-safety intervention rather than add more generic yaw reward or iterations",
+    "do not repeat route246 potential-recovery or canonical mixed-command PPO15; both failed the predeclared unchanged fixed-seed behavior-plus-wheel gate",
+    "retain the validated canonical command ABI in every future signed-command branch; do not revert to the mismatched noncanonical action and route observation path",
+    "do not repeat route246 left-right data augmentation or mirror-loss-0.01 training; both failed the unchanged fixed-seed behavior-plus-wheel gate and did not materially improve policy equivariance",
+    "do not promote or further robustness-test unified243 ForwardSurface model14 as RoughForward; its perturbed nominal gate failed 197/240",
+    "specify and register a materially different learned lateral and heading recovery objective before another ForwardSurface training branch",
+    "park the 27/32 Forward-to-Hold braking branch until a materially different learned termination or braking objective is specified",
+    "park both tested ForwardSurface branches until a materially different immediate learned correction objective and wheel-safety gate are specified",
+    "revalidate RoughForward and SlopeTraversal under the eventual unified observation/action/frequency contract",
+    "qualify forward-to-HoldLateral braking rather than treating static Hold as sufficient",
+    "evaluate a bounded recurrent mixed-command acquisition only after its contract and comparison gates are registered",
+    "resolve Traverse high-riser completion and post-lift stability without a scripted terrain selector",
+    "freeze lower entries before any new upper PPO training",
+    "pass the fixed-seed approximately 286 m route before multi-seed robustness"
+  ],
+  "interpretation_limit": "This manifest records current evidence and prevents accidental promotion. It does not qualify any Skill, upper policy, route, or Task A completion."
+}

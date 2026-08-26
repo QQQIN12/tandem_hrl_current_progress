@@ -153,6 +153,12 @@ class TACTICPPOCfg(RslRlPpoAlgorithmCfg):
     constraint_dual_max = 4.0
     constraint_dual_ema_decay = 0.95
     freeze_locomotion_executor = True
+    # Explicit staged-training gate. This remains false until a runbook
+    # evidence report approves the base authority provider.
+    training_stage = "joint"
+    mobility_mode = "wheeled"
+    base_authority_verified = False
+    allow_unverified_base = False
 
 
 @configclass

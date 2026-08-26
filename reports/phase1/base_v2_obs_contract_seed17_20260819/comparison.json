@@ -1,0 +1,135 @@
+{
+  "native_saved_action_max_error": 1.1920928955078125e-07,
+  "upper_saved_action_max_error": 5.960464477539063e-08,
+  "raw_observation_l2": 1.8301020860671997,
+  "raw_observation_max_abs": 1.0,
+  "action_l2": 0.4232936203479767,
+  "native_projected_asymmetry": 0.03464290872216225,
+  "upper_projected_asymmetry": 0.04380655288696289,
+  "native_action": [
+    0.29297658801078796,
+    0.19808322191238403,
+    -0.012852400541305542,
+    -0.001970488578081131,
+    -0.16560129821300507,
+    0.2374662160873413,
+    1.8595829010009766,
+    -0.18295975029468536,
+    -0.6697018146514893,
+    0.9205861687660217,
+    -0.23059235513210297,
+    -0.522799551486969,
+    0.5320647954940796,
+    -0.6129063367843628,
+    -0.39659416675567627,
+    0.9785572290420532
+  ],
+  "upper_action": [
+    0.2310698926448822,
+    0.40636128187179565,
+    0.03945847973227501,
+    0.14633673429489136,
+    -0.27479928731918335,
+    0.3327946662902832,
+    1.914667010307312,
+    -0.3034323453903198,
+    -0.7898314595222473,
+    1.0746791362762451,
+    -0.195074200630188,
+    -0.4788874387741089,
+    0.4678572714328766,
+    -0.7022253274917603,
+    -0.2736780345439911,
+    0.9885450601577759
+  ],
+  "blocks": {
+    "body_rp": {
+      "width": 2,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.4232936203479767,
+      "hybrid_projected_asymmetry": 0.04380655288696289
+    },
+    "base_ang_vel": {
+      "width": 3,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.4232936203479767,
+      "hybrid_projected_asymmetry": 0.04380655288696289
+    },
+    "joint_pos_rel": {
+      "width": 22,
+      "raw_l2": 0.004019200801849365,
+      "raw_max_abs": 0.004019200801849365,
+      "action_shift_l2": 0.008780963718891144,
+      "distance_to_native_action_l2": 0.4297173023223877,
+      "hybrid_projected_asymmetry": 0.043978337198495865
+    },
+    "joint_vel": {
+      "width": 22,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.4232936203479767,
+      "hybrid_projected_asymmetry": 0.04380655288696289
+    },
+    "last_action": {
+      "width": 16,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.4232936203479767,
+      "hybrid_projected_asymmetry": 0.04380655288696289
+    },
+    "contacts": {
+      "width": 4,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.4232936203479767,
+      "hybrid_projected_asymmetry": 0.04380655288696289
+    },
+    "locomotion_command": {
+      "width": 3,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.4232936203479767,
+      "hybrid_projected_asymmetry": 0.04380655288696289
+    },
+    "ee_goal_local": {
+      "width": 3,
+      "raw_l2": 0.44464391469955444,
+      "raw_max_abs": 0.38713526725769043,
+      "action_shift_l2": 0.10050312429666519,
+      "distance_to_native_action_l2": 0.4397362172603607,
+      "hybrid_projected_asymmetry": 0.04293191805481911
+    },
+    "ee_tool_z_local": {
+      "width": 3,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.4232936203479767,
+      "hybrid_projected_asymmetry": 0.04380655288696289
+    },
+    "privileged": {
+      "width": 18,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.4232936203479767,
+      "hybrid_projected_asymmetry": 0.04380655288696289
+    },
+    "history": {
+      "width": 780,
+      "raw_l2": 1.775260329246521,
+      "raw_max_abs": 1.0,
+      "action_shift_l2": 0.44982483983039856,
+      "distance_to_native_action_l2": 0.10753091424703598,
+      "hybrid_projected_asymmetry": 0.03298843279480934
+    }
+  }
+}

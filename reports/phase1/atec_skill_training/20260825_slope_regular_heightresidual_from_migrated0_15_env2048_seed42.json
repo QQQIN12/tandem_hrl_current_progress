@@ -1,0 +1,22 @@
+{
+  "schema": "tandem.task_a.slope_regular_heightresidual_train.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243HeightResidualSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope243/2026-08-25_zeroupdate_migration_from_legacy99/model_migrated0.pt",
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 15,
+  "pid": 1623623,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42",
+  "checkpoints": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42/model_0.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42/model_5.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42/model_10.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42/model_14.pt"
+  ],
+  "passed": true,
+  "accepted": false,
+  "interpretation_limit": "Training completion is not Skill acceptance."
+}

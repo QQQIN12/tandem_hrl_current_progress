@@ -1,0 +1,201 @@
+{
+  "checkpoint": "model_14.pt",
+  "seed": 42,
+  "terrain_seed": 5,
+  "requested_family": "slope_regular",
+  "command_wz_radps": 0.0,
+  "observed_initial_command_wz_min_radps": 0.0,
+  "observed_initial_command_wz_max_radps": 0.0,
+  "command_contract_max_error": 0.0,
+  "steps": 600,
+  "terrain_level": 0,
+  "num_columns": 12,
+  "evaluated_columns": [
+    0,
+    1,
+    5,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    18
+  ],
+  "envs_per_column": 1,
+  "family_assignment": {
+    "method": "IsaacLab_random_terrain_generator_replay",
+    "terrain_generator_seed": 5,
+    "slope_down_columns": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      13,
+      17,
+      19
+    ],
+    "slope_regular_columns": [
+      0,
+      1,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18
+    ]
+  },
+  "keep_reset_perturbations": false,
+  "fixed_yaw": null,
+  "fixed_lateral": null,
+  "pass": 12,
+  "safe_pass": 12,
+  "total": 12,
+  "failures": 0,
+  "max_lateral_m": 0.6421127319335938,
+  "max_yaw_rad": 0.22062550485134125,
+  "max_tilt_rad": 0.47672927379608154,
+  "wheel_p99_max_radps": 10.379417419433594,
+  "wheel_peak_radps": 14.282868385314941,
+  "per_family": {
+    "slope_regular": {
+      "pass": 12,
+      "safe_pass": 12,
+      "total": 12,
+      "failures": 0,
+      "wheel_p99_max_radps": 10.379417419433594
+    }
+  },
+  "per_column": {
+    "0": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.991829872131348,
+      "wheel_p99_max_radps": 10.198225021362305
+    },
+    "1": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.99104118347168,
+      "wheel_p99_max_radps": 10.266826629638672
+    },
+    "5": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.988687038421631,
+      "wheel_p99_max_radps": 10.001667022705078
+    },
+    "7": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.994202136993408,
+      "wheel_p99_max_radps": 10.305062294006348
+    },
+    "9": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.993896484375,
+      "wheel_p99_max_radps": 9.992493629455566
+    },
+    "10": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.996979713439941,
+      "wheel_p99_max_radps": 10.153705596923828
+    },
+    "11": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.993643283843994,
+      "wheel_p99_max_radps": 10.17480754852295
+    },
+    "12": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.991263389587402,
+      "wheel_p99_max_radps": 10.379417419433594
+    },
+    "14": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.991228103637695,
+      "wheel_p99_max_radps": 10.245067596435547
+    },
+    "15": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.992095947265625,
+      "wheel_p99_max_radps": 10.275949478149414
+    },
+    "16": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.997130393981934,
+      "wheel_p99_max_radps": 10.190940856933594
+    },
+    "18": {
+      "family": "slope_regular",
+      "pass": 1,
+      "safe_pass": 1,
+      "total": 1,
+      "failures": 0,
+      "unique_initial_signatures": 1,
+      "progress_median_m": 5.988799571990967,
+      "wheel_p99_max_radps": 10.068522453308105
+    }
+  },
+  "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_unified_slope_regular243_recovery_model14_fixed_seed5.csv",
+  "out_json": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_unified_slope_regular243_recovery_model14_fixed_seed5.json"
+}

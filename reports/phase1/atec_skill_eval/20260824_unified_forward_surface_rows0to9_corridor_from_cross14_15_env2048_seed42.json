@@ -1,0 +1,41 @@
+{
+  "schema": "tandem.task_a.forward_surface_training_run.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_official_riser/2026-08-24_18-11-54_unified_traverse_dense13_postliftcrosstrack_from_stable19_init0to6_fixedlr1e5_15_env2048_seed42/model_14.pt",
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 15,
+  "save_interval": 5,
+  "terrain_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "domain_randomization": false,
+  "corridor_half_width_m": 0.5,
+  "corridor_reward_weight": -10.0,
+  "yaw_tracking_weight": 1.5,
+  "asset_or_physics_changed": false,
+  "terrain_label_observation": false,
+  "scripted_fsm": false,
+  "pid": 1439940,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface/2026-08-24_22-23-37_20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42",
+  "checkpoints": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface/2026-08-24_22-23-37_20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42/model_0.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface/2026-08-24_22-23-37_20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42/model_5.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface/2026-08-24_22-23-37_20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42/model_10.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface/2026-08-24_22-23-37_20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42/model_14.pt"
+  ],
+  "completed": true,
+  "interpretation_limit": "Training completion and curriculum rewards are not Skill acceptance; checkpoints require fixed full-row evaluation."
+}

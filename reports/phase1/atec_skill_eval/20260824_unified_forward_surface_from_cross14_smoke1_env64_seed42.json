@@ -1,0 +1,32 @@
+{
+  "schema": "tandem.task_a.forward_surface_smoke.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceSkill-v0",
+  "scope": "registration_and_exact_checkpoint_resume_only_not_policy_acceptance",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_official_riser/2026-08-24_18-11-54_unified_traverse_dense13_postliftcrosstrack_from_stable19_init0to6_fixedlr1e5_15_env2048_seed42/model_14.pt",
+  "seed": 42,
+  "num_envs": 64,
+  "max_iterations": 1,
+  "actor_observation_dim": 243,
+  "action_dim": 16,
+  "terrain_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "terrain_label_observation": false,
+  "domain_randomization": false,
+  "pid": 1439000,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260824_unified_forward_surface_from_cross14_smoke1_env64_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260824_unified_forward_surface_from_cross14_smoke1_env64_seed42.exit",
+  "exit_code": 0,
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface/2026-08-24_22-22-11_20260824_unified_forward_surface_from_cross14_smoke1_env64_seed42/model_0.pt",
+  "passed": true,
+  "interpretation_limit": "A pass proves only task registration, exact feed-forward resume, one PPO update, and checkpoint creation."
+}

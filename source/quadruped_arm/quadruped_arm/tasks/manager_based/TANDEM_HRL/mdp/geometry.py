@@ -7,7 +7,10 @@ import torch
 import isaaclab.utils.math as math_utils
 
 
-GRASP_STANCE_FROM_OBJECT = (0.356, -0.034)
+# The robot starts and approaches from the object's negative-X side.  A
+# positive offset placed the goal behind the object/platform and made the
+# nominal navigation problem collision-infeasible.
+GRASP_STANCE_FROM_OBJECT = (-0.356, -0.034)
 GRASP_STANCE_YAW = 0.0
 
 

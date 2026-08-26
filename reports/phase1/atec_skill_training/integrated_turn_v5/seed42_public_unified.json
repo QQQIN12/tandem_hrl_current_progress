@@ -1,0 +1,968 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "task": "TANDEM-HRL-ATEC-TaskA-OfficialB2W-Learned-Eval-v0",
+  "sequence": [
+    "rough_forward",
+    "align_left_or_right",
+    "rough_forward",
+    "hold"
+  ],
+  "control_dt_s": 0.02,
+  "steps": {
+    "forward": 100,
+    "turn": 100,
+    "post_forward": 100,
+    "hold": 100
+  },
+  "pass_criteria": {
+    "no_termination": true,
+    "first_progress_m_min": 0.35,
+    "signed_turn_yaw_rad_min": 0.3,
+    "turn_displacement_m_max": 0.55,
+    "post_heading_progress_m_min": 0.25,
+    "hold_displacement_m_max": 0.3,
+    "final_speed_mps_max": 0.25,
+    "final_abs_yaw_rate_radps_max": 0.2,
+    "max_tilt_rad_max": 0.35,
+    "wheel_speed": "reported_only_pending_hardware_limit"
+  },
+  "summary": {
+    "left_pass": 8,
+    "left_total": 8,
+    "right_pass": 8,
+    "right_total": 8,
+    "overall_pass": 16,
+    "overall_total": 16
+  },
+  "rows": [
+    {
+      "env": 0,
+      "direction": "left",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5144399404525757,
+      "signed_turn_yaw_rad": 0.4676175117492676,
+      "turn_displacement_m": 0.25585702061653137,
+      "post_heading_progress_m": 0.542402446269989,
+      "hold_displacement_m": 0.22332362830638885,
+      "final_speed_mps": 0.022429121658205986,
+      "final_abs_yaw_rate_radps": 0.028069008141756058,
+      "max_tilt_rad": 0.10135320574045181,
+      "max_abs_wheel_radps": 13.511664390563965,
+      "start_yaw_rad": -0.0825185626745224,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 13.402822494506836,
+          "target_wheel_peak_radps": 3.05950665473938,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.3437299728393555,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 8.531042098999023,
+          "target_wheel_peak_radps": 2.155874729156494,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 2.588040828704834,
+          "selected_clipped_fraction_peak": 0.375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 13.511664390563965,
+          "target_wheel_peak_radps": 2.092860460281372,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.7412521839141846,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 11.08236026763916,
+          "target_wheel_peak_radps": 1.3049590587615967,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.442324638366699,
+          "selected_clipped_fraction_peak": 0.375
+        }
+      }
+    },
+    {
+      "env": 1,
+      "direction": "left",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5092200040817261,
+      "signed_turn_yaw_rad": 0.508974015712738,
+      "turn_displacement_m": 0.189134880900383,
+      "post_heading_progress_m": 0.519873321056366,
+      "hold_displacement_m": 0.24168235063552856,
+      "final_speed_mps": 0.016769886016845703,
+      "final_abs_yaw_rate_radps": 0.016245191916823387,
+      "max_tilt_rad": 0.10514920204877853,
+      "max_abs_wheel_radps": 10.624279975891113,
+      "start_yaw_rad": 0.02287137135863304,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 10.624279975891113,
+          "target_wheel_peak_radps": 3.648186206817627,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.6466660499572754,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 10.260275840759277,
+          "target_wheel_peak_radps": 1.910309076309204,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 2.4066238403320312,
+          "selected_clipped_fraction_peak": 0.3125
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 10.477212905883789,
+          "target_wheel_peak_radps": 2.1380889415740967,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.4295012950897217,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 8.886712074279785,
+          "target_wheel_peak_radps": 1.6678297519683838,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.380326747894287,
+          "selected_clipped_fraction_peak": 0.375
+        }
+      }
+    },
+    {
+      "env": 2,
+      "direction": "left",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5223643183708191,
+      "signed_turn_yaw_rad": 0.47671282291412354,
+      "turn_displacement_m": 0.20477065443992615,
+      "post_heading_progress_m": 0.5393611788749695,
+      "hold_displacement_m": 0.26378896832466125,
+      "final_speed_mps": 0.004212606698274612,
+      "final_abs_yaw_rate_radps": 0.010777898132801056,
+      "max_tilt_rad": 0.11175508052110672,
+      "max_abs_wheel_radps": 15.06847095489502,
+      "start_yaw_rad": 0.059483010321855545,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 15.06847095489502,
+          "target_wheel_peak_radps": 3.497445821762085,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.1069300174713135,
+          "selected_clipped_fraction_peak": 0.5625
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 7.827943801879883,
+          "target_wheel_peak_radps": 1.5951781272888184,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 2.5659339427948,
+          "selected_clipped_fraction_peak": 0.4375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 12.487513542175293,
+          "target_wheel_peak_radps": 2.01291823387146,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.551975965499878,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 10.856842041015625,
+          "target_wheel_peak_radps": 2.06463360786438,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.187633752822876,
+          "selected_clipped_fraction_peak": 0.375
+        }
+      }
+    },
+    {
+      "env": 3,
+      "direction": "left",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5617824792861938,
+      "signed_turn_yaw_rad": 0.4972718358039856,
+      "turn_displacement_m": 0.23262754082679749,
+      "post_heading_progress_m": 0.4983592629432678,
+      "hold_displacement_m": 0.24279534816741943,
+      "final_speed_mps": 0.020176051184535027,
+      "final_abs_yaw_rate_radps": 0.025691593065857887,
+      "max_tilt_rad": 0.10568902641534805,
+      "max_abs_wheel_radps": 16.46098518371582,
+      "start_yaw_rad": -0.09941423684358597,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 16.46098518371582,
+          "target_wheel_peak_radps": 3.5036211013793945,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.658010959625244,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 9.870418548583984,
+          "target_wheel_peak_radps": 2.043422222137451,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 2.415491819381714,
+          "selected_clipped_fraction_peak": 0.375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 10.556257247924805,
+          "target_wheel_peak_radps": 2.0847363471984863,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.476595640182495,
+          "selected_clipped_fraction_peak": 0.4375
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 8.973771095275879,
+          "target_wheel_peak_radps": 1.595611810684204,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.000666856765747,
+          "selected_clipped_fraction_peak": 0.4375
+        }
+      }
+    },
+    {
+      "env": 4,
+      "direction": "left",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.4393548369407654,
+      "signed_turn_yaw_rad": 0.49561941623687744,
+      "turn_displacement_m": 0.1465694010257721,
+      "post_heading_progress_m": 0.5388408303260803,
+      "hold_displacement_m": 0.26082953810691833,
+      "final_speed_mps": 0.011741498485207558,
+      "final_abs_yaw_rate_radps": 0.022131845355033875,
+      "max_tilt_rad": 0.10831493139266968,
+      "max_abs_wheel_radps": 14.672966003417969,
+      "start_yaw_rad": -0.06578870862722397,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 13.057100296020508,
+          "target_wheel_peak_radps": 3.2552525997161865,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.952455997467041,
+          "selected_clipped_fraction_peak": 0.4375
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 9.493791580200195,
+          "target_wheel_peak_radps": 1.7966479063034058,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 2.39780855178833,
+          "selected_clipped_fraction_peak": 0.375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 12.002057075500488,
+          "target_wheel_peak_radps": 2.0047900676727295,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.5063562393188477,
+          "selected_clipped_fraction_peak": 0.4375
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 14.672966003417969,
+          "target_wheel_peak_radps": 1.85560941696167,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.447114944458008,
+          "selected_clipped_fraction_peak": 0.3125
+        }
+      }
+    },
+    {
+      "env": 5,
+      "direction": "left",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.48876312375068665,
+      "signed_turn_yaw_rad": 0.43576258420944214,
+      "turn_displacement_m": 0.17841893434524536,
+      "post_heading_progress_m": 0.5280726552009583,
+      "hold_displacement_m": 0.2320071905851364,
+      "final_speed_mps": 0.010873171500861645,
+      "final_abs_yaw_rate_radps": 0.028524011373519897,
+      "max_tilt_rad": 0.09989593923091888,
+      "max_abs_wheel_radps": 11.269413948059082,
+      "start_yaw_rad": -0.05774886906147003,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 11.269413948059082,
+          "target_wheel_peak_radps": 3.5654540061950684,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.060176134109497,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 6.636599540710449,
+          "target_wheel_peak_radps": 2.0544826984405518,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 2.559140682220459,
+          "selected_clipped_fraction_peak": 0.375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 10.00326156616211,
+          "target_wheel_peak_radps": 2.0330586433410645,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.4990317821502686,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 10.75612735748291,
+          "target_wheel_peak_radps": 1.6051044464111328,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.237643003463745,
+          "selected_clipped_fraction_peak": 0.25
+        }
+      }
+    },
+    {
+      "env": 6,
+      "direction": "left",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5085504651069641,
+      "signed_turn_yaw_rad": 0.5112037062644958,
+      "turn_displacement_m": 0.14860527217388153,
+      "post_heading_progress_m": 0.5198817253112793,
+      "hold_displacement_m": 0.2295554280281067,
+      "final_speed_mps": 0.021911876276135445,
+      "final_abs_yaw_rate_radps": 0.02209995873272419,
+      "max_tilt_rad": 0.10864249616861343,
+      "max_abs_wheel_radps": 12.144699096679688,
+      "start_yaw_rad": -0.0013575856573879719,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 12.144699096679688,
+          "target_wheel_peak_radps": 3.331125020980835,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.6157944202423096,
+          "selected_clipped_fraction_peak": 0.5625
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 11.531140327453613,
+          "target_wheel_peak_radps": 1.7454171180725098,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 2.374845027923584,
+          "selected_clipped_fraction_peak": 0.3125
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 10.850235939025879,
+          "target_wheel_peak_radps": 1.9722959995269775,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.4814789295196533,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 9.453459739685059,
+          "target_wheel_peak_radps": 1.6365219354629517,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.044492483139038,
+          "selected_clipped_fraction_peak": 0.4375
+        }
+      }
+    },
+    {
+      "env": 7,
+      "direction": "left",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5476436614990234,
+      "signed_turn_yaw_rad": 0.49273666739463806,
+      "turn_displacement_m": 0.2670557498931885,
+      "post_heading_progress_m": 0.5282945036888123,
+      "hold_displacement_m": 0.2394317388534546,
+      "final_speed_mps": 0.03042299672961235,
+      "final_abs_yaw_rate_radps": 0.018504582345485687,
+      "max_tilt_rad": 0.09655553102493286,
+      "max_abs_wheel_radps": 12.873008728027344,
+      "start_yaw_rad": -0.040391188114881516,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 12.752325057983398,
+          "target_wheel_peak_radps": 3.254462242126465,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.458671808242798,
+          "selected_clipped_fraction_peak": 0.4375
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 12.873008728027344,
+          "target_wheel_peak_radps": 2.05210018157959,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 2.6228201389312744,
+          "selected_clipped_fraction_peak": 0.375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 10.885885238647461,
+          "target_wheel_peak_radps": 2.2072877883911133,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.5085127353668213,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 12.233291625976562,
+          "target_wheel_peak_radps": 1.3682610988616943,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.3849596977233887,
+          "selected_clipped_fraction_peak": 0.4375
+        }
+      }
+    },
+    {
+      "env": 8,
+      "direction": "right",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5222392082214355,
+      "signed_turn_yaw_rad": 0.3912699222564697,
+      "turn_displacement_m": 0.3237859904766083,
+      "post_heading_progress_m": 0.626439094543457,
+      "hold_displacement_m": 0.25619786977767944,
+      "final_speed_mps": 0.01765839010477066,
+      "final_abs_yaw_rate_radps": 0.01587102934718132,
+      "max_tilt_rad": 0.10171662271022797,
+      "max_abs_wheel_radps": 15.222518920898438,
+      "start_yaw_rad": 0.04983449727296829,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 12.793789863586426,
+          "target_wheel_peak_radps": 3.4097838401794434,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.597580671310425,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 10.320076942443848,
+          "target_wheel_peak_radps": 1.6245648860931396,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 3.5447463989257812,
+          "selected_clipped_fraction_peak": 0.375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 11.300636291503906,
+          "target_wheel_peak_radps": 1.8405489921569824,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 3.079962968826294,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 15.222518920898438,
+          "target_wheel_peak_radps": 1.8556430339813232,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.5125863552093506,
+          "selected_clipped_fraction_peak": 0.25
+        }
+      }
+    },
+    {
+      "env": 9,
+      "direction": "right",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5269030332565308,
+      "signed_turn_yaw_rad": 0.41067999601364136,
+      "turn_displacement_m": 0.27257007360458374,
+      "post_heading_progress_m": 0.7131871581077576,
+      "hold_displacement_m": 0.25785771012306213,
+      "final_speed_mps": 0.03249727934598923,
+      "final_abs_yaw_rate_radps": 0.02458943985402584,
+      "max_tilt_rad": 0.09428458660840988,
+      "max_abs_wheel_radps": 12.510838508605957,
+      "start_yaw_rad": 0.014953413978219032,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 10.904324531555176,
+          "target_wheel_peak_radps": 3.3808093070983887,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.289541482925415,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 8.491868019104004,
+          "target_wheel_peak_radps": 1.9314998388290405,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 3.0807509422302246,
+          "selected_clipped_fraction_peak": 0.4375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 12.510838508605957,
+          "target_wheel_peak_radps": 2.6410460472106934,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.9978418350219727,
+          "selected_clipped_fraction_peak": 0.5625
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 10.619637489318848,
+          "target_wheel_peak_radps": 1.4740759134292603,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.3969550132751465,
+          "selected_clipped_fraction_peak": 0.375
+        }
+      }
+    },
+    {
+      "env": 10,
+      "direction": "right",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5472121238708496,
+      "signed_turn_yaw_rad": 0.42502233386039734,
+      "turn_displacement_m": 0.27664902806282043,
+      "post_heading_progress_m": 0.6185904145240784,
+      "hold_displacement_m": 0.26542821526527405,
+      "final_speed_mps": 0.07129892706871033,
+      "final_abs_yaw_rate_radps": 0.05464809760451317,
+      "max_tilt_rad": 0.10101745277643204,
+      "max_abs_wheel_radps": 12.035298347473145,
+      "start_yaw_rad": -0.031889915466308594,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 10.600886344909668,
+          "target_wheel_peak_radps": 3.21525239944458,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.5189647674560547,
+          "selected_clipped_fraction_peak": 0.4375
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 9.004793167114258,
+          "target_wheel_peak_radps": 1.7282133102416992,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 3.727351427078247,
+          "selected_clipped_fraction_peak": 0.375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 11.544236183166504,
+          "target_wheel_peak_radps": 2.4923009872436523,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.9907264709472656,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 12.035298347473145,
+          "target_wheel_peak_radps": 1.4411590099334717,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.4125053882598877,
+          "selected_clipped_fraction_peak": 0.375
+        }
+      }
+    },
+    {
+      "env": 11,
+      "direction": "right",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5400863289833069,
+      "signed_turn_yaw_rad": 0.40156593918800354,
+      "turn_displacement_m": 0.2910440266132355,
+      "post_heading_progress_m": 0.6669413447380066,
+      "hold_displacement_m": 0.23439784348011017,
+      "final_speed_mps": 0.01603139564394951,
+      "final_abs_yaw_rate_radps": 0.01446050126105547,
+      "max_tilt_rad": 0.09498600661754608,
+      "max_abs_wheel_radps": 13.841599464416504,
+      "start_yaw_rad": -0.02924935333430767,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 13.841599464416504,
+          "target_wheel_peak_radps": 3.655620574951172,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.8097238540649414,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 11.296573638916016,
+          "target_wheel_peak_radps": 1.5957353115081787,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 3.6138412952423096,
+          "selected_clipped_fraction_peak": 0.4375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 12.037582397460938,
+          "target_wheel_peak_radps": 2.1621804237365723,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.603020668029785,
+          "selected_clipped_fraction_peak": 0.4375
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 8.241364479064941,
+          "target_wheel_peak_radps": 1.7152137756347656,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.492311716079712,
+          "selected_clipped_fraction_peak": 0.375
+        }
+      }
+    },
+    {
+      "env": 12,
+      "direction": "right",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5512771010398865,
+      "signed_turn_yaw_rad": 0.391647070646286,
+      "turn_displacement_m": 0.2984676659107208,
+      "post_heading_progress_m": 0.6591313481330872,
+      "hold_displacement_m": 0.25906455516815186,
+      "final_speed_mps": 0.011098731309175491,
+      "final_abs_yaw_rate_radps": 0.028583839535713196,
+      "max_tilt_rad": 0.09613480418920517,
+      "max_abs_wheel_radps": 13.242715835571289,
+      "start_yaw_rad": 0.02698430046439171,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 10.69446849822998,
+          "target_wheel_peak_radps": 3.606008291244507,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.2982420921325684,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 9.995589256286621,
+          "target_wheel_peak_radps": 1.5670913457870483,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 3.455963134765625,
+          "selected_clipped_fraction_peak": 0.375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 13.242715835571289,
+          "target_wheel_peak_radps": 2.1617836952209473,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 3.1620688438415527,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 9.579719543457031,
+          "target_wheel_peak_radps": 1.652054786682129,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.3742687702178955,
+          "selected_clipped_fraction_peak": 0.3125
+        }
+      }
+    },
+    {
+      "env": 13,
+      "direction": "right",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5059705972671509,
+      "signed_turn_yaw_rad": 0.37744495272636414,
+      "turn_displacement_m": 0.2841564416885376,
+      "post_heading_progress_m": 0.6581489443778992,
+      "hold_displacement_m": 0.2908736765384674,
+      "final_speed_mps": 0.048953913152217865,
+      "final_abs_yaw_rate_radps": 0.017688656225800514,
+      "max_tilt_rad": 0.09611183404922485,
+      "max_abs_wheel_radps": 13.473217010498047,
+      "start_yaw_rad": 0.10766380280256271,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 10.11960220336914,
+          "target_wheel_peak_radps": 3.3341617584228516,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.485954999923706,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 11.263896942138672,
+          "target_wheel_peak_radps": 1.7898147106170654,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 3.17803955078125,
+          "selected_clipped_fraction_peak": 0.3125
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 13.473217010498047,
+          "target_wheel_peak_radps": 2.1580934524536133,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 3.320871114730835,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 10.527437210083008,
+          "target_wheel_peak_radps": 1.8593202829360962,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.543550729751587,
+          "selected_clipped_fraction_peak": 0.3125
+        }
+      }
+    },
+    {
+      "env": 14,
+      "direction": "right",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.5283938050270081,
+      "signed_turn_yaw_rad": 0.4123953580856323,
+      "turn_displacement_m": 0.277803510427475,
+      "post_heading_progress_m": 0.683346152305603,
+      "hold_displacement_m": 0.27798211574554443,
+      "final_speed_mps": 0.05356593802571297,
+      "final_abs_yaw_rate_radps": 0.002809966681525111,
+      "max_tilt_rad": 0.09789654612541199,
+      "max_abs_wheel_radps": 11.5223970413208,
+      "start_yaw_rad": 0.0753246545791626,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 10.957761764526367,
+          "target_wheel_peak_radps": 3.028533697128296,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.627713680267334,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 9.236069679260254,
+          "target_wheel_peak_radps": 1.934430718421936,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 3.0531086921691895,
+          "selected_clipped_fraction_peak": 0.3125
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 11.5223970413208,
+          "target_wheel_peak_radps": 2.1519250869750977,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 3.002580404281616,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 11.011955261230469,
+          "target_wheel_peak_radps": 1.6892379522323608,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.532006025314331,
+          "selected_clipped_fraction_peak": 0.4375
+        }
+      }
+    },
+    {
+      "env": 15,
+      "direction": "right",
+      "passed": true,
+      "termination": "none",
+      "first_progress_m": 0.552150309085846,
+      "signed_turn_yaw_rad": 0.4378724992275238,
+      "turn_displacement_m": 0.2833975851535797,
+      "post_heading_progress_m": 0.5896841287612915,
+      "hold_displacement_m": 0.2592566907405853,
+      "final_speed_mps": 0.04504230245947838,
+      "final_abs_yaw_rate_radps": 0.0427834689617157,
+      "max_tilt_rad": 0.10105054825544357,
+      "max_abs_wheel_radps": 13.363018035888672,
+      "start_yaw_rad": 0.05830029770731926,
+      "segments": {
+        "forward": {
+          "measured_wheel_peak_radps": 13.363018035888672,
+          "target_wheel_peak_radps": 3.086421012878418,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 1.0,
+          "task_match_fraction": 1.0,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 3.4122469425201416,
+          "selected_clipped_fraction_peak": 0.4375
+        },
+        "turn": {
+          "measured_wheel_peak_radps": 10.16915225982666,
+          "target_wheel_peak_radps": 1.7873810529708862,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9599999785423279,
+          "task_match_fraction": 0.9199999570846558,
+          "turn_adapter_active_fraction": 0.9599999785423279,
+          "selected_raw_action_peak": 2.7024405002593994,
+          "selected_clipped_fraction_peak": 0.375
+        },
+        "post_forward": {
+          "measured_wheel_peak_radps": 10.800763130187988,
+          "target_wheel_peak_radps": 1.999152660369873,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.9199999570846558,
+          "task_match_fraction": 0.9300000071525574,
+          "turn_adapter_active_fraction": 0.07999999821186066,
+          "selected_raw_action_peak": 2.987787961959839,
+          "selected_clipped_fraction_peak": 0.5
+        },
+        "hold": {
+          "measured_wheel_peak_radps": 9.716726303100586,
+          "target_wheel_peak_radps": 1.5930495262145996,
+          "history_reset_count": 1.0,
+          "skill_match_fraction": 0.8799999952316284,
+          "task_match_fraction": 0.9399999976158142,
+          "turn_adapter_active_fraction": 0.0,
+          "selected_raw_action_peak": 2.36191987991333,
+          "selected_clipped_fraction_peak": 0.25
+        }
+      }
+    }
+  ]
+}

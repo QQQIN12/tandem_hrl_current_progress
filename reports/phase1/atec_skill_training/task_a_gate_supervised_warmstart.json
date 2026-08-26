@@ -1,0 +1,89 @@
+{
+  "deployable_input": "local_height_features_68_84_only",
+  "output_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/task_a_gate_supervised_warmstart.pt",
+  "per_level": {
+    "0": {
+      "samples": 907,
+      "skill_accuracy": 1.0,
+      "task_accuracy": 1.0
+    },
+    "1": {
+      "samples": 829,
+      "skill_accuracy": 1.0,
+      "task_accuracy": 1.0
+    },
+    "10": {
+      "samples": 886,
+      "skill_accuracy": 0.8950338363647461,
+      "task_accuracy": 0.8950338363647461
+    },
+    "11": {
+      "samples": 872,
+      "skill_accuracy": 0.8325688242912292,
+      "task_accuracy": 0.8325688242912292
+    },
+    "12": {
+      "samples": 848,
+      "skill_accuracy": 0.8950471878051758,
+      "task_accuracy": 0.8950471878051758
+    },
+    "13": {
+      "samples": 823,
+      "skill_accuracy": 0.8323207497596741,
+      "task_accuracy": 0.8323207497596741
+    },
+    "14": {
+      "samples": 850,
+      "skill_accuracy": 1.0,
+      "task_accuracy": 1.0
+    },
+    "2": {
+      "samples": 825,
+      "skill_accuracy": 1.0,
+      "task_accuracy": 1.0
+    },
+    "3": {
+      "samples": 806,
+      "skill_accuracy": 0.9987593293190002,
+      "task_accuracy": 1.0
+    },
+    "4": {
+      "samples": 875,
+      "skill_accuracy": 0.9977142810821533,
+      "task_accuracy": 1.0
+    },
+    "5": {
+      "samples": 853,
+      "skill_accuracy": 0.9988276958465576,
+      "task_accuracy": 1.0
+    },
+    "6": {
+      "samples": 866,
+      "skill_accuracy": 0.7909930944442749,
+      "task_accuracy": 0.7863741517066956
+    },
+    "7": {
+      "samples": 838,
+      "skill_accuracy": 0.6706444025039673,
+      "task_accuracy": 0.656324565410614
+    },
+    "8": {
+      "samples": 865,
+      "skill_accuracy": 0.8265895843505859,
+      "task_accuracy": 0.8265895843505859
+    },
+    "9": {
+      "samples": 857,
+      "skill_accuracy": 0.6114352345466614,
+      "task_accuracy": 0.5985997915267944
+    }
+  },
+  "samples": 64000,
+  "skill_accuracy": 0.889843761920929,
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_atec_task_a_full_traversal_hrl/2026-08-23_08-46-21_perstep_gate_dense_ckpt_35_env256/model_0.pt",
+  "task": "TANDEM-HRL-ATEC-TaskA-OfficialB2W-FullTraversal-v0",
+  "task_accuracy": 0.8880468606948853,
+  "terrain_level_available_at_inference": false,
+  "train_samples": 51200,
+  "validation_samples": 12800
+}

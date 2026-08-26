@@ -1,0 +1,52 @@
+{
+  "schema": "tandem.task_a.slope_regular.temporalimpact_protocol.v1",
+  "date": "2026-08-25",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "source_evidence": {
+    "fixed_seed": "12/12 safe",
+    "perturbed": "121/132 safe, zero terminations, wheel p99 max 10.285 rad/s",
+    "open_failure": "11 tilt-over-0.60 failures"
+  },
+  "mechanism_evidence": {
+    "matched_trace": "failure FL-foot pre-load downward velocity about -0.31 m/s versus paired pass about -0.22 to -0.23 m/s; failure load 382-421 N versus pass 304-315 N",
+    "full132_diagnostic": "across source and candidate, 242 pass risk max 0.05845 and 22 failure risk min 0.11182 at the predeclared 0.10 diagnostic threshold",
+    "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/slope_regular_tiltimpact_front_full132_diagnostic_20260825.json"
+  },
+  "architecture": "unchanged frozen source-exact actor and critic plus trainable bounded GRU64 actor/critic residual; residual action scale 0.25",
+  "reward_change_only": {
+    "remove_temporal_tilt_peak_increment": true,
+    "front_tilt_impact_peak_increment_weight": -100.0,
+    "front_feet": ["FL_foot", "FR_foot"],
+    "left_right_symmetric": true,
+    "previous_downward_velocity_mps": [0.20, 0.45],
+    "current_contact_force_n": [250.0, 450.0],
+    "current_tilt_rad": [0.35, 0.75],
+    "episode_reduction": "positive increments in running maximum risk",
+    "route_yaw_excess_unchanged": true
+  },
+  "training": {
+    "seed": 42,
+    "num_envs": 2048,
+    "iterations": 5,
+    "checkpoints": [0, 2, 4],
+    "learning_rate": 0.0001,
+    "retune_or_extend": false
+  },
+  "gates": {
+    "live_contract_required": true,
+    "smoke_checkpoint_partition_required": true,
+    "fixed_seed_all_12_regular_columns_safe_required": true,
+    "perturbed_pairs": [[5, 42], [6, 43], [7, 44]],
+    "perturbed_total": 132,
+    "skill_acceptance": "132/132 pass and safe_pass, zero termination failures, wheel p99 <= 12 rad/s",
+    "failure_rule": "if no checkpoint passes, reject branch and do not change weight or thresholds"
+  },
+  "forbidden": [
+    "terrain labels or forced Skill switching",
+    "scripted FSM",
+    "asset or physics changes",
+    "success-gate relaxation",
+    "post-hoc weight or threshold tuning"
+  ],
+  "accepted": false
+}

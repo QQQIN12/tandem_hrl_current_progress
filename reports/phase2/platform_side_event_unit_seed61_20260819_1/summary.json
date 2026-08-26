@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "test_kind": "platform_side_contact_positive_negative_event_unit",
+  "test_fixture_pose_writes": true,
+  "pose_writes_are_policy_actions": false,
+  "support_contact_available": true,
+  "checks": {
+    "source_support_positive": true,
+    "source_pose_target_support_negative": true,
+    "target_geometry_without_contact_negative": true,
+    "release_without_support_negative": true,
+    "target_support_positive": true,
+    "release_unarmed_negative": true,
+    "release_positive": true,
+    "settled_positive": true,
+    "placement_valid_positive": true,
+    "reset_release_negative": true,
+    "reset_placement_negative": true
+  },
+  "physics_parameter_sweep": false
+}

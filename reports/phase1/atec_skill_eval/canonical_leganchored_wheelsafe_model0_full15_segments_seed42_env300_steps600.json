@@ -1,0 +1,204 @@
+{
+  "schema": "tandem.task_a.canonical_leganchored_wheelsafe_full15_eval.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceCanonicalLegAnchoredWheelSafeSkill-v0",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_leganchored_wheelsafe/2026-08-25_03-01-36_20260825_canonical_leganchored_wheelsafe_rows0to9_from_anchored0_5_env2048_seed42/model_0.pt",
+  "iteration": 0,
+  "scope": {
+    "seed": 42,
+    "terrain_levels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "envs_per_level": 20,
+    "steps": 600,
+    "command_vx_mps": 0.4,
+    "command_wz_radps": 0.0,
+    "fixed_lateral_m": 0.0,
+    "fixed_yaw_rad": 0.0,
+    "domain_randomization": false
+  },
+  "actor_observation_dim": 246,
+  "critic_observation_dim": 243,
+  "action_dim": 16,
+  "control_hz": 50,
+  "pid": 1574379,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/canonical_leganchored_wheelsafe_model0_full15_segments_seed42_env300_steps600.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/canonical_leganchored_wheelsafe_model0_full15_segments_seed42_env300_steps600.exit",
+  "csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/canonical_leganchored_wheelsafe_model0_full15_segments_seed42_env300_steps600.csv",
+  "exit_code": 0,
+  "summary": {
+    "checkpoint": "model_0.pt",
+    "seed": 42,
+    "command_wz_radps": 0.0,
+    "observed_initial_command_wz_min_radps": 0.0,
+    "observed_initial_command_wz_max_radps": 0.0,
+    "command_contract_max_error": 0.0,
+    "steps": 600,
+    "levels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "keep_reset_perturbations": false,
+    "fixed_yaw": null,
+    "fixed_lateral": null,
+    "pass": 200,
+    "total": 300,
+    "failures": 20,
+    "max_lateral_m": 3.272885322570801,
+    "max_yaw_rad": 0.8205904960632324,
+    "max_tilt_rad": 1.208961009979248,
+    "wheel_p99_max_radps": 19.794252395629883,
+    "wheel_peak_radps": 38.970359802246094,
+    "per_level": {
+      "0": {
+        "family": "flat",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 6.34259033203125
+      },
+      "1": {
+        "family": "flat",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 6.531257629394531
+      },
+      "2": {
+        "family": "rough",
+        "pass": 0,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.9552841186523438
+      },
+      "3": {
+        "family": "rough",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.34228515625
+      },
+      "4": {
+        "family": "rough",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.207450866699219
+      },
+      "5": {
+        "family": "rough",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.3254241943359375
+      },
+      "6": {
+        "family": "slope_regular",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 7.711774826049805
+      },
+      "7": {
+        "family": "slope_inverted",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.226163864135742
+      },
+      "8": {
+        "family": "slope_regular",
+        "pass": 0,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 7.745729446411133
+      },
+      "9": {
+        "family": "slope_inverted",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.664997100830078
+      },
+      "10": {
+        "family": "stairs_regular",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.5941543579101562
+      },
+      "11": {
+        "family": "stairs_inverted",
+        "pass": 0,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.2512435913085938
+      },
+      "12": {
+        "family": "stairs_regular",
+        "pass": 0,
+        "total": 20,
+        "failures": 20,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 2.418548583984375
+      },
+      "13": {
+        "family": "stairs_inverted",
+        "pass": 0,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 0.38103485107421875
+      },
+      "14": {
+        "family": "flat",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 5.994140625
+      }
+    },
+    "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/canonical_leganchored_wheelsafe_model0_full15_segments_seed42_env300_steps600.csv"
+  },
+  "passed_execution": true,
+  "interpretation_limit": "Predeclared zero-yaw retention and wheel-safety gate; no Skill claim."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "tandem.task_a.route246_mirrorloss_training_run.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceRouteMirrorLossSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_5.pt",
+  "source_status": "best_fixed_screen_initialization_not_accepted_skill",
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 10,
+  "save_interval": 5,
+  "terrain_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "domain_randomization": false,
+  "actor_observation_dim": 246,
+  "critic_observation_dim": 243,
+  "action_dim": 16,
+  "control_hz": 50,
+  "symmetry": {
+    "data_augmentation_factor": 2,
+    "use_mirror_loss": true,
+    "mirror_loss_coeff": 0.01
+  },
+  "coefficient_rationale": "small coefficient because measured raw symmetry loss is about 1.1 to 1.7 and high weighting can dominate PPO",
+  "asset_or_physics_changed": false,
+  "terrain_label_observation": false,
+  "scripted_fsm": false,
+  "pid": 1519064,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_route246_mirrorloss0p01_rows0to9_from_symmetry5_10_env2048_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_route246_mirrorloss0p01_rows0to9_from_symmetry5_10_env2048_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_mirrorloss/2026-08-25_01-20-10_20260825_route246_mirrorloss0p01_rows0to9_from_symmetry5_10_env2048_seed42",
+  "checkpoints": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_mirrorloss/2026-08-25_01-20-10_20260825_route246_mirrorloss0p01_rows0to9_from_symmetry5_10_env2048_seed42/model_0.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_mirrorloss/2026-08-25_01-20-10_20260825_route246_mirrorloss0p01_rows0to9_from_symmetry5_10_env2048_seed42/model_5.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_mirrorloss/2026-08-25_01-20-10_20260825_route246_mirrorloss0p01_rows0to9_from_symmetry5_10_env2048_seed42/model_9.pt"
+  ],
+  "logged_symmetry_losses": [
+    1.1082,
+    1.39,
+    1.3382,
+    1.2315,
+    1.2368,
+    1.332,
+    1.4573,
+    1.5609,
+    1.5599,
+    1.5838
+  ],
+  "completed": true,
+  "interpretation_limit": "Training and declining mirror loss are not Skill acceptance; checkpoints require unchanged full15 behavior and wheel gates.",
+  "report_correction": "Parser corrected after completion: RSL-RL logs use Mean symmetry loss, not symmetry:."
+}

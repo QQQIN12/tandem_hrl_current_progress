@@ -1,0 +1,77 @@
+{
+  "schema": "tandem.task_a.rough_forward_paired_yaw_diagnostic.v1",
+  "fixed_initial_yaw_rad": 0.04,
+  "levels": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "envs_per_level": 1,
+  "steps": 600,
+  "seed": 42,
+  "checkpoint": "model_14.pt",
+  "pid": 1497100,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/rough_forward_model14_paired_yaw_p0p04_rows2to5_seed42_steps600.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/rough_forward_model14_paired_yaw_p0p04_rows2to5_seed42_steps600.exit",
+  "csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_paired_yaw_p0p04_rows2to5_seed42_steps600.csv",
+  "exit_code": 0,
+  "summary": {
+    "checkpoint": "model_14.pt",
+    "seed": 42,
+    "steps": 600,
+    "levels": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "keep_reset_perturbations": false,
+    "fixed_yaw": 0.04,
+    "pass": 3,
+    "total": 4,
+    "failures": 0,
+    "max_lateral_m": 1.057784914970398,
+    "max_yaw_rad": 0.35404154658317566,
+    "max_tilt_rad": 0.2775103449821472,
+    "wheel_p99_max_radps": 11.326369285583496,
+    "wheel_peak_radps": 24.262014389038086,
+    "per_level": {
+      "2": {
+        "family": "rough",
+        "pass": 0,
+        "total": 1,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.90447998046875
+      },
+      "3": {
+        "family": "rough",
+        "pass": 1,
+        "total": 1,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.782958984375
+      },
+      "4": {
+        "family": "rough",
+        "pass": 1,
+        "total": 1,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.185039520263672
+      },
+      "5": {
+        "family": "rough",
+        "pass": 1,
+        "total": 1,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.198932647705078
+      }
+    },
+    "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_paired_yaw_p0p04_rows2to5_seed42_steps600.csv"
+  },
+  "passed_execution": true,
+  "interpretation_limit": "Causal paired-reset diagnostic on a rejected checkpoint; not promotion or Skill acceptance evidence."
+}

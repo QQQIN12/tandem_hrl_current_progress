@@ -1,0 +1,46 @@
+{
+  "schema": "tandem.task_a.slope_regular.recovery_outcome_live_contract.v1",
+  "passed": true,
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243RecoveryOutcomeSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "source_state_max_error": 0.0,
+  "policy_shape": [
+    64,
+    243
+  ],
+  "critic_shape": [
+    64,
+    243
+  ],
+  "action_shape": [
+    64,
+    16
+  ],
+  "runtime_step_passed": true,
+  "is_recurrent": true,
+  "base_and_noise_frozen": true,
+  "temporal_actor_and_critic_trainable": true,
+  "recovery_progress": {
+    "weight": 5.0,
+    "params": {
+      "tilt_scale_rad": 0.35,
+      "angular_speed_scale_radps": 0.8,
+      "lateral_scale_m": 0.5,
+      "yaw_scale_rad": 0.35,
+      "angular_weight": 0.25,
+      "lateral_weight": 0.15,
+      "yaw_weight": 0.15,
+      "maximum_rate": 3.0
+    }
+  },
+  "late_failure_reward_terms_absent": true,
+  "num_steps_per_env": 64,
+  "max_iterations": 8,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "fixed_recovery_duration": false,
+  "learned_upper_termination_required": true,
+  "asset_or_physics_changed": false,
+  "accepted": false,
+  "interpretation_limit": "Contract and one runtime step only; no recovery, transition, or Skill claim."
+}

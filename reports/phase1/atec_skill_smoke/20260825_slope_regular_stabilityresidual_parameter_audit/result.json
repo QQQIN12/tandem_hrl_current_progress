@@ -1,0 +1,14 @@
+{
+  "schema": "tandem.task_a.slope_regular_peakrisk_smoke_parameter_audit.v1",
+  "source": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42/model_10.pt",
+  "candidate": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_stabilityresidual/2026-08-25_05-38-46_20260825_slope_regular_stabilityresidual_from_heightresidual10_smoke1_env64_seed42/model_0.pt",
+  "passed": true,
+  "stability_columns_0_to_5_max_delta": 0.0005369186401367188,
+  "protected_legacy_max_delta": 0.0,
+  "appended190_max_delta": 0.0005569069762714207,
+  "appended190_l1_delta": 17.977336883544922,
+  "other_actor_max_delta": 0.0,
+  "noise_max_delta": 0.0,
+  "critic_max_delta": 0.0005514547228813171,
+  "interpretation_limit": "Optimizer partition only; no behavior or Skill acceptance claim."
+}

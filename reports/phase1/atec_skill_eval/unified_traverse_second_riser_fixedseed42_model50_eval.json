@@ -1,0 +1,50 @@
+{
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_first_riser/2026-08-24_11-46-21_unified_traverse_first_riser_1to4cm_from_model125_lr1e4_100_env2048_seed42/model_50.pt",
+  "seed": 42,
+  "steps": 500,
+  "success_total": 64,
+  "failure_total": 0,
+  "total": 64,
+  "per_level": {
+    "0": {
+      "step_height_nominal_m": 0.02,
+      "success": 16,
+      "failures": 0,
+      "total": 16,
+      "progress_median_m": 0.24532699584960938,
+      "terrain_gain_median_m": 0.048740386962890625,
+      "lateral_max_m": 0.0750732421875,
+      "tilt_max_norm": 0.2735445499420166
+    },
+    "1": {
+      "step_height_nominal_m": 0.04,
+      "success": 16,
+      "failures": 0,
+      "total": 16,
+      "progress_median_m": 0.2454986572265625,
+      "terrain_gain_median_m": 0.05666351318359375,
+      "lateral_max_m": 0.05706787109375,
+      "tilt_max_norm": 0.23574887216091156
+    },
+    "2": {
+      "step_height_nominal_m": 0.06,
+      "success": 16,
+      "failures": 0,
+      "total": 16,
+      "progress_median_m": 0.24447059631347656,
+      "terrain_gain_median_m": 0.04799652099609375,
+      "lateral_max_m": 0.0741729736328125,
+      "tilt_max_norm": 0.2729331851005554
+    },
+    "3": {
+      "step_height_nominal_m": 0.08,
+      "success": 16,
+      "failures": 0,
+      "total": 16,
+      "progress_median_m": 0.24338150024414062,
+      "terrain_gain_median_m": 0.04556083679199219,
+      "lateral_max_m": 0.05321502685546875,
+      "tilt_max_norm": 0.23041312396526337
+    }
+  }
+}

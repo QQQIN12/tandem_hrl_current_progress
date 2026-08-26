@@ -1,0 +1,266 @@
+{
+  "schema": "tandem.task_a.turn_checkpoint_selection.v1",
+  "training_run": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical/2026-08-24_19-10-31_unified_turn_canonical243_from_left299_driftwheel_acq20_env2048_seed42",
+  "screen": {
+    "seed": 42,
+    "envs": 32,
+    "steps": 300,
+    "command_wz_values": [
+      -0.4000000059604645,
+      0.4000000059604645
+    ],
+    "initial_perturbations": {
+      "yaw_rad": [
+        -0.15,
+        0.15
+      ],
+      "roll_pitch_rad": [
+        -0.05,
+        0.05
+      ],
+      "six_axis_velocity": [
+        -0.1,
+        0.1
+      ]
+    }
+  },
+  "baseline_actor_only": {
+    "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/unified_turn_left299_actor243_actoronly_init.pt",
+    "success": 0,
+    "envs": 32,
+    "displacement_m": {
+      "mean": 0.5139635382220149,
+      "min": 0.41774865984916687,
+      "max": 0.5983075499534607
+    },
+    "max_wheel_speed_rad_s": {
+      "mean": 11.238355547189713,
+      "min": 9.284260749816895,
+      "max": 14.541364669799805
+    },
+    "max_tilt_rad": {
+      "mean": 0.08240165840834379,
+      "min": 0.074635811150074,
+      "max": 0.11400707066059113
+    },
+    "mean_abs_wz_error_rad_s": {
+      "mean": 0.04824884806293994,
+      "min": 0.04412764683365822,
+      "max": 0.05543133616447449
+    },
+    "component_pass_counts": {
+      "no_termination": 32,
+      "tilt_lt_0p35": 32,
+      "wheel_speed_le_12": 27,
+      "mean_yaw_tracking_ge_0p80": 32,
+      "final_yaw_tracking_ge_0p70": 32,
+      "mean_yaw_sign_correct": 32,
+      "final_yaw_sign_correct": 32,
+      "mean_abs_yaw_error_lt_gate": 32,
+      "displacement_lt_0p40": 0
+    }
+  },
+  "candidates": [
+    {
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical/2026-08-24_19-10-31_unified_turn_canonical243_from_left299_driftwheel_acq20_env2048_seed42/model_0.pt",
+      "success": 0,
+      "envs": 32,
+      "displacement_m": {
+        "mean": 0.5070426864549518,
+        "min": 0.41889137029647827,
+        "max": 0.5903930068016052
+      },
+      "max_wheel_speed_rad_s": {
+        "mean": 11.088994979858398,
+        "min": 8.854686737060547,
+        "max": 14.183977127075195
+      },
+      "max_tilt_rad": {
+        "mean": 0.08243027445860207,
+        "min": 0.0746152400970459,
+        "max": 0.11378492414951324
+      },
+      "mean_abs_wz_error_rad_s": {
+        "mean": 0.047951435088180006,
+        "min": 0.04315919801592827,
+        "max": 0.05470728874206543
+      },
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 28,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      }
+    },
+    {
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical/2026-08-24_19-10-31_unified_turn_canonical243_from_left299_driftwheel_acq20_env2048_seed42/model_5.pt",
+      "success": 0,
+      "envs": 32,
+      "displacement_m": {
+        "mean": 0.49745189491659403,
+        "min": 0.4241063594818115,
+        "max": 0.5686967372894287
+      },
+      "max_wheel_speed_rad_s": {
+        "mean": 11.200447022914886,
+        "min": 9.067671775817871,
+        "max": 16.628225326538086
+      },
+      "max_tilt_rad": {
+        "mean": 0.08244772162288427,
+        "min": 0.07253353297710419,
+        "max": 0.11328062415122986
+      },
+      "mean_abs_wz_error_rad_s": {
+        "mean": 0.046736038755625486,
+        "min": 0.04281149432063103,
+        "max": 0.05266186222434044
+      },
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 28,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      }
+    },
+    {
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical/2026-08-24_19-10-31_unified_turn_canonical243_from_left299_driftwheel_acq20_env2048_seed42/model_10.pt",
+      "success": 0,
+      "envs": 32,
+      "displacement_m": {
+        "mean": 0.4810589849948883,
+        "min": 0.41096311807632446,
+        "max": 0.5564228892326355
+      },
+      "max_wheel_speed_rad_s": {
+        "mean": 11.151175022125244,
+        "min": 8.568283081054688,
+        "max": 17.632299423217773
+      },
+      "max_tilt_rad": {
+        "mean": 0.08089114422909915,
+        "min": 0.07139018177986145,
+        "max": 0.11262637376785278
+      },
+      "mean_abs_wz_error_rad_s": {
+        "mean": 0.04598437075037509,
+        "min": 0.04157605022192001,
+        "max": 0.05165505036711693
+      },
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 25,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      }
+    },
+    {
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical/2026-08-24_19-10-31_unified_turn_canonical243_from_left299_driftwheel_acq20_env2048_seed42/model_15.pt",
+      "success": 0,
+      "envs": 32,
+      "displacement_m": {
+        "mean": 0.47438162192702293,
+        "min": 0.4048055410385132,
+        "max": 0.5429806709289551
+      },
+      "max_wheel_speed_rad_s": {
+        "mean": 11.319190829992294,
+        "min": 9.166330337524414,
+        "max": 18.120201110839844
+      },
+      "max_tilt_rad": {
+        "mean": 0.08067210833542049,
+        "min": 0.07074234634637833,
+        "max": 0.11257634311914444
+      },
+      "mean_abs_wz_error_rad_s": {
+        "mean": 0.045137801906093955,
+        "min": 0.04148637503385544,
+        "max": 0.049560241401195526
+      },
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 27,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      }
+    },
+    {
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical/2026-08-24_19-10-31_unified_turn_canonical243_from_left299_driftwheel_acq20_env2048_seed42/model_19.pt",
+      "success": 1,
+      "envs": 32,
+      "displacement_m": {
+        "mean": 0.4753243550658226,
+        "min": 0.3994063436985016,
+        "max": 0.5397158265113831
+      },
+      "max_wheel_speed_rad_s": {
+        "mean": 10.78067433834076,
+        "min": 8.28661823272705,
+        "max": 17.91908073425293
+      },
+      "max_tilt_rad": {
+        "mean": 0.08115023840218782,
+        "min": 0.071673184633255,
+        "max": 0.11255592852830887
+      },
+      "mean_abs_wz_error_rad_s": {
+        "mean": 0.04424957244191319,
+        "min": 0.04100337252020836,
+        "max": 0.04955916479229927
+      },
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 29,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 1
+      }
+    }
+  ],
+  "selection": {
+    "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical/2026-08-24_19-10-31_unified_turn_canonical243_from_left299_driftwheel_acq20_env2048_seed42/model_19.pt",
+    "accepted_as_task_a_turn_skill": false,
+    "accepted_as_next_acquisition_source": true,
+    "reason": "Best frozen gate result is only 1/32. It improves mean and worst-case displacement and wheel-speed pass count versus the actor-only baseline, while preserving bilateral yaw and zero terminations; further work must target measured drift components rather than merely extend iterations."
+  },
+  "rejected_actions": [
+    "Do not accept any checkpoint in this screen as a Skill Library entry.",
+    "Do not continue the identical reward stage blindly beyond iteration 19.",
+    "Do not relax the 0.40 m displacement or 12 rad/s wheel-speed gates."
+  ],
+  "source_summaries": {
+    "baseline": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_left299_canonicalactions_turnbidir_wz040_perturbed_multiseed_env32_steps300_seed42/turn_bidir_seed42_summary.json",
+    "candidates": [
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_acq20_ckptscreen_seed42_env32_steps300_model0/turn_bidir_seed42_summary.json",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_acq20_ckptscreen_seed42_env32_steps300_model5/turn_bidir_seed42_summary.json",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_acq20_ckptscreen_seed42_env32_steps300_model10/turn_bidir_seed42_summary.json",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_acq20_ckptscreen_seed42_env32_steps300_model15/turn_bidir_seed42_summary.json",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_acq20_ckptscreen_seed42_env32_steps300_model19/turn_bidir_seed42_summary.json"
+    ]
+  }
+}

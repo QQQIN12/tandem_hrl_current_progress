@@ -28,9 +28,6 @@ from isaaclab.terrains import TerrainImporterCfg
 # 
 from isaaclab.utils import configclass
 
-# assets
-from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR, ISAACLAB_NUCLEUS_DIR
-
 # Robot Cfg
 from quadruped_arm.robots.robot_cfg import ZYB_QUADRUPED_ARM_Cfg 
 # from quadruped_arm.robots.robot_cfg import B2W_Cfg as ROBOT_CFG
@@ -66,11 +63,12 @@ class ManipLocoSceneCfg(InteractiveSceneCfg):
             friction_combine_mode="average",
             restitution_combine_mode="average",
         ),
-        visual_material=sim_utils.MdlFileCfg(
-            mdl_path=f"{ISAACLAB_NUCLEUS_DIR}/Materials/TilesMarbleSpiderWhiteBrickBondHoned/TilesMarbleSpiderWhiteBrickBondHoned.mdl",
-            project_uvw=True,
-            texture_scale=(0.25, 0.25),
-        ),
+        # Keep headless evaluation independent of Omniverse Nucleus/S3.
+        # The previous MdlFileCfg referenced ISAACLAB_NUCLEUS_DIR and could
+        # block Kit for the full timeout while resolving a remote asset.  A
+        # local PreviewSurface is sufficient for this flat, non-rendered
+        # control gate and does not change collision or friction settings.
+        visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.18, 0.18, 0.18)),
         debug_vis=False,
     )
 
@@ -234,10 +232,10 @@ class ManipLocoSceneCfg(InteractiveSceneCfg):
     # lights
     sky_light = AssetBaseCfg(
         prim_path="/World/skyLight",
-        spawn=sim_utils.DomeLightCfg(
-            intensity=750.0,
-            texture_file=f"{ISAAC_NUCLEUS_DIR}/Materials/Textures/Skies/PolyHaven/kloofendal_43d_clear_puresky_4k.hdr",
-        ),
+        # Do not resolve the previous Nucleus HDR in a headless control run.
+        # The flat local light keeps visualization deterministic and has no
+        # effect on contact, dynamics, or policy observations used here.
+        spawn=sim_utils.DomeLightCfg(intensity=750.0, color=(0.8, 0.8, 0.8)),
     )
 
 

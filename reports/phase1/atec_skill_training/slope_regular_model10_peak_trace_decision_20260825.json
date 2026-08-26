@@ -1,0 +1,43 @@
+{
+  "schema": "tandem.task_a.slope_regular_peak_trace_decision.v1",
+  "date": "2026-08-25",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42/model_10.pt",
+  "protocol": {
+    "terrain_family": "regular_slope_only",
+    "geometry_reset_pairs": [[5, 42], [6, 43], [7, 44]],
+    "columns_per_pair": 20,
+    "unique_perturbed_resets_per_column": 4,
+    "rollouts": 132
+  },
+  "reproduced_outcome": {
+    "behavior_pass": 116,
+    "behavior_fail": 16,
+    "termination_fail": 0,
+    "wheel_p99_max_rad_s": 10.2032
+  },
+  "failure_localization": {
+    "tilt_failures": 16,
+    "yaw_failures": 4,
+    "yaw_failures_also_tilt_failures": 4,
+    "tilt_peak_time_s": {"minimum": 6.68, "median": 7.32, "maximum": 8.94, "mean": 7.41},
+    "first_tilt_over_0p60_step": {"minimum": 270, "median": 325, "maximum": 367},
+    "tilt_peak_progress_m": {"minimum": 2.8588, "median": 3.2734, "maximum": 4.7214, "mean": 3.4036},
+    "failed_rollout_final_tilt_rad": {"minimum": 0.0179, "median": 0.06977, "maximum": 0.2651, "mean": 0.07844},
+    "yaw_peak_time_s": {"minimum": 8.50, "median": 10.46, "maximum": 10.86, "mean": 9.905},
+    "yaw_peak_progress_m": {"minimum": 3.9596, "median": 5.8389, "maximum": 5.9705, "mean": 5.3174},
+    "failed_rollout_max_root_ang_vel_xy_rad_s": {"minimum": 1.0687, "median": 1.2503, "maximum": 2.5744, "mean": 1.4055}
+  },
+  "decision": {
+    "classification": "short_transient_mid_slope_or_crest_peak_risk",
+    "not_supported": [
+      "initial_reset_failure",
+      "persistent_fall",
+      "wheel_overspeed",
+      "blind_extension_of_the_same_average_posture_objective"
+    ],
+    "next_branch": "height_feedback_only_residual_PPO_with_predeclared_thresholded_tilt_and_route_yaw_excess_costs",
+    "asset_change": false,
+    "action_or_observation_abi_change": false,
+    "accepted_skill": false
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "samples": 7680,
+  "target_counts": [
+    4659,
+    1336,
+    1685
+  ],
+  "pooled_16d": {
+    "train_samples": 3840,
+    "test_samples": 3840,
+    "train": {
+      "accuracy": 0.9979166984558105,
+      "class_0_recall": 0.9977160096168518,
+      "class_1_recall": 0.9988398551940918,
+      "class_2_recall": 0.9971510171890259,
+      "balanced_accuracy": 0.9979022939999899
+    },
+    "heldout_levels": {
+      "accuracy": 0.764843761920929,
+      "class_0_recall": 0.8853346705436707,
+      "class_1_recall": 0.9620252847671509,
+      "class_2_recall": 0.5112444162368774,
+      "balanced_accuracy": 0.7862014571825663
+    }
+  },
+  "longitudinal_gradient_16d": {
+    "train_samples": 3840,
+    "test_samples": 3840,
+    "train": {
+      "accuracy": 0.9992188215255737,
+      "class_0_recall": 1.0,
+      "class_1_recall": 0.9965196847915649,
+      "class_2_recall": 1.0,
+      "balanced_accuracy": 0.9988398949305216
+    },
+    "heldout_levels": {
+      "accuracy": 0.98723965883255,
+      "class_0_recall": 1.0,
+      "class_1_recall": 0.9430379271507263,
+      "class_2_recall": 0.983508288860321,
+      "balanced_accuracy": 0.9755154053370158
+    }
+  },
+  "per_level": {
+    "0": {
+      "samples": 360,
+      "adverse_fraction": 0.0,
+      "height_range_mean": 5.457136467157397e-07,
+      "height_range_p50": 0.0,
+      "height_range_p90": 1.9073486328125e-06
+    },
+    "1": {
+      "samples": 840,
+      "adverse_fraction": 0.0,
+      "height_range_mean": 6.925492357368057e-07,
+      "height_range_p50": 0.0,
+      "height_range_p90": 1.9073486328125e-06
+    },
+    "2": {
+      "samples": 360,
+      "adverse_fraction": 0.013888888992369175,
+      "height_range_mean": 0.033570047467947006,
+      "height_range_p50": 0.0331878662109375,
+      "height_range_p90": 0.0430818572640419
+    },
+    "3": {
+      "samples": 1080,
+      "adverse_fraction": 0.007407407276332378,
+      "height_range_mean": 0.033396486192941666,
+      "height_range_p50": 0.032937049865722656,
+      "height_range_p90": 0.0419679619371891
+    },
+    "5": {
+      "samples": 480,
+      "adverse_fraction": 0.010416666977107525,
+      "height_range_mean": 0.03221437335014343,
+      "height_range_p50": 0.031683921813964844,
+      "height_range_p90": 0.04105548933148384
+    },
+    "6": {
+      "samples": 600,
+      "adverse_fraction": 0.8133333325386047,
+      "height_range_mean": 0.29887232184410095,
+      "height_range_p50": 0.3692598342895508,
+      "height_range_p90": 0.46058157086372375
+    },
+    "7": {
+      "samples": 480,
+      "adverse_fraction": 0.7791666984558105,
+      "height_range_mean": 0.25418245792388916,
+      "height_range_p50": 0.33614158630371094,
+      "height_range_p90": 0.36598700284957886
+    },
+    "8": {
+      "samples": 360,
+      "adverse_fraction": 0.7916666865348816,
+      "height_range_mean": 0.2724356949329376,
+      "height_range_p50": 0.32706356048583984,
+      "height_range_p90": 0.4380491375923157
+    },
+    "9": {
+      "samples": 240,
+      "adverse_fraction": 0.7875000238418579,
+      "height_range_mean": 0.26482895016670227,
+      "height_range_p50": 0.3468294143676758,
+      "height_range_p90": 0.3730289340019226
+    },
+    "10": {
+      "samples": 240,
+      "adverse_fraction": 0.8583333492279053,
+      "height_range_mean": 0.16159608960151672,
+      "height_range_p50": 0.20592498779296875,
+      "height_range_p90": 0.20592880249023438
+    },
+    "11": {
+      "samples": 360,
+      "adverse_fraction": 0.4027777910232544,
+      "height_range_mean": 0.05924075096845627,
+      "height_range_p50": 1.9073486328125e-06,
+      "height_range_p90": 0.1470794677734375
+    },
+    "12": {
+      "samples": 960,
+      "adverse_fraction": 0.8552083969116211,
+      "height_range_mean": 0.27201637625694275,
+      "height_range_p50": 0.32265472412109375,
+      "height_range_p90": 0.430206298828125
+    },
+    "13": {
+      "samples": 960,
+      "adverse_fraction": 0.534375011920929,
+      "height_range_mean": 0.10533977299928665,
+      "height_range_p50": 0.19712448120117188,
+      "height_range_p90": 0.1971263885498047
+    },
+    "14": {
+      "samples": 360,
+      "adverse_fraction": 0.0,
+      "height_range_mean": 5.351172944756399e-07,
+      "height_range_p50": 0.0,
+      "height_range_p90": 1.9073486328125e-06
+    }
+  }
+}

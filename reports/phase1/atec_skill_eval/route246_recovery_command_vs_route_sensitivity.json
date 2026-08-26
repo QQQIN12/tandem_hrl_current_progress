@@ -1,0 +1,95 @@
+{
+  "schema": "tandem.task_a.route246_command_vs_route_sensitivity.v1",
+  "samples": 2048,
+  "results": [
+    {
+      "name": "source_symmetry5",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_5.pt",
+      "first_layer_column_l2": {
+        "command_vx": 4.249521255493164,
+        "command_vy": 4.643516540527344,
+        "command_wz": 4.542044162750244,
+        "route_lateral": 0.004176070913672447,
+        "route_sinyaw": 0.005990980658680201,
+        "route_cosyaw_minus_one": 0.004090551752597094
+      },
+      "cases": {
+        "command_wz_p0p2": {
+          "mean_abs_action_delta": 0.14564025402069092,
+          "p99_abs_action_delta": 0.9838975667953491,
+          "max_abs_action_delta": 2.633078098297119
+        },
+        "command_wz_m0p2": {
+          "mean_abs_action_delta": 0.13369132578372955,
+          "p99_abs_action_delta": 0.9197174906730652,
+          "max_abs_action_delta": 2.6975438594818115
+        },
+        "route_sinyaw_p0p2": {
+          "mean_abs_action_delta": 0.00024029490305110812,
+          "p99_abs_action_delta": 0.0010157371871173382,
+          "max_abs_action_delta": 0.0026710033416748047
+        },
+        "route_sinyaw_m0p2": {
+          "mean_abs_action_delta": 0.00024032831424847245,
+          "p99_abs_action_delta": 0.0010163772385567427,
+          "max_abs_action_delta": 0.0026693344116210938
+        },
+        "route_lateral_p1": {
+          "mean_abs_action_delta": 0.0006545753567479551,
+          "p99_abs_action_delta": 0.0030821110121905804,
+          "max_abs_action_delta": 0.006467580795288086
+        },
+        "route_lateral_m1": {
+          "mean_abs_action_delta": 0.0006546718650497496,
+          "p99_abs_action_delta": 0.003083626041188836,
+          "max_abs_action_delta": 0.006474494934082031
+        }
+      }
+    },
+    {
+      "name": "recovery14",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_recovery/2026-08-25_01-37-45_20260825_route246_recovery_rows0to9_from_symmetry5_15_env2048_seed42/model_14.pt",
+      "first_layer_column_l2": {
+        "command_vx": 4.249422073364258,
+        "command_vy": 4.643516540527344,
+        "command_wz": 4.542044162750244,
+        "route_lateral": 0.00824844092130661,
+        "route_sinyaw": 0.011189370416104794,
+        "route_cosyaw_minus_one": 0.007814250886440277
+      },
+      "cases": {
+        "command_wz_p0p2": {
+          "mean_abs_action_delta": 0.1458112746477127,
+          "p99_abs_action_delta": 0.985014796257019,
+          "max_abs_action_delta": 2.6338069438934326
+        },
+        "command_wz_m0p2": {
+          "mean_abs_action_delta": 0.13384374976158142,
+          "p99_abs_action_delta": 0.9212319254875183,
+          "max_abs_action_delta": 2.6969029903411865
+        },
+        "route_sinyaw_p0p2": {
+          "mean_abs_action_delta": 0.0004813428095076233,
+          "p99_abs_action_delta": 0.0021011019125580788,
+          "max_abs_action_delta": 0.004974365234375
+        },
+        "route_sinyaw_m0p2": {
+          "mean_abs_action_delta": 0.0004814534622710198,
+          "p99_abs_action_delta": 0.002102375030517578,
+          "max_abs_action_delta": 0.0049724578857421875
+        },
+        "route_lateral_p1": {
+          "mean_abs_action_delta": 0.0015496481209993362,
+          "p99_abs_action_delta": 0.007547336630523205,
+          "max_abs_action_delta": 0.014720916748046875
+        },
+        "route_lateral_m1": {
+          "mean_abs_action_delta": 0.0015504870098084211,
+          "p99_abs_action_delta": 0.007549335714429617,
+          "max_abs_action_delta": 0.014737367630004883
+        }
+      }
+    }
+  ],
+  "interpretation_limit": "Synthetic open-loop sensitivity only; it does not qualify a command adapter or Skill."
+}

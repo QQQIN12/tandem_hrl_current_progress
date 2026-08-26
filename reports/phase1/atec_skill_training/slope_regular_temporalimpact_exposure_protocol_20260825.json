@@ -1,0 +1,48 @@
+{
+  "schema": "tandem.task_a.slope_regular.temporalimpact_exposure_protocol.v1",
+  "date": "2026-08-25",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "corrected_false_premise": "the rejected 24-step-by-5 run covered only 120 policy steps and therefore did not reach the target risk distribution",
+  "exposure_evidence": {
+    "probe": "256 training environments, source policy, seed42, 500 steps",
+    "risk_over_0p10_first_step_min": 253,
+    "risk_over_0p10_first_step_median": 332,
+    "risk_over_0p10_first_step_p90": 426,
+    "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/temporalimpact_training_exposure_seed42_256env500steps.json"
+  },
+  "unchanged": {
+    "architecture": "frozen source-exact base plus trainable bounded GRU64 residual",
+    "reward_weight": -100.0,
+    "reward_thresholds": {
+      "downward_velocity_mps": [0.20, 0.45],
+      "contact_force_n": [250.0, 450.0],
+      "tilt_rad": [0.35, 0.75]
+    },
+    "left_right_symmetric_front_feet": ["FL_foot", "FR_foot"],
+    "learning_rate": 0.0001,
+    "seed": 42,
+    "num_envs": 2048
+  },
+  "training": {
+    "num_steps_per_env": 192,
+    "iterations": 6,
+    "total_policy_steps_per_env": 1152,
+    "exposure_logic": "iteration 2 covers median onset, iteration 3 covers p90 onset, leaving iterations 3 to 5 for post-exposure updates",
+    "screen_checkpoints": [2, 4, 5],
+    "retune_or_extend": false
+  },
+  "gates": {
+    "memory_smoke_required": true,
+    "fixed_seed_all_12_regular_columns_safe_required": true,
+    "perturbed_pairs": [[5, 42], [6, 43], [7, 44]],
+    "perturbed_total": 132,
+    "skill_acceptance": "132/132 pass and safe_pass, zero termination failures, wheel p99 <= 12 rad/s"
+  },
+  "forbidden": [
+    "resume any rejected temporalimpact checkpoint",
+    "change reward weight or thresholds",
+    "terrain labels, scripted FSM, asset or physics changes",
+    "success-gate relaxation or further schedule extension"
+  ],
+  "accepted": false
+}

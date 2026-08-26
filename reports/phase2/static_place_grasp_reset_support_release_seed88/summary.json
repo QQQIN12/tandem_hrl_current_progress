@@ -1,0 +1,239 @@
+{
+  "status": "complete",
+  "test_kind": "c1_validated_grasp_reset_zero_residual_teacher_baseline",
+  "counts_as_learned_policy_evaluation": false,
+  "counts_as_final_deployment": false,
+  "curriculum_reset_assistance": true,
+  "object_pose_writes_during_episode": 0,
+  "physics_parameter_sweep": false,
+  "task_id": "TANDEM-HRL-ResidualStaticPlaceGraspResetSkill-v0",
+  "seed": 88,
+  "num_envs": 8,
+  "steps": 400,
+  "action_dim": 7,
+  "policy_observation_dim": 53,
+  "validated_reset_flag_count": 8,
+  "initial_placement_count": 0,
+  "zero_residual_effect_abs_max": 0.0,
+  "event_counts": {
+    "bilateral": 8,
+    "secure": 8,
+    "target_support": 8,
+    "release": 8,
+    "settled": 8,
+    "placement": 8,
+    "drop": 0
+  },
+  "event_per_env": {
+    "bilateral": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "secure": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "target_support": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "release": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "settled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "placement": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "drop": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "max_secure_streak": [
+    208,
+    208,
+    208,
+    208,
+    207,
+    210,
+    211,
+    208
+  ],
+  "first_support_step": [
+    225,
+    224,
+    224,
+    225,
+    224,
+    226,
+    228,
+    225
+  ],
+  "first_open_step": [
+    226,
+    225,
+    225,
+    226,
+    225,
+    227,
+    229,
+    226
+  ],
+  "first_bilateral_loss_after_secure_step": [
+    226,
+    225,
+    225,
+    226,
+    225,
+    227,
+    229,
+    226
+  ],
+  "release_armed_memory": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "final_release_armed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "final_bilateral": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "final_secure": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "min_closure": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "final_closure": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "finger_platform_collision_steps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "termination_rows": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "final_xy_error_m": [
+    0.04354282096028328,
+    0.036046430468559265,
+    0.05498124286532402,
+    0.026272980496287346,
+    0.03967337682843208,
+    0.047348588705062866,
+    0.04528142139315605,
+    0.04469498246908188
+  ],
+  "final_object_z_m": [
+    0.7689999341964722,
+    0.7689999341964722,
+    0.7689999341964722,
+    0.7689999341964722,
+    0.7689999341964722,
+    0.7689999938011169,
+    0.7689998745918274,
+    0.7689999938011169
+  ]
+}

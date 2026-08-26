@@ -1,0 +1,41 @@
+{
+  "schema": "tandem.task_a.forward_surface_route246_smoke.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceRouteSkill-v0",
+  "scope": "registration_full_checkpoint_resume_one_ppo_update_and_checkpoint_serialization_only",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/checkpoint_adapters/unified_forward_surface_route246_from_cross14.pt",
+  "seed": 42,
+  "num_envs": 64,
+  "max_iterations": 1,
+  "actor_observation_dim": 246,
+  "critic_observation_dim": 243,
+  "action_dim": 16,
+  "control_hz": 50,
+  "terrain_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "route_state_fields": [
+    "normalized_local_lateral_offset",
+    "sin_route_yaw_error",
+    "cos_route_yaw_error_minus_one"
+  ],
+  "terrain_label_observation": false,
+  "scripted_control": false,
+  "domain_randomization": false,
+  "pid": 1450960,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260824_unified_forward_surface_route246_from_cross14_smoke1_env64_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260824_unified_forward_surface_route246_from_cross14_smoke1_env64_seed42.exit",
+  "exit_code": 0,
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246/2026-08-24_22-47-09_20260824_unified_forward_surface_route246_from_cross14_smoke1_env64_seed42/model_0.pt",
+  "passed": true,
+  "policy_quality_evidence": false,
+  "interpretation_limit": "A pass is contract compatibility only; it does not establish improved corridor behavior or Skill acceptance."
+}

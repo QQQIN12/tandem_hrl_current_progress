@@ -1,0 +1,140 @@
+{
+  "status": "complete",
+  "test_kind": "scripted_natural_grasp_to_physical_static_place_feasibility",
+  "counts_as_learned_policy_evaluation": false,
+  "object_pose_writes_after_reset": false,
+  "physics_parameter_sweep": false,
+  "seed": 83,
+  "num_envs": 1,
+  "steps": 500,
+  "local_target_position": [
+    -0.4,
+    0.24,
+    0.7
+  ],
+  "release_mode": "atomic",
+  "pose_mode": "position3d",
+  "handoff_gate": "current_physical",
+  "far_mainline_target_unchanged_in_source": [
+    0.65,
+    0.45,
+    0.82
+  ],
+  "place_started_count": 1,
+  "max_place_step": 190,
+  "release_triggered_count": 0,
+  "handoff_snapshot": {
+    "robot_root_pos_quat_w": [
+      [
+        -0.07504852861166,
+        -0.029101470485329628,
+        0.4648195207118988,
+        0.9992600679397583,
+        -0.0037987774703651667,
+        0.02776569314301014,
+        -0.02634468674659729
+      ]
+    ],
+    "arm_joint_pos": [
+      [
+        0.18182969093322754,
+        0.060447730123996735,
+        -0.16221418976783752,
+        -0.4481600224971771,
+        0.47896885871887207,
+        1.051141381263733
+      ]
+    ],
+    "finger_joint_pos": [
+      [
+        0.021914713084697723,
+        -0.01606983318924904
+      ]
+    ],
+    "object_pos_w": [
+      [
+        -0.4300658106803894,
+        0.01216363999992609,
+        0.7898164391517639
+      ]
+    ],
+    "object_quat_w": [
+      [
+        0.9514074921607971,
+        -0.2943119704723358,
+        0.005560349673032761,
+        -0.09040530771017075
+      ]
+    ],
+    "current_bilateral": [
+      true
+    ],
+    "current_secure": [
+      true
+    ],
+    "current_lift": [
+      true
+    ],
+    "finger_object_force_n": [
+      [
+        0.47487473487854004,
+        0.24454054236412048
+      ]
+    ],
+    "object_gripper_slip_m": [
+      0.008315800689160824
+    ]
+  },
+  "event_counts": {
+    "bilateral": 1,
+    "secure": 1,
+    "lift": 1,
+    "target_support": 0,
+    "release": 0,
+    "settled": 0,
+    "placement": 0,
+    "drop": 1
+  },
+  "event_per_env": {
+    "bilateral": [
+      true
+    ],
+    "secure": [
+      true
+    ],
+    "lift": [
+      true
+    ],
+    "target_support": [
+      false
+    ],
+    "release": [
+      false
+    ],
+    "settled": [
+      false
+    ],
+    "placement": [
+      false
+    ],
+    "drop": [
+      true
+    ]
+  },
+  "final_xy_error_m": [
+    0.11435370147228241
+  ],
+  "final_object_z_m": [
+    0.8218502402305603
+  ],
+  "final_object_linear_speed_mps": [
+    0.14484038949012756
+  ],
+  "final_object_angular_speed_rps": [
+    0.3111734092235565
+  ],
+  "finger_platform_collision_steps": [
+    0
+  ],
+  "termination_rows": 0
+}

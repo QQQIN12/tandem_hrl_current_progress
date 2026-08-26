@@ -1,0 +1,19 @@
+{
+  "task": "TANDEM-HRL-ATEC-TaskA-OfficialB2W-FullRouteGrounded-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/task_a_fullroute_yaw_causal_supervised.pt",
+  "output_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/task_a_fullroute_cross_track_termination_supervised.pt",
+  "samples": 15360,
+  "terrain_task_accuracy": 0.9993489384651184,
+  "terrain_skill_accuracy": 0.9973958134651184,
+  "route_task_accuracy": 0.9733073115348816,
+  "route_skill_accuracy_active": 1.0,
+  "route_active_validation_samples": 1911,
+  "task_termination_accuracy": 0.8642578125,
+  "skill_termination_accuracy": 0.8681640625,
+  "task_termination_positive_fraction": 0.09876301884651184,
+  "skill_termination_positive_fraction": 0.09941406548023224,
+  "deployable_inputs": "height_scan_68_84_route_y_62_yaw_63_64_skill",
+  "teacher_used_at_inference": false,
+  "train_terrain_only": false,
+  "route_state_max_abs_delta": 30720.0
+}

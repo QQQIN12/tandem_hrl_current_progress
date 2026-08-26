@@ -1,0 +1,16 @@
+{
+  "schema": "tandem.task_a.slope_regular_heightresidual_smoke.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243HeightResidualSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+  "seed": 42,
+  "num_envs": 64,
+  "max_iterations": 1,
+  "pid": 1620888,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_slope_regular_heightresidual_from_legacy99_smoke1_env64_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_slope_regular_heightresidual_from_legacy99_smoke1_env64_seed42.exit",
+  "exit_code": 1,
+  "checkpoint": null,
+  "passed": false,
+  "accepted": false,
+  "interpretation_limit": "One-update optimizer and serialization smoke only."
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "tandem.task_a.turn_hold_switch_decision.v1",
+  "created_date": "2026-08-24",
+  "candidate_pair": {
+    "turn_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-33-46_unified_turn_canonical243_driftl1_wheelexcess_final_from_contm14_15_env2048_seed42/model_14.pt",
+    "hold_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold/2026-08-24_19-53-09_unified_hold243_from_turnhold19_velocityrecovery20_env2048_seed42/model_19.pt"
+  },
+  "contract": {
+    "actor_observation_dim": 243,
+    "action_dim": 16,
+    "action_ownership": "legs12+wheels4",
+    "control_hz": 50,
+    "negative_yaw_action_reflection": "canonical",
+    "learned_policy_switch": true,
+    "scripted_fsm": false,
+    "asset_physics_changed": false
+  },
+  "protocol": {
+    "scenario": "turn_then_stop_bidir",
+    "steps": 300,
+    "switch_step": 150,
+    "command_wz_rad_s": [-0.4, 0.4],
+    "flat_terrain": true,
+    "gate": {
+      "motion_mean_abs_yaw_error_lt_rad_s": 0.08,
+      "motion_mean_yaw_tracking_fraction_ge": 0.8,
+      "stop_displacement_lt_m": 0.15,
+      "stop_final_abs_vx_lt_m_s": 0.08,
+      "stop_final_abs_vy_lt_m_s": 0.08,
+      "stop_final_abs_wz_lt_rad_s": 0.08,
+      "max_tilt_lt_rad": 0.35,
+      "max_wheel_speed_le_rad_s": 12.0,
+      "no_termination": true
+    },
+    "perturbations": {
+      "initial_yaw_rad": [-0.15, 0.15],
+      "initial_roll_pitch_rad": [-0.05, 0.05],
+      "initial_six_axis_velocity": [-0.1, 0.1]
+    }
+  },
+  "nominal_seed42": {
+    "success": 32,
+    "envs": 32,
+    "component_passes": "all ten gate components passed in all 32 environments",
+    "stop_displacement_max_m": 0.06010476499795914,
+    "stop_final_abs_wz_max_rad_s": 0.05758124962449074,
+    "max_wheel_speed_rad_s": 8.096555709838867,
+    "summary": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_turnfinal14_to_hold19_nominal_switch_seed42_env32_steps300/turn_then_stop_bidir_seed42_summary.json"
+  },
+  "perturbed_multiseed": {
+    "seeds": [42, 7, 2026],
+    "success": 84,
+    "envs": 96,
+    "success_rate": 0.875,
+    "negative_command_success": 39,
+    "negative_command_envs": 48,
+    "positive_command_success": 45,
+    "positive_command_envs": 48,
+    "component_pass_counts": {
+      "motion_mean_abs_yaw_error_lt_0p08": 96,
+      "motion_mean_yaw_sign_correct": 96,
+      "motion_mean_yaw_tracking_ge_0p80": 96,
+      "no_termination": 96,
+      "stop_displacement_lt_0p15": 96,
+      "stop_final_abs_vx_lt_0p08": 96,
+      "stop_final_abs_vy_lt_0p08": 96,
+      "stop_final_abs_wz_lt_0p08": 94,
+      "tilt_lt_0p35": 96,
+      "wheel_speed_le_12": 85
+    },
+    "maxima": {
+      "stop_displacement_m": 0.13589772582054138,
+      "stop_final_abs_wz_rad_s": 0.09794848412275314,
+      "tilt_rad": 0.1129806861281395,
+      "wheel_speed_rad_s": 18.49993896484375
+    },
+    "per_seed": {
+      "42": {"success": 29, "envs": 32},
+      "7": {"success": 29, "envs": 32},
+      "2026": {"success": 26, "envs": 32}
+    },
+    "summaries": [
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_turnfinal14_to_hold19_perturbed_switch_seed42_env32_steps300/turn_then_stop_bidir_seed42_summary.json",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_turnfinal14_to_hold19_perturbed_switch_seed7_env32_steps300/turn_then_stop_bidir_seed7_summary.json",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_turnfinal14_to_hold19_perturbed_switch_seed2026_env32_steps300/turn_then_stop_bidir_seed2026_summary.json"
+    ]
+  },
+  "comparison": {
+    "turn_policy_with_zero_command_nominal_success": "5/32",
+    "mixed_turn_hold_model19_nominal_success": "7/32",
+    "separate_turn_to_hold_switch_nominal_success": "32/32",
+    "interpretation": "A learned Hold checkpoint materially fixes the nominal stop transition, but the pair remains limited by perturbed wheel-speed tails and two stop-yaw tails."
+  },
+  "decision": {
+    "learned_switch_interface_validated_nominally": true,
+    "accepted_as_task_a_skill_library_pair": false,
+    "turn_checkpoint_status": "acquisition candidate only",
+    "hold_checkpoint_status": "acquisition candidate only",
+    "do_not_relax_safety_gate": true,
+    "do_not_change_asset_or_physics_for_this_failure": true,
+    "next_problem": "Reduce perturbed Turn wheel-speed tails while preserving bilateral yaw and stopping; separately improve Hold residual yaw recovery without regressing displacement or wheel speed."
+  },
+  "interpretation_limit": "This evaluates a fixed midpoint switch between two learned low-level policies. It does not constitute a learned upper policy, continuous-route validation, Skill Library acceptance, or Task A completion."
+}

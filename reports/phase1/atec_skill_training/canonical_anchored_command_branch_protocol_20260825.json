@@ -1,0 +1,47 @@
+{
+  "schema": "tandem.task_a.canonical_anchored_command_protocol.v1",
+  "date": "2026-08-25",
+  "hypothesis": "A frozen source-policy KL anchor restricted to deterministic straight replay environments can retain zero-yaw locomotion while PPO learns balanced signed arcs.",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_5.pt",
+  "source_status": "initialization and frozen teacher only; not an accepted Skill",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceCanonicalAnchoredCommandSkill-v0",
+  "contract": {
+    "actor_observation_dim": 246,
+    "critic_observation_dim": 243,
+    "action_dim": 16,
+    "control_hz": 50,
+    "canonical_command_abi": true,
+    "command_partition_modulus": 4,
+    "straight_remainders": [0, 1],
+    "positive_arc_remainder": 2,
+    "negative_arc_remainder": 3,
+    "ppo_remainders": [0, 1, 2, 3],
+    "anchor_remainders": [0, 1],
+    "anchor_kl_coef": 2.5,
+    "learning_rate": 1e-5,
+    "asset_or_physics_changed": false,
+    "terrain_label": false,
+    "scripted_fsm": false,
+    "route_adapter": false
+  },
+  "training_budget": {
+    "seed": 42,
+    "num_envs": 2048,
+    "terrain_rows": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "max_iterations": 10,
+    "checkpoints": [0, 5, 9]
+  },
+  "ordered_gates": [
+    "live contract must pass with exact command and anchor partitions",
+    "one-update smoke must log a finite anchor KL and save model_0",
+    "fixed zero-yaw full15 screen: all forward levels 0-9 and 14 must pass behavior and wheel-p99 <= 12 rad/s",
+    "only eligible checkpoints enter paired command_wz +/-0.1 evaluation",
+    "paired evaluation requires 11/11 no-failure rows, 11/11 correct-sign rows, 11/11 mean-wz error <= 0.05, 11/11 wheel-safe rows for each sign, and paired max magnitude difference <= 0.03"
+  ],
+  "stop_rules": [
+    "if smoke lacks anchor KL or checkpoint, do not train",
+    "if no checkpoint passes the fixed gate, reject the branch and do not run paired signed-command evaluation",
+    "do not extend iterations, weaken wheel gate, change damping, or promote from training reward"
+  ],
+  "interpretation_limit": "Fixed seed qualification remains provisional and cannot establish a mature Skill, frozen lower library, upper readiness, route success, or Task A completion."
+}

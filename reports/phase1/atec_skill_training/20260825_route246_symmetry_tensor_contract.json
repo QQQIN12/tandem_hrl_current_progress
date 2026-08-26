@@ -1,0 +1,20 @@
+{
+  "schema": "tandem.task_a.route246_symmetry_tensor_contract.v1",
+  "passed": true,
+  "actor_dim": 246,
+  "critic_dim": 243,
+  "action_dim": 16,
+  "augmentation_factor": 2,
+  "errors": {
+    "actor_involution_max_abs": 0.0,
+    "critic_involution_max_abs": 0.0,
+    "action_involution_max_abs": 0.0,
+    "augmentation_original_max_abs": 0.0,
+    "augmentation_mirror_max_abs": 0.0,
+    "height_scan_semantic_max_abs": 0.0,
+    "route_semantic_max_abs": 0.0
+  },
+  "terrain_label": false,
+  "scripted_control": false,
+  "interpretation_limit": "Pure ABI check only; live sensor ordering and policy quality require separate tests."
+}

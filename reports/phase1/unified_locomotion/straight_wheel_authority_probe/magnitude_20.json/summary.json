@@ -1,0 +1,42 @@
+{
+  "gate": "20-D SupportWBC direct executor probe",
+  "counts_as_final_hrl_evaluation": false,
+  "magnitude": 20.0,
+  "settle_steps": 60,
+  "motion_steps": 180,
+  "ramp_steps": 60,
+  "wheel_damping": 2.0,
+  "wheel_effort_limit": 23.5,
+  "wheel_velocity_limit": 6.0,
+  "max_unload_shift_m": null,
+  "max_support_relaxation": null,
+  "max_unload_joint_correction": null,
+  "patterns": [
+    {
+      "pattern": "forward",
+      "wheel_FL_FR_RL_RR": [
+        1.0,
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_body_vx_mps": 0.0030320154037326574,
+      "mean_body_vy_mps": -0.0002190376108046621,
+      "mean_body_wz_radps": -0.001523181446827948,
+      "world_displacement_xy_m": [
+        0.015155315399169922,
+        -0.0004323720932006836
+      ],
+      "max_tilt_rad": 0.032091233879327774,
+      "min_base_height_m": 0.5234472751617432,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.09662304818630219
+    }
+  ]
+}

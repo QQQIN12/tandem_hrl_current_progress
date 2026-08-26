@@ -1,0 +1,890 @@
+[
+  {
+    "asset": "/root/gpufree-data/tandem_hrl_workspace/external_references/external/atec_robot_model/robot/b2w/b2w_piper.usda",
+    "default_prim": "/b2w_description",
+    "meters_per_unit": 1.0,
+    "up_axis": "Z",
+    "body_count": 27,
+    "joint_count": 26,
+    "collision_count": 23,
+    "authored_mass_count": 27,
+    "authored_mass_sum": 87.08984375512227,
+    "bodies": [
+      {
+        "path": "/b2w_description/base_link",
+        "mass": 40.08949661254883,
+        "center_of_mass": [
+          0.024252744391560555,
+          0.0046668448485434055,
+          0.011786906979978085
+        ],
+        "diagonal_inertia": [
+          0.33905160427093506,
+          1.6576637029647827,
+          1.7233012914657593
+        ]
+      },
+      {
+        "path": "/b2w_description/FL_hip",
+        "mass": 2.6730000972747803,
+        "center_of_mass": [
+          -0.003840999910607934,
+          -0.009068000130355358,
+          0.0
+        ],
+        "diagonal_inertia": [
+          0.0033155109267681837,
+          0.004877588711678982,
+          0.0037087001837790012
+        ]
+      },
+      {
+        "path": "/b2w_description/FL_thigh",
+        "mass": 4.535999774932861,
+        "center_of_mass": [
+          -0.0062790000811219215,
+          -0.03204900026321411,
+          -0.05783500149846077
+        ],
+        "diagonal_inertia": [
+          0.06229431554675102,
+          0.06293582916259766,
+          0.006667561829090118
+        ]
+      },
+      {
+        "path": "/b2w_description/FL_calf",
+        "mass": 2.290600061416626,
+        "center_of_mass": [
+          0.005278000142425299,
+          0.017301000654697418,
+          -0.29778000712394714
+        ],
+        "diagonal_inertia": [
+          0.029315771535038948,
+          0.03103727661073208,
+          0.003057947615161538
+        ]
+      },
+      {
+        "path": "/b2w_description/FL_foot",
+        "mass": 1.0829999446868896,
+        "center_of_mass": [
+          -0.000990999978967011,
+          0.0510529987514019,
+          -0.001129999989643693
+        ],
+        "diagonal_inertia": [
+          0.004162938334047794,
+          0.007776022423058748,
+          0.004066038876771927
+        ]
+      },
+      {
+        "path": "/b2w_description/FR_hip",
+        "mass": 2.6730000972747803,
+        "center_of_mass": [
+          -0.003840999910607934,
+          0.009068000130355358,
+          0.0
+        ],
+        "diagonal_inertia": [
+          0.0033154829870909452,
+          0.004877616185694933,
+          0.003708731150254607
+        ]
+      },
+      {
+        "path": "/b2w_description/FR_thigh",
+        "mass": 4.535999774932861,
+        "center_of_mass": [
+          -0.0062790000811219215,
+          0.03204900026321411,
+          -0.05783500149846077
+        ],
+        "diagonal_inertia": [
+          0.06229444965720177,
+          0.06293603032827377,
+          0.00666762562468648
+        ]
+      },
+      {
+        "path": "/b2w_description/FR_calf",
+        "mass": 2.2905569076538086,
+        "center_of_mass": [
+          0.005278000142425299,
+          -0.017301000654697418,
+          -0.297775000333786
+        ],
+        "diagonal_inertia": [
+          0.029315771535038948,
+          0.03103727661073208,
+          0.003057947615161538
+        ]
+      },
+      {
+        "path": "/b2w_description/FR_foot",
+        "mass": 1.0829999446868896,
+        "center_of_mass": [
+          -0.000990999978967011,
+          -0.0510529987514019,
+          -0.001129999989643693
+        ],
+        "diagonal_inertia": [
+          0.004162938334047794,
+          0.007776022423058748,
+          0.004066038876771927
+        ]
+      },
+      {
+        "path": "/b2w_description/RL_hip",
+        "mass": 2.6730000972747803,
+        "center_of_mass": [
+          0.003840999910607934,
+          -0.009068000130355358,
+          0.0
+        ],
+        "diagonal_inertia": [
+          0.0033155109267681837,
+          0.004877588711678982,
+          0.0037087001837790012
+        ]
+      },
+      {
+        "path": "/b2w_description/RL_thigh",
+        "mass": 4.535999774932861,
+        "center_of_mass": [
+          -0.0062790000811219215,
+          -0.03204900026321411,
+          -0.05783500149846077
+        ],
+        "diagonal_inertia": [
+          0.06229444965720177,
+          0.06293603032827377,
+          0.00666762562468648
+        ]
+      },
+      {
+        "path": "/b2w_description/RL_calf",
+        "mass": 2.290600061416626,
+        "center_of_mass": [
+          0.005278000142425299,
+          0.017301000654697418,
+          -0.29778000712394714
+        ],
+        "diagonal_inertia": [
+          0.029315771535038948,
+          0.03103727661073208,
+          0.003057947615161538
+        ]
+      },
+      {
+        "path": "/b2w_description/RL_foot",
+        "mass": 1.0829999446868896,
+        "center_of_mass": [
+          -0.000990999978967011,
+          0.0510529987514019,
+          -0.001129999989643693
+        ],
+        "diagonal_inertia": [
+          0.004162938334047794,
+          0.007776022423058748,
+          0.004066038876771927
+        ]
+      },
+      {
+        "path": "/b2w_description/RR_hip",
+        "mass": 2.6730000972747803,
+        "center_of_mass": [
+          0.003840999910607934,
+          0.009068000130355358,
+          0.0
+        ],
+        "diagonal_inertia": [
+          0.0033155109267681837,
+          0.004877588711678982,
+          0.0037087001837790012
+        ]
+      },
+      {
+        "path": "/b2w_description/RR_thigh",
+        "mass": 4.535999774932861,
+        "center_of_mass": [
+          -0.0062790000811219215,
+          0.03204900026321411,
+          -0.05783500149846077
+        ],
+        "diagonal_inertia": [
+          0.06229431554675102,
+          0.06293582916259766,
+          0.006667561829090118
+        ]
+      },
+      {
+        "path": "/b2w_description/RR_calf",
+        "mass": 2.290600061416626,
+        "center_of_mass": [
+          0.005278000142425299,
+          -0.017301000654697418,
+          -0.29778000712394714
+        ],
+        "diagonal_inertia": [
+          0.029315771535038948,
+          0.03103727661073208,
+          0.003057947615161538
+        ]
+      },
+      {
+        "path": "/b2w_description/RR_foot",
+        "mass": 1.0829999446868896,
+        "center_of_mass": [
+          -0.000990999978967011,
+          -0.0510529987514019,
+          -0.001129999989643693
+        ],
+        "diagonal_inertia": [
+          0.004162938334047794,
+          0.007776022423058748,
+          0.004066038876771927
+        ]
+      },
+      {
+        "path": "/b2w_description/gripper_base",
+        "mass": 0.44999998807907104,
+        "center_of_mass": [
+          -0.00018380716210231185,
+          8.050331234699115e-05,
+          0.032143667340278625
+        ],
+        "diagonal_inertia": [
+          0.0009294423507526517,
+          0.0007144694682210684,
+          0.00039431819459423423
+        ]
+      },
+      {
+        "path": "/b2w_description/arm_base",
+        "mass": 1.0199999809265137,
+        "center_of_mass": [
+          -0.004736411850899458,
+          2.568291347415652e-05,
+          0.04145151749253273
+        ],
+        "diagonal_inertia": [
+          0.002691171830520034,
+          0.002826124429702759,
+          0.0008793938322924078
+        ]
+      },
+      {
+        "path": "/b2w_description/arm_link1",
+        "mass": 0.7099999785423279,
+        "center_of_mass": [
+          0.00012150473048677668,
+          0.00010463216312928125,
+          -0.004385973326861858
+        ],
+        "diagonal_inertia": [
+          0.0004892622237093747,
+          0.00040455081034451723,
+          0.00043988690595142543
+        ]
+      },
+      {
+        "path": "/b2w_description/arm_link2",
+        "mass": 1.1699999570846558,
+        "center_of_mass": [
+          0.19866614043712616,
+          -0.010926923714578152,
+          0.0014212171081453562
+        ],
+        "diagonal_inertia": [
+          0.0011196612613275647,
+          0.06790322810411453,
+          0.06774502247571945
+        ]
+      },
+      {
+        "path": "/b2w_description/arm_link3",
+        "mass": 0.5,
+        "center_of_mass": [
+          -0.020273765549063683,
+          -0.1339149922132492,
+          -0.0004586826544255018
+        ],
+        "diagonal_inertia": [
+          0.013822680339217186,
+          0.00024468530318699777,
+          0.013803205452859402
+        ]
+      },
+      {
+        "path": "/b2w_description/arm_link4",
+        "mass": 0.3799999952316284,
+        "center_of_mass": [
+          -9.666357800597325e-05,
+          0.0008760644705034792,
+          -0.004968808963894844
+        ],
+        "diagonal_inertia": [
+          0.00018505152547731996,
+          0.00019158559734933078,
+          0.00015286287816707045
+        ]
+      },
+      {
+        "path": "/b2w_description/arm_link5",
+        "mass": 0.382999986410141,
+        "center_of_mass": [
+          -4.105541302124038e-05,
+          -0.05664866790175438,
+          -0.0037205792032182217
+        ],
+        "diagonal_inertia": [
+          0.0016616901848465204,
+          0.0001850277913035825,
+          0.0016432818956673145
+        ]
+      },
+      {
+        "path": "/b2w_description/arm_link6",
+        "mass": 0.006990896072238684,
+        "center_of_mass": [
+          -8.825907571008429e-05,
+          9.059837793756742e-06,
+          -0.0020000000949949026
+        ],
+        "diagonal_inertia": [
+          5.730155407945858e-07,
+          5.730155407945858e-07,
+          1.0673886663425947e-06
+        ]
+      },
+      {
+        "path": "/b2w_description/arm_link7",
+        "mass": 0.02500000037252903,
+        "center_of_mass": [
+          0.0006512318504974246,
+          -0.04919298738241196,
+          0.009722587652504444
+        ],
+        "diagonal_inertia": [
+          7.367825310211629e-05,
+          5.088598300062586e-06,
+          7.74531508795917e-05
+        ]
+      },
+      {
+        "path": "/b2w_description/arm_link8",
+        "mass": 0.02500000037252903,
+        "center_of_mass": [
+          0.0006512318504974246,
+          -0.04919298738241196,
+          0.009722587652504444
+        ],
+        "diagonal_inertia": [
+          7.367825310211629e-05,
+          5.088598300062586e-06,
+          7.74531508795917e-05
+        ]
+      }
+    ],
+    "joints": [
+      {
+        "name": "FL_hip_joint",
+        "path": "/b2w_description/joints/FL_hip_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/base_link"
+        ],
+        "body1": [
+          "/b2w_description/FL_hip"
+        ],
+        "collision_enabled": null,
+        "axis": "X",
+        "lower_limit": -49.84732437133789,
+        "upper_limit": 49.84732437133789
+      },
+      {
+        "name": "FL_thigh_joint",
+        "path": "/b2w_description/joints/FL_thigh_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/FL_hip"
+        ],
+        "body1": [
+          "/b2w_description/FL_thigh"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -53.858028411865234,
+        "upper_limit": 268.7171936035156
+      },
+      {
+        "name": "FL_calf_joint",
+        "path": "/b2w_description/joints/FL_calf_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/FL_thigh"
+        ],
+        "body1": [
+          "/b2w_description/FL_calf"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -161.57408142089844,
+        "upper_limit": -24.637184143066406
+      },
+      {
+        "name": "FL_foot_joint",
+        "path": "/b2w_description/joints/FL_foot_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/FL_calf"
+        ],
+        "body1": [
+          "/b2w_description/FL_foot"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -Infinity,
+        "upper_limit": Infinity
+      },
+      {
+        "name": "FR_hip_joint",
+        "path": "/b2w_description/joints/FR_hip_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/base_link"
+        ],
+        "body1": [
+          "/b2w_description/FR_hip"
+        ],
+        "collision_enabled": null,
+        "axis": "X",
+        "lower_limit": -49.84732437133789,
+        "upper_limit": 49.84732437133789
+      },
+      {
+        "name": "FR_thigh_joint",
+        "path": "/b2w_description/joints/FR_thigh_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/FR_hip"
+        ],
+        "body1": [
+          "/b2w_description/FR_thigh"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -53.858028411865234,
+        "upper_limit": 268.7171936035156
+      },
+      {
+        "name": "FR_calf_joint",
+        "path": "/b2w_description/joints/FR_calf_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/FR_thigh"
+        ],
+        "body1": [
+          "/b2w_description/FR_calf"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -161.57408142089844,
+        "upper_limit": -24.637184143066406
+      },
+      {
+        "name": "FR_foot_joint",
+        "path": "/b2w_description/joints/FR_foot_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/FR_calf"
+        ],
+        "body1": [
+          "/b2w_description/FR_foot"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -Infinity,
+        "upper_limit": Infinity
+      },
+      {
+        "name": "RL_hip_joint",
+        "path": "/b2w_description/joints/RL_hip_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/base_link"
+        ],
+        "body1": [
+          "/b2w_description/RL_hip"
+        ],
+        "collision_enabled": null,
+        "axis": "X",
+        "lower_limit": -49.84732437133789,
+        "upper_limit": 49.84732437133789
+      },
+      {
+        "name": "RL_thigh_joint",
+        "path": "/b2w_description/joints/RL_thigh_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/RL_hip"
+        ],
+        "body1": [
+          "/b2w_description/RL_thigh"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -53.858028411865234,
+        "upper_limit": 268.7171936035156
+      },
+      {
+        "name": "RL_calf_joint",
+        "path": "/b2w_description/joints/RL_calf_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/RL_thigh"
+        ],
+        "body1": [
+          "/b2w_description/RL_calf"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -161.57408142089844,
+        "upper_limit": -24.637184143066406
+      },
+      {
+        "name": "RL_foot_joint",
+        "path": "/b2w_description/joints/RL_foot_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/RL_calf"
+        ],
+        "body1": [
+          "/b2w_description/RL_foot"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -Infinity,
+        "upper_limit": Infinity
+      },
+      {
+        "name": "RR_hip_joint",
+        "path": "/b2w_description/joints/RR_hip_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/base_link"
+        ],
+        "body1": [
+          "/b2w_description/RR_hip"
+        ],
+        "collision_enabled": null,
+        "axis": "X",
+        "lower_limit": -49.84732437133789,
+        "upper_limit": 49.84732437133789
+      },
+      {
+        "name": "RR_thigh_joint",
+        "path": "/b2w_description/joints/RR_thigh_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/RR_hip"
+        ],
+        "body1": [
+          "/b2w_description/RR_thigh"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -53.858028411865234,
+        "upper_limit": 268.7171936035156
+      },
+      {
+        "name": "RR_calf_joint",
+        "path": "/b2w_description/joints/RR_calf_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/RR_thigh"
+        ],
+        "body1": [
+          "/b2w_description/RR_calf"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -161.57408142089844,
+        "upper_limit": -24.637184143066406
+      },
+      {
+        "name": "RR_foot_joint",
+        "path": "/b2w_description/joints/RR_foot_joint",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/RR_calf"
+        ],
+        "body1": [
+          "/b2w_description/RR_foot"
+        ],
+        "collision_enabled": null,
+        "axis": "Y",
+        "lower_limit": -Infinity,
+        "upper_limit": Infinity
+      },
+      {
+        "name": "joint6_to_gripper_base",
+        "path": "/b2w_description/arm_joints/joint6_to_gripper_base",
+        "type": "PhysicsFixedJoint",
+        "body0": [
+          "/b2w_description/arm_link6"
+        ],
+        "body1": [
+          "/b2w_description/gripper_base"
+        ],
+        "collision_enabled": null
+      },
+      {
+        "name": "arm_joint1",
+        "path": "/b2w_description/arm_joints/arm_joint1",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/arm_base"
+        ],
+        "body1": [
+          "/b2w_description/arm_link1"
+        ],
+        "collision_enabled": null,
+        "axis": "Z",
+        "lower_limit": -150.00035095214844,
+        "upper_limit": 124.21723937988281
+      },
+      {
+        "name": "arm_joint2",
+        "path": "/b2w_description/arm_joints/arm_joint2",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/arm_link1"
+        ],
+        "body1": [
+          "/b2w_description/arm_link2"
+        ],
+        "collision_enabled": null,
+        "axis": "Z",
+        "lower_limit": 0.0,
+        "upper_limit": 179.9087371826172
+      },
+      {
+        "name": "arm_joint3",
+        "path": "/b2w_description/arm_joints/arm_joint3",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/arm_link2"
+        ],
+        "body1": [
+          "/b2w_description/arm_link3"
+        ],
+        "collision_enabled": null,
+        "axis": "Z",
+        "lower_limit": -169.99656677246094,
+        "upper_limit": 0.0
+      },
+      {
+        "name": "arm_joint4",
+        "path": "/b2w_description/arm_joints/arm_joint4",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/arm_link3"
+        ],
+        "body1": [
+          "/b2w_description/arm_link4"
+        ],
+        "collision_enabled": null,
+        "axis": "Z",
+        "lower_limit": -99.98113250732422,
+        "upper_limit": 99.98113250732422
+      },
+      {
+        "name": "arm_joint5",
+        "path": "/b2w_description/arm_joints/arm_joint5",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/arm_link4"
+        ],
+        "body1": [
+          "/b2w_description/arm_link5"
+        ],
+        "collision_enabled": null,
+        "axis": "Z",
+        "lower_limit": -69.90084838867188,
+        "upper_limit": 69.90084838867188
+      },
+      {
+        "name": "arm_joint6",
+        "path": "/b2w_description/arm_joints/arm_joint6",
+        "type": "PhysicsRevoluteJoint",
+        "body0": [
+          "/b2w_description/arm_link5"
+        ],
+        "body1": [
+          "/b2w_description/arm_link6"
+        ],
+        "collision_enabled": null,
+        "axis": "Z",
+        "lower_limit": -120.0002670288086,
+        "upper_limit": 120.0002670288086
+      },
+      {
+        "name": "arm_joint7",
+        "path": "/b2w_description/arm_joints/arm_joint7",
+        "type": "PhysicsPrismaticJoint",
+        "body0": [
+          "/b2w_description/gripper_base"
+        ],
+        "body1": [
+          "/b2w_description/arm_link7"
+        ],
+        "collision_enabled": null
+      },
+      {
+        "name": "arm_joint8",
+        "path": "/b2w_description/arm_joints/arm_joint8",
+        "type": "PhysicsPrismaticJoint",
+        "body0": [
+          "/b2w_description/gripper_base"
+        ],
+        "body1": [
+          "/b2w_description/arm_link8"
+        ],
+        "collision_enabled": null
+      },
+      {
+        "name": "FixedJoint",
+        "path": "/b2w_description/arm_base/FixedJoint",
+        "type": "PhysicsFixedJoint",
+        "body0": [
+          "/b2w_description/base_link"
+        ],
+        "body1": [
+          "/b2w_description/arm_base"
+        ],
+        "collision_enabled": null
+      }
+    ],
+    "collisions": [
+      {
+        "path": "/b2w_description/base_link/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/FL_hip/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/FL_thigh/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/FL_foot/visuals",
+        "type": "Xform",
+        "enabled": true
+      },
+      {
+        "path": "/b2w_description/FR_hip/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/FR_thigh/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/FR_foot/visuals",
+        "type": "Xform",
+        "enabled": true
+      },
+      {
+        "path": "/b2w_description/RL_hip/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/RL_thigh/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/RL_foot/visuals",
+        "type": "Xform",
+        "enabled": true
+      },
+      {
+        "path": "/b2w_description/RR_hip/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/RR_thigh/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/RR_foot/visuals",
+        "type": "Xform",
+        "enabled": true
+      },
+      {
+        "path": "/b2w_description/gripper_base/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/arm_base/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/arm_link1/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/arm_link2/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/arm_link3/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/arm_link4/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/arm_link5/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/arm_link6/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/arm_link7/collisions",
+        "type": "Xform",
+        "enabled": null
+      },
+      {
+        "path": "/b2w_description/arm_link8/collisions",
+        "type": "Xform",
+        "enabled": null
+      }
+    ]
+  }
+]

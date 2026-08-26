@@ -1,0 +1,73 @@
+{
+  "schema": "tandem.task_a.canonical_mixed_command_branch_protocol.v1",
+  "registered_before_main_training": true,
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceCanonicalMixedCommandSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_5.pt",
+  "source_status": "rejected_as_skill_but_best_fixed_retention_initialization",
+  "intervention": {
+    "actor_observation_dim": 246,
+    "critic_observation_dim": 243,
+    "action_dim": 16,
+    "control_hz": 50,
+    "command_vx_mps": [0.35, 0.45],
+    "command_wz_radps": [-0.12, 0.12],
+    "minimum_abs_arc_wz_radps": 0.05,
+    "straight_fraction": 0.5,
+    "moving_arc_fraction": 0.5,
+    "paired_yaw_signs": true,
+    "canonical_negative_command_observation": true,
+    "canonical_negative_command_action": true,
+    "wheel_speed_soft_limit_radps": 10.0,
+    "route_adapter": false,
+    "terrain_label_observation": false,
+    "terrain_label_reward": false,
+    "scripted_fsm": false,
+    "asset_or_physics_changed": false
+  },
+  "training": {
+    "seed": 42,
+    "num_envs": 2048,
+    "terrain_rows": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "max_iterations": 15,
+    "save_interval": 5,
+    "checkpoints_to_screen": [0, 5, 10, 14]
+  },
+  "qualification_order": [
+    {
+      "stage": "live_contract",
+      "required": "passed",
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_canonical_mixed_command_live_contract.json"
+    },
+    {
+      "stage": "fixed_zero_command_full15_retention",
+      "seed": 42,
+      "envs_per_row": 20,
+      "steps": 600,
+      "forward_surface_gate_rows": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 14],
+      "required_behavior_rows": "11/11",
+      "required_behavior_and_wheel_p99_le_12_rows": "11/11"
+    },
+    {
+      "stage": "paired_small_yaw_tracking",
+      "only_if_zero_command_gate_passes": true,
+      "commands_wz_radps": [-0.1, 0.1],
+      "command_vx_mps": 0.4,
+      "terrain_rows": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 14],
+      "envs_per_row": 10,
+      "steps": 300,
+      "requirements_per_sign": {
+        "no_failure_rows": "11/11",
+        "correct_yaw_sign_rows": "11/11",
+        "mean_wz_abs_error_le_0p05_rows": "11/11",
+        "wheel_p99_le_12_rows": "11/11"
+      },
+      "maximum_paired_abs_wz_magnitude_difference_radps": 0.03
+    },
+    {
+      "stage": "route_recovery_and_multi_seed",
+      "only_if_all_prior_gates_pass": true,
+      "note": "A finite route command mapping and upper-policy parameterization are evaluated only after the lower command tracker qualifies."
+    }
+  ],
+  "promotion_limit": "This protocol can qualify a continuous forward-yaw tracking Skill only; it does not prove route recovery, stairs, the complete library, upper PPO, or Task A."
+}

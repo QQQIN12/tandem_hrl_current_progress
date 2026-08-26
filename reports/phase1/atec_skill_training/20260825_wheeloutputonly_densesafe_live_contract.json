@@ -1,0 +1,36 @@
+{
+  "schema": "tandem.task_a.wheeloutputonly_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceWheelOutputOnlyDenseSafeSkill-v0",
+  "passed": true,
+  "policy_shape": [
+    64,
+    246
+  ],
+  "critic_shape": [
+    64,
+    243
+  ],
+  "action_dim": 16,
+  "actor_trainable_action_indices": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "actor_trunk_frozen": true,
+  "synthetic_gradient": {
+    "leg_weight_max_abs": 0.0,
+    "wheel_weight_min_row_l1": 731.833740234375,
+    "leg_bias_max_abs": 0.0,
+    "wheel_bias_min_abs": 64.0
+  },
+  "dense_wheel_cost": {
+    "function": "wheel_coordinate_l2",
+    "weight": -0.01
+  },
+  "asset_or_physics_changed": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "route_adapter": false,
+  "interpretation_limit": "Optimizer structure contract only; no training or behavior claim."
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "tandem.task_a.wheeloutputonly_densesafe_training_run.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceWheelOutputOnlyDenseSafeSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_anchored_command/2026-08-25_02-38-56_20260825_canonical_anchored_command_rows0to9_from_symmetry5_10_env2048_seed42/model_0.pt",
+  "source_status": "rejected_skill_used_only_as_11of11_behavior_initialization",
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 5,
+  "save_interval": 2,
+  "terrain_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "actor_observation_dim": 246,
+  "critic_observation_dim": 243,
+  "action_dim": 16,
+  "control_hz": 50,
+  "actor_trainable_action_indices": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "actor_frozen_action_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "wheel_coordinate_dense_weight": -0.01,
+  "asset_or_physics_changed": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "route_adapter": false,
+  "pid": 1581989,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_wheeloutputonly_densesafe/2026-08-25_03-17-55_20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42",
+  "checkpoints": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_wheeloutputonly_densesafe/2026-08-25_03-17-55_20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42/model_0.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_wheeloutputonly_densesafe/2026-08-25_03-17-55_20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42/model_2.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_wheeloutputonly_densesafe/2026-08-25_03-17-55_20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42/model_4.pt"
+  ],
+  "parameter_audits": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42_model0_parameter_audit.json",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42_model2_parameter_audit.json",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42_model4_parameter_audit.json"
+  ],
+  "all_parameter_audits_passed": true,
+  "logged_wheel_coordinate_dense_rewards": [
+    -0.0002,
+    -0.0005,
+    -0.0008,
+    -0.0011,
+    -0.0015
+  ],
+  "logged_anchor_kl": [
+    0.0001,
+    0.0001,
+    0.0001,
+    0.0001,
+    0.0001
+  ],
+  "restriction_marker": true,
+  "completed": true,
+  "protocol": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/wheeloutputonly_densesafe_branch_protocol_20260825.json",
+  "interpretation_limit": "Training rewards and exact freezing do not qualify behavior or a Skill."
+}

@@ -1,0 +1,272 @@
+{
+  "schema": "tandem.task_a.traverse_flatturn_oracle_decision.v1",
+  "created_date": "2026-08-24",
+  "scope": {
+    "seed": 42,
+    "num_levels": 13,
+    "envs_per_level": 20,
+    "steps": 500,
+    "domain_randomization": false
+  },
+  "source": {
+    "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_official_riser/2026-08-24_18-11-54_unified_traverse_dense13_postliftcrosstrack_from_stable19_init0to6_fixedlr1e5_15_env2048_seed42/model_14.pt",
+    "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_traverse_postliftcrosstrack_candidate14_dense13_fullcolumns_seed42.json",
+    "counts": {
+      "success": 162,
+      "failure": 23,
+      "unfinished": 75
+    }
+  },
+  "oracle": {
+    "traverse_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_official_riser/2026-08-24_18-11-54_unified_traverse_dense13_postliftcrosstrack_from_stable19_init0to6_fixedlr1e5_15_env2048_seed42/model_14.pt",
+    "turn_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-33-46_unified_turn_canonical243_driftl1_wheelexcess_final_from_contm14_15_env2048_seed42/model_14.pt",
+    "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_traverse_cross14_turn14_oracle_dense13_fullcolumns_seed42.json",
+    "controller_scope": "diagnostic_geometry_oracle_not_learned_upper",
+    "counts": {
+      "success": 40,
+      "failure": 153,
+      "unfinished": 67
+    },
+    "turn_exposure": {
+      "activated": 226,
+      "turn_envs": 211,
+      "turn_steps": 14002,
+      "switch_count_max": 76
+    },
+    "exposure_contingency": {
+      "false": {
+        "envs": 49,
+        "outcomes": {
+          "success": 14,
+          "unfinished": 18,
+          "failure": 17
+        },
+        "turn_steps": 0
+      },
+      "true": {
+        "envs": 211,
+        "outcomes": {
+          "success": 26,
+          "failure": 136,
+          "unfinished": 49
+        },
+        "turn_steps": 14002
+      }
+    },
+    "failure_bodies": {
+      "FL_thigh": 85,
+      "RL_thigh": 24,
+      "RL_hip": 13,
+      "FR_thigh": 1,
+      "RR_hip": 2,
+      "FR_hip": 3,
+      "base_link": 15,
+      "RR_thigh": 10
+    },
+    "per_level": [
+      {
+        "level": 0,
+        "source": [
+          19,
+          0,
+          1
+        ],
+        "oracle": [
+          16,
+          4,
+          0
+        ],
+        "turn_envs": 14,
+        "turn_steps": 209
+      },
+      {
+        "level": 1,
+        "source": [
+          20,
+          0,
+          0
+        ],
+        "oracle": [
+          8,
+          12,
+          0
+        ],
+        "turn_envs": 16,
+        "turn_steps": 360
+      },
+      {
+        "level": 2,
+        "source": [
+          20,
+          0,
+          0
+        ],
+        "oracle": [
+          6,
+          14,
+          0
+        ],
+        "turn_envs": 18,
+        "turn_steps": 433
+      },
+      {
+        "level": 3,
+        "source": [
+          19,
+          1,
+          0
+        ],
+        "oracle": [
+          0,
+          20,
+          0
+        ],
+        "turn_envs": 20,
+        "turn_steps": 573
+      },
+      {
+        "level": 4,
+        "source": [
+          20,
+          0,
+          0
+        ],
+        "oracle": [
+          1,
+          19,
+          0
+        ],
+        "turn_envs": 20,
+        "turn_steps": 563
+      },
+      {
+        "level": 5,
+        "source": [
+          20,
+          0,
+          0
+        ],
+        "oracle": [
+          0,
+          20,
+          0
+        ],
+        "turn_envs": 20,
+        "turn_steps": 502
+      },
+      {
+        "level": 6,
+        "source": [
+          20,
+          0,
+          0
+        ],
+        "oracle": [
+          2,
+          18,
+          0
+        ],
+        "turn_envs": 20,
+        "turn_steps": 434
+      },
+      {
+        "level": 7,
+        "source": [
+          15,
+          0,
+          5
+        ],
+        "oracle": [
+          7,
+          10,
+          3
+        ],
+        "turn_envs": 17,
+        "turn_steps": 1367
+      },
+      {
+        "level": 8,
+        "source": [
+          4,
+          6,
+          10
+        ],
+        "oracle": [
+          0,
+          13,
+          7
+        ],
+        "turn_envs": 14,
+        "turn_steps": 2270
+      },
+      {
+        "level": 9,
+        "source": [
+          4,
+          1,
+          15
+        ],
+        "oracle": [
+          0,
+          4,
+          16
+        ],
+        "turn_envs": 20,
+        "turn_steps": 3761
+      },
+      {
+        "level": 10,
+        "source": [
+          0,
+          6,
+          14
+        ],
+        "oracle": [
+          0,
+          6,
+          14
+        ],
+        "turn_envs": 15,
+        "turn_steps": 1799
+      },
+      {
+        "level": 11,
+        "source": [
+          1,
+          4,
+          15
+        ],
+        "oracle": [
+          0,
+          7,
+          13
+        ],
+        "turn_envs": 14,
+        "turn_steps": 1562
+      },
+      {
+        "level": 12,
+        "source": [
+          0,
+          5,
+          15
+        ],
+        "oracle": [
+          0,
+          6,
+          14
+        ],
+        "turn_envs": 3,
+        "turn_steps": 169
+      }
+    ]
+  },
+  "decision": {
+    "accepted": false,
+    "repeat_threshold_tuning": false,
+    "flat_turn_safe_on_riser_contact": false,
+    "reason": "Success collapsed 162 to 40 and collision rose 23 to 153; low rows 1-6 collapsed from 119/120 success to 17/120. Turn-exposed environments contained 136 collisions.",
+    "next_evidence_step": "Train a learned 243D terrain-aware bilateral Turn recovery policy on valid flat patches of the official riser terrain, then require both terrain-contact and flat regression gates before any new composition probe."
+  },
+  "interpretation_limit": "The rejected selector was a diagnostic geometry oracle, never a learned upper controller or final HRL."
+}

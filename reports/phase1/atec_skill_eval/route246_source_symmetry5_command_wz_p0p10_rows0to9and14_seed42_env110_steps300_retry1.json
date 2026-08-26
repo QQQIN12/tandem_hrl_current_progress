@@ -1,0 +1,159 @@
+{
+  "schema": "tandem.task_a.route246_small_yaw_command_probe.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceRouteSymmetrySkill-v0",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_5.pt",
+  "command": {
+    "vx_mps": 0.4,
+    "wz_radps": 0.1
+  },
+  "scope": {
+    "seed": 42,
+    "terrain_levels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      14
+    ],
+    "envs_per_level": 10,
+    "steps": 300,
+    "domain_randomization": false
+  },
+  "pid": 1538095,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/route246_source_symmetry5_command_wz_p0p10_rows0to9and14_seed42_env110_steps300_retry1.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/route246_source_symmetry5_command_wz_p0p10_rows0to9and14_seed42_env110_steps300_retry1.exit",
+  "csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/route246_source_symmetry5_command_wz_p0p10_rows0to9and14_seed42_env110_steps300_retry1.csv",
+  "exit_code": 0,
+  "summary": {
+    "checkpoint": "model_5.pt",
+    "seed": 42,
+    "command_wz_radps": 0.1,
+    "observed_initial_command_wz_min_radps": 0.10000000149011612,
+    "observed_initial_command_wz_max_radps": 0.10000000149011612,
+    "command_contract_max_error": 0.0,
+    "steps": 300,
+    "levels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      14
+    ],
+    "keep_reset_perturbations": false,
+    "fixed_yaw": null,
+    "fixed_lateral": null,
+    "pass": 110,
+    "total": 110,
+    "failures": 0,
+    "max_lateral_m": 0.7044786214828491,
+    "max_yaw_rad": 0.5327269434928894,
+    "max_tilt_rad": 0.5225504636764526,
+    "wheel_p99_max_radps": 12.754682540893555,
+    "wheel_peak_radps": 25.75008201599121,
+    "per_level": {
+      "0": {
+        "family": "flat",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.211273193359375
+      },
+      "1": {
+        "family": "flat",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.05596923828125
+      },
+      "2": {
+        "family": "rough",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 2.4141616821289062
+      },
+      "3": {
+        "family": "rough",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 2.3984222412109375
+      },
+      "4": {
+        "family": "rough",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 2.516742706298828
+      },
+      "5": {
+        "family": "rough",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 2.1197242736816406
+      },
+      "6": {
+        "family": "slope_regular",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.231684684753418
+      },
+      "7": {
+        "family": "slope_inverted",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 2.611708402633667
+      },
+      "8": {
+        "family": "slope_regular",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.2457752227783203
+      },
+      "9": {
+        "family": "slope_inverted",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 2.428691864013672
+      },
+      "14": {
+        "family": "flat",
+        "pass": 10,
+        "total": 10,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.0744476318359375
+      }
+    },
+    "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/route246_source_symmetry5_command_wz_p0p10_rows0to9and14_seed42_env110_steps300_retry1.csv"
+  },
+  "passed_execution": true,
+  "interpretation_limit": "Frozen-policy command-interface diagnostic only; no adapter or Skill qualification."
+}

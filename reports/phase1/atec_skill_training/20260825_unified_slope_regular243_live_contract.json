@@ -1,0 +1,56 @@
+{
+  "schema": "tandem.task_a.unified_slope243_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243Skill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+  "migrated_checkpoint": null,
+  "learned_updates": 0,
+  "passed": true,
+  "source_shapes": {
+    "actor_input": [
+      512,
+      53
+    ],
+    "critic_input": [
+      512,
+      243
+    ],
+    "action_output": [
+      16,
+      128
+    ]
+  },
+  "target_shapes": {
+    "policy": [
+      64,
+      243
+    ],
+    "critic": [
+      64,
+      243
+    ],
+    "action": [
+      64,
+      16
+    ]
+  },
+  "migration": {
+    "copied_first53": true,
+    "zero_appended_columns": 190,
+    "first53_parameter_max_error": 0.0,
+    "appended_parameter_max_abs": 0.0,
+    "other_actor_parameter_max_error": 0.0,
+    "synthetic_samples": 1024,
+    "cross_device_max_abs_action_error": 7.152557373046875e-06,
+    "cross_device_tolerance": 1e-05
+  },
+  "action_terms": [
+    "TANDEMCanonicalYawLegPositionAction",
+    "TANDEMCanonicalYawWheelVelocityAction"
+  ],
+  "control_hz": 50,
+  "official_wheel_scale": 5.0,
+  "terrain_label_observation": false,
+  "scripted_fsm": false,
+  "accepted": false,
+  "interpretation_limit": "Contract and initialization equivalence only; legacy behavior is not yet revalidated under the new environment."
+}

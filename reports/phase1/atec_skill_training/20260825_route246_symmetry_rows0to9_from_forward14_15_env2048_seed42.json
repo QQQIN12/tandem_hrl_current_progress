@@ -1,0 +1,59 @@
+{
+  "schema": "tandem.task_a.route246_symmetry_training_run.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceRouteSymmetrySkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/checkpoint_adapters/unified_forward_surface_route246_symmetry_from_forward14.pt",
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 15,
+  "save_interval": 5,
+  "terrain_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "domain_randomization": false,
+  "actor_observation_dim": 246,
+  "critic_observation_dim": 243,
+  "action_dim": 16,
+  "control_hz": 50,
+  "route_state_fields": [
+    "normalized_local_lateral_offset",
+    "sin_route_yaw_error",
+    "cos_route_yaw_error_minus_one"
+  ],
+  "symmetry": {
+    "type": "left_right_data_augmentation",
+    "factor": 2,
+    "use_mirror_loss": false
+  },
+  "corridor_half_width_m": 0.5,
+  "corridor_reward_weight": -10.0,
+  "route_heading_reward_weight": 4.0,
+  "route_heading_reward_sigma": 0.35,
+  "yaw_rate_tracking_weight": 1.5,
+  "asset_or_physics_changed": false,
+  "terrain_label_observation": false,
+  "scripted_fsm": false,
+  "pid": 1511209,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42",
+  "checkpoints": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_0.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_5.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_10.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_14.pt"
+  ],
+  "symmetry_metric_logged": true,
+  "completed": true,
+  "interpretation_limit": "Training completion and symmetry loss are not Skill acceptance; all checkpoints require unchanged behavior, wheel, perturbation, and mirror gates.",
+  "symmetry_metric_role": "diagnostic_only_because_use_mirror_loss_is_false"
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "tandem.task_a.slope_regular.temporalimpact_training_exposure.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243TemporalImpactSkill-v0",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "seed": 42,
+  "num_envs": 256,
+  "steps": 500,
+  "policy_hz": 50,
+  "rollout_steps_per_iteration": 24,
+  "first_risk": {
+    "0.0": {
+      "hit_count": 240,
+      "initial_episode_count": 256,
+      "first_step_min": 123,
+      "first_step_median": 167.0,
+      "first_step_p90": 369.29998779296875,
+      "first_time_s_median": 3.34,
+      "first_progress_median": 1.385269284248352
+    },
+    "0.01": {
+      "hit_count": 41,
+      "initial_episode_count": 256,
+      "first_step_min": 190,
+      "first_step_median": 339.0,
+      "first_step_p90": 429.0,
+      "first_time_s_median": 6.78,
+      "first_progress_median": 2.680906295776367
+    },
+    "0.1": {
+      "hit_count": 21,
+      "initial_episode_count": 256,
+      "first_step_min": 253,
+      "first_step_median": 332.0,
+      "first_step_p90": 426.0,
+      "first_time_s_median": 6.64,
+      "first_progress_median": 2.590926170349121
+    }
+  },
+  "active_without_done_at_end": 253,
+  "episode_max_risk_median": 0.0010478111216798425,
+  "episode_max_risk_max": 0.705746591091156,
+  "asset_or_physics_changed": false,
+  "interpretation_limit": "Exposure timing under the current training distribution; no learning or behavior claim."
+}

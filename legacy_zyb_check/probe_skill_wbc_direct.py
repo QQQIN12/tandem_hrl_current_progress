@@ -26,6 +26,11 @@ parser.add_argument(
     help="Semicolon-separated FL,FR,RL,RR support-release vectors.",
 )
 parser.add_argument("--wheel_damping", type=float, default=None)
+parser.add_argument("--wheel_effort_limit", type=float, default=None)
+parser.add_argument("--wheel_velocity_limit", type=float, default=None)
+parser.add_argument("--max_unload_shift_m", type=float, default=None)
+parser.add_argument("--max_support_relaxation", type=float, default=None)
+parser.add_argument("--max_unload_joint_correction", type=float, default=None)
 parser.add_argument("--output", type=Path, required=True)
 AppLauncher.add_app_launcher_args(parser)
 args = parser.parse_args()
@@ -82,8 +87,25 @@ def main() -> None:
     cfg.terminations.bad_contact = None
     cfg.terminations.tilt = None
     cfg.terminations.low_height = None
+    # This probe identifies physical action authority.  The operational task
+    # defaults to the frozen command adapter, which intentionally ignores the
+    # four policy wheel channels; explicitly restore the direct diagnostic
+    # executor so the requested wheel patterns are actually applied.
+    cfg.actions.leg_pos.wheel_executor_mode = "learned"
+    cfg.actions.leg_pos.wheel_coordinate_mode = "independent_support"
+    cfg.actions.leg_pos.support_projection_mode = "independent"
+    if args.max_unload_shift_m is not None:
+        cfg.actions.leg_pos.max_learned_unload_shift_m = args.max_unload_shift_m
+    if args.max_support_relaxation is not None:
+        cfg.actions.leg_pos.max_learned_support_relaxation = args.max_support_relaxation
+    if args.max_unload_joint_correction is not None:
+        cfg.actions.leg_pos.max_learned_unload_joint_correction = args.max_unload_joint_correction
     if args.wheel_damping is not None:
         cfg.scene.robot.actuators["wheels"].damping = args.wheel_damping
+    if args.wheel_effort_limit is not None:
+        cfg.scene.robot.actuators["wheels"].effort_limit_sim = args.wheel_effort_limit
+    if args.wheel_velocity_limit is not None:
+        cfg.scene.robot.actuators["wheels"].velocity_limit_sim = args.wheel_velocity_limit
     env = ManagerBasedRLEnv(cfg=cfg)
     env.reset()
 
@@ -241,6 +263,11 @@ def main() -> None:
         "motion_steps": args.motion_steps,
         "ramp_steps": args.ramp_steps,
         "wheel_damping": args.wheel_damping,
+        "wheel_effort_limit": args.wheel_effort_limit,
+        "wheel_velocity_limit": args.wheel_velocity_limit,
+        "max_unload_shift_m": args.max_unload_shift_m,
+        "max_support_relaxation": args.max_support_relaxation,
+        "max_unload_joint_correction": args.max_unload_joint_correction,
         "patterns": rows,
     }
     args.output.mkdir(parents=True, exist_ok=True)

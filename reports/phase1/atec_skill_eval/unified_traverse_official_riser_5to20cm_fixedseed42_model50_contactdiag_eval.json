@@ -1,0 +1,282 @@
+{
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_first_riser/2026-08-24_11-46-21_unified_traverse_first_riser_1to4cm_from_model125_lr1e4_100_env2048_seed42/model_50.pt",
+  "seed": 42,
+  "steps": 500,
+  "success_total": 42,
+  "failure_total": 19,
+  "illegal_contact_total": 19,
+  "terrain_out_of_bounds_total": 0,
+  "unfinished_total": 3,
+  "total": 64,
+  "per_level": {
+    "0": {
+      "step_height_nominal_m": 0.05,
+      "success": 9,
+      "failures": 7,
+      "illegal_contact": 7,
+      "terrain_out_of_bounds": 0,
+      "unfinished": 0,
+      "total": 16,
+      "progress_median_m": 0.20417022705078125,
+      "terrain_gain_median_m": 0.1059112548828125,
+      "lateral_max_m": 0.1539154052734375,
+      "tilt_max_norm": 0.37532928586006165
+    },
+    "1": {
+      "step_height_nominal_m": 0.1,
+      "success": 7,
+      "failures": 6,
+      "illegal_contact": 6,
+      "terrain_out_of_bounds": 0,
+      "unfinished": 3,
+      "total": 16,
+      "progress_median_m": 0.20407390594482422,
+      "terrain_gain_median_m": 0.07022666931152344,
+      "lateral_max_m": 1.3092174530029297,
+      "tilt_max_norm": 0.5165674090385437
+    },
+    "2": {
+      "step_height_nominal_m": 0.15000000000000002,
+      "success": 13,
+      "failures": 3,
+      "illegal_contact": 3,
+      "terrain_out_of_bounds": 0,
+      "unfinished": 0,
+      "total": 16,
+      "progress_median_m": 0.20282840728759766,
+      "terrain_gain_median_m": 0.07817459106445312,
+      "lateral_max_m": 0.14824676513671875,
+      "tilt_max_norm": 0.40753528475761414
+    },
+    "3": {
+      "step_height_nominal_m": 0.2,
+      "success": 13,
+      "failures": 3,
+      "illegal_contact": 3,
+      "terrain_out_of_bounds": 0,
+      "unfinished": 0,
+      "total": 16,
+      "progress_median_m": 0.2060394287109375,
+      "terrain_gain_median_m": 0.09595108032226562,
+      "lateral_max_m": 0.1543121337890625,
+      "tilt_max_norm": 0.40675458312034607
+    }
+  },
+  "failure_records": [
+    {
+      "env_id": 0,
+      "terrain_level": 0,
+      "step": 12,
+      "body": "FR_thigh",
+      "force_n": 10250.4033203125,
+      "max_progress_m": 0.00115966796875,
+      "max_terrain_gain_m": 2.86102294921875e-06
+    },
+    {
+      "env_id": 1,
+      "terrain_level": 0,
+      "step": 12,
+      "body": "FR_thigh",
+      "force_n": 10250.4033203125,
+      "max_progress_m": 0.00115966796875,
+      "max_terrain_gain_m": 2.86102294921875e-06
+    },
+    {
+      "env_id": 2,
+      "terrain_level": 0,
+      "step": 12,
+      "body": "FR_thigh",
+      "force_n": 10250.4033203125,
+      "max_progress_m": 0.00115966796875,
+      "max_terrain_gain_m": 2.86102294921875e-06
+    },
+    {
+      "env_id": 3,
+      "terrain_level": 0,
+      "step": 12,
+      "body": "FR_thigh",
+      "force_n": 10250.4033203125,
+      "max_progress_m": 0.00115966796875,
+      "max_terrain_gain_m": 2.86102294921875e-06
+    },
+    {
+      "env_id": 4,
+      "terrain_level": 0,
+      "step": 13,
+      "body": "FR_thigh",
+      "force_n": 3160.67138671875,
+      "max_progress_m": 0.0036144256591796875,
+      "max_terrain_gain_m": 0.0
+    },
+    {
+      "env_id": 5,
+      "terrain_level": 0,
+      "step": 13,
+      "body": "FR_thigh",
+      "force_n": 3160.67138671875,
+      "max_progress_m": 0.0036144256591796875,
+      "max_terrain_gain_m": 0.0
+    },
+    {
+      "env_id": 6,
+      "terrain_level": 0,
+      "step": 13,
+      "body": "FR_thigh",
+      "force_n": 3160.67138671875,
+      "max_progress_m": 0.0036144256591796875,
+      "max_terrain_gain_m": 0.0
+    },
+    {
+      "env_id": 20,
+      "terrain_level": 1,
+      "step": 27,
+      "body": "FL_thigh",
+      "force_n": 249.6449432373047,
+      "max_progress_m": 0.03592395782470703,
+      "max_terrain_gain_m": 1.9073486328125e-06
+    },
+    {
+      "env_id": 21,
+      "terrain_level": 1,
+      "step": 27,
+      "body": "FL_thigh",
+      "force_n": 249.6449432373047,
+      "max_progress_m": 0.03592395782470703,
+      "max_terrain_gain_m": 1.9073486328125e-06
+    },
+    {
+      "env_id": 22,
+      "terrain_level": 1,
+      "step": 27,
+      "body": "FL_thigh",
+      "force_n": 249.6449432373047,
+      "max_progress_m": 0.03592395782470703,
+      "max_terrain_gain_m": 1.9073486328125e-06
+    },
+    {
+      "env_id": 23,
+      "terrain_level": 1,
+      "step": 31,
+      "body": "FL_thigh",
+      "force_n": 890.0908203125,
+      "max_progress_m": 0.03271293640136719,
+      "max_terrain_gain_m": 0.0
+    },
+    {
+      "env_id": 24,
+      "terrain_level": 1,
+      "step": 31,
+      "body": "FL_thigh",
+      "force_n": 890.0908203125,
+      "max_progress_m": 0.03271293640136719,
+      "max_terrain_gain_m": 0.0
+    },
+    {
+      "env_id": 25,
+      "terrain_level": 1,
+      "step": 31,
+      "body": "FL_thigh",
+      "force_n": 890.0908203125,
+      "max_progress_m": 0.03271293640136719,
+      "max_terrain_gain_m": 0.0
+    },
+    {
+      "env_id": 42,
+      "terrain_level": 2,
+      "step": 12,
+      "body": "FR_thigh",
+      "force_n": 10230.9111328125,
+      "max_progress_m": 0.001239776611328125,
+      "max_terrain_gain_m": 1.9073486328125e-06
+    },
+    {
+      "env_id": 43,
+      "terrain_level": 2,
+      "step": 12,
+      "body": "FR_thigh",
+      "force_n": 10230.9111328125,
+      "max_progress_m": 0.001239776611328125,
+      "max_terrain_gain_m": 1.9073486328125e-06
+    },
+    {
+      "env_id": 44,
+      "terrain_level": 2,
+      "step": 12,
+      "body": "FR_thigh",
+      "force_n": 10230.9111328125,
+      "max_progress_m": 0.001239776611328125,
+      "max_terrain_gain_m": 1.9073486328125e-06
+    },
+    {
+      "env_id": 49,
+      "terrain_level": 3,
+      "step": 30,
+      "body": "FL_thigh",
+      "force_n": 282.88446044921875,
+      "max_progress_m": 0.03480720520019531,
+      "max_terrain_gain_m": 0.0
+    },
+    {
+      "env_id": 50,
+      "terrain_level": 3,
+      "step": 30,
+      "body": "FL_thigh",
+      "force_n": 282.88446044921875,
+      "max_progress_m": 0.03480720520019531,
+      "max_terrain_gain_m": 0.0
+    },
+    {
+      "env_id": 51,
+      "terrain_level": 3,
+      "step": 30,
+      "body": "FL_thigh",
+      "force_n": 282.88446044921875,
+      "max_progress_m": 0.03480720520019531,
+      "max_terrain_gain_m": 0.0
+    }
+  ],
+  "success_steps": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    53,
+    53,
+    53,
+    51,
+    53,
+    53,
+    53,
+    44,
+    44,
+    44,
+    42,
+    53,
+    53,
+    53,
+    46,
+    46,
+    46,
+    54,
+    54,
+    54,
+    42,
+    42,
+    42,
+    59,
+    53,
+    53,
+    53,
+    50,
+    50,
+    50,
+    60,
+    60,
+    60,
+    54,
+    54,
+    54
+  ]
+}

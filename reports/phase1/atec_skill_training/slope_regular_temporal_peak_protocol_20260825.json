@@ -1,0 +1,23 @@
+{
+  "schema": "tandem.task_a.slope_regular_temporal_peak_protocol.v1",
+  "date": "2026-08-25",
+  "source_checkpoint": "bounded temporal residual model9, 121/132, zero terminations, wheel p99 max 12.6628",
+  "measured_separation": {
+    "pass_max_tilt_range_rad": [0.4584, 0.5745],
+    "fail_max_tilt_range_rad": [0.6164, 0.8960],
+    "remaining_failures": "11 tilt, including 3 yaw; no progress, velocity, lateral, incomplete, or termination failures"
+  },
+  "change": {
+    "remove_step_average_tilt_excess_weight": -20.0,
+    "add_episode_peak_increment_tilt_cost": {"threshold_rad": 0.50, "maximum_rad": 1.00, "weight": -500.0},
+    "interpretation": "with dt=0.02, cumulative episode penalty equals up to -10 times squared normalized maximum excess",
+    "yaw_excess_unchanged": {"threshold_rad": 0.35, "maximum_rad": 1.00, "weight": -5.0},
+    "architecture_and_residual_bound_unchanged": true,
+    "asset_or_physics_change": false,
+    "terrain_label_or_scripted_fsm": false
+  },
+  "training": {"iterations": 5, "save_interval": 2, "num_envs": 2048, "seed": 42},
+  "screen_checkpoints": [0, 2, 4],
+  "gates": "fixed 12/12 safe; perturbed 132/132, zero termination, wheel p99 <= 12 rad/s",
+  "failure_action": "reject without extending iterations, raising peak weight, changing threshold, or widening residual bound"
+}

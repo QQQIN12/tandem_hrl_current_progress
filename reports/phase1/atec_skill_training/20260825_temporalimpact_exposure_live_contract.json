@@ -1,0 +1,50 @@
+{
+  "schema": "tandem.task_a.slope_regular_temporalimpact_live_contract.v1",
+  "passed": true,
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243TemporalImpactExposureSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "source_state_max_error": 0.0,
+  "policy_shape": [
+    64,
+    243
+  ],
+  "critic_shape": [
+    64,
+    243
+  ],
+  "action_shape": [
+    64,
+    16
+  ],
+  "num_steps_per_env": 192,
+  "max_iterations": 6,
+  "runtime_step_passed": true,
+  "is_recurrent": true,
+  "base_and_noise_frozen": true,
+  "temporal_actor_and_critic_trainable": true,
+  "dense_tilt_term_removed": true,
+  "old_tilt_peak_term_removed": true,
+  "front_tilt_impact_peak_increment": {
+    "weight": -100.0,
+    "params": {
+      "asset_name": "robot",
+      "sensor_name": "contact_forces",
+      "body_names": [
+        "FL_foot",
+        "FR_foot"
+      ],
+      "downward_threshold_mps": 0.2,
+      "downward_maximum_mps": 0.45,
+      "force_threshold_n": 250.0,
+      "force_maximum_n": 450.0,
+      "tilt_threshold_rad": 0.35,
+      "tilt_maximum_rad": 0.75
+    }
+  },
+  "left_right_symmetric": true,
+  "asset_or_physics_changed": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "accepted": false,
+  "interpretation_limit": "Contract and runtime only; no behavior claim."
+}

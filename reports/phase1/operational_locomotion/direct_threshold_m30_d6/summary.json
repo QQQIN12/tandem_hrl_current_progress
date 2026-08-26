@@ -1,0 +1,271 @@
+{
+  "gate": "20-D SupportWBC direct executor probe",
+  "counts_as_final_hrl_evaluation": false,
+  "magnitude": 30.0,
+  "settle_steps": 40,
+  "motion_steps": 100,
+  "ramp_steps": 30,
+  "wheel_damping": 6.0,
+  "patterns": [
+    {
+      "pattern": "ideal_yaw",
+      "wheel_FL_FR_RL_RR": [
+        -1.0,
+        1.0,
+        1.0,
+        -1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_body_vx_mps": -0.20503371953964233,
+      "mean_body_vy_mps": -6.084649794502184e-05,
+      "mean_body_wz_radps": -0.0008004071423783898,
+      "world_displacement_xy_m": [
+        -0.6853556632995605,
+        0.0004343986511230469
+      ],
+      "max_tilt_rad": 0.008574269711971283,
+      "min_base_height_m": 0.5325874090194702,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.08303406089544296
+    },
+    {
+      "pattern": "ideal_yaw",
+      "wheel_FL_FR_RL_RR": [
+        -1.0,
+        1.0,
+        1.0,
+        -1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "mean_body_vx_mps": 0.1335306167602539,
+      "mean_body_vy_mps": 0.005313327070325613,
+      "mean_body_wz_radps": -0.006346673704683781,
+      "world_displacement_xy_m": [
+        0.44893455505371094,
+        0.018144071102142334
+      ],
+      "max_tilt_rad": 0.02930939756333828,
+      "min_base_height_m": 0.5293366312980652,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.08586201071739197
+    },
+    {
+      "pattern": "ideal_yaw",
+      "wheel_FL_FR_RL_RR": [
+        -1.0,
+        1.0,
+        1.0,
+        -1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "mean_body_vx_mps": -0.002459969837218523,
+      "mean_body_vy_mps": -0.002808370627462864,
+      "mean_body_wz_radps": 0.005358941853046417,
+      "world_displacement_xy_m": [
+        -0.0106201171875,
+        -0.011414527893066406
+      ],
+      "max_tilt_rad": 0.04726028069853783,
+      "min_base_height_m": 0.522980272769928,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.100363589823246
+    },
+    {
+      "pattern": "ideal_yaw",
+      "wheel_FL_FR_RL_RR": [
+        -1.0,
+        1.0,
+        1.0,
+        -1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mean_body_vx_mps": -0.18038542568683624,
+      "mean_body_vy_mps": -0.00018168856331612915,
+      "mean_body_wz_radps": 0.0006839715060777962,
+      "world_displacement_xy_m": [
+        -0.6051024198532104,
+        -0.007673740386962891
+      ],
+      "max_tilt_rad": 0.009691226296126842,
+      "min_base_height_m": 0.5286321043968201,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.09029340744018555
+    },
+    {
+      "pattern": "ideal_yaw",
+      "wheel_FL_FR_RL_RR": [
+        -1.0,
+        1.0,
+        1.0,
+        -1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "mean_body_vx_mps": -0.0006863696617074311,
+      "mean_body_vy_mps": -0.0004894659505225718,
+      "mean_body_wz_radps": -0.0028980663046240807,
+      "world_displacement_xy_m": [
+        -0.0044165849685668945,
+        0.00026977062225341797
+      ],
+      "max_tilt_rad": 0.04540007561445236,
+      "min_base_height_m": 0.5226428508758545,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.10109102725982666
+    },
+    {
+      "pattern": "reverse_yaw",
+      "wheel_FL_FR_RL_RR": [
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_body_vx_mps": 0.21473157405853271,
+      "mean_body_vy_mps": -0.0003820207202807069,
+      "mean_body_wz_radps": 0.003128888551145792,
+      "world_displacement_xy_m": [
+        0.7195825576782227,
+        -0.0009212493896484375
+      ],
+      "max_tilt_rad": 0.008634648285806179,
+      "min_base_height_m": 0.5326473712921143,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.08255499601364136
+    },
+    {
+      "pattern": "reverse_yaw",
+      "wheel_FL_FR_RL_RR": [
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "mean_body_vx_mps": -0.10501978546380997,
+      "mean_body_vy_mps": 0.0032475986517965794,
+      "mean_body_wz_radps": -0.005614733789116144,
+      "world_displacement_xy_m": [
+        -0.35229921340942383,
+        0.029303550720214844
+      ],
+      "max_tilt_rad": 0.05373916029930115,
+      "min_base_height_m": 0.5279265642166138,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.07670323550701141
+    },
+    {
+      "pattern": "reverse_yaw",
+      "wheel_FL_FR_RL_RR": [
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "mean_body_vx_mps": -0.0059785726480185986,
+      "mean_body_vy_mps": -0.0007897868053987622,
+      "mean_body_wz_radps": -0.00533773610368371,
+      "world_displacement_xy_m": [
+        -0.0215914249420166,
+        -0.0005199909210205078
+      ],
+      "max_tilt_rad": 0.04970311373472214,
+      "min_base_height_m": 0.5248186588287354,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.07917578518390656
+    },
+    {
+      "pattern": "reverse_yaw",
+      "wheel_FL_FR_RL_RR": [
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mean_body_vx_mps": 0.13439056277275085,
+      "mean_body_vy_mps": -0.00035920063965022564,
+      "mean_body_wz_radps": 0.0032831919379532337,
+      "world_displacement_xy_m": [
+        0.452126145362854,
+        0.004773855209350586
+      ],
+      "max_tilt_rad": 0.010779795236885548,
+      "min_base_height_m": 0.53007572889328,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.09015107154846191
+    },
+    {
+      "pattern": "reverse_yaw",
+      "wheel_FL_FR_RL_RR": [
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "support_FL_FR_RL_RR": [
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "mean_body_vx_mps": 0.19735543429851532,
+      "mean_body_vy_mps": -0.0017251037061214447,
+      "mean_body_wz_radps": 0.0007721346337348223,
+      "world_displacement_xy_m": [
+        0.6561722755432129,
+        -0.03766441345214844
+      ],
+      "max_tilt_rad": 0.029931247234344482,
+      "min_base_height_m": 0.52651047706604,
+      "min_support_count": 4.0,
+      "max_leg_correction_norm_rad": 0.092795230448246
+    }
+  ]
+}

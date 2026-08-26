@@ -1,0 +1,51 @@
+{
+  "schema": "tandem.task_a.canonical_leganchored_wheelsafe_protocol.v1",
+  "date": "2026-08-25",
+  "mechanism_evidence": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_canonical_anchored_model0_levels3_7_9_wheel_action_diagnostic_seed42.json",
+  "diagnosis": "On inverted slopes, actual wheel p99 follows the policy processed command near 15.3-15.6 rad/s and wheel torque saturates at 20 N m; this is commanded overspeed rather than passive damping error.",
+  "hypothesis": "Keep the frozen source KL only on the 12 leg action distributions while a normalized raw-wheel-command barrier lets PPO reduce the four unanchored wheel commands without losing the 11/11 zero-yaw behavior obtained by the source.",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_anchored_command/2026-08-25_02-38-56_20260825_canonical_anchored_command_rows0to9_from_symmetry5_10_env2048_seed42/model_0.pt",
+  "source_status": "rejected as a Skill for wheel safety; used only as 11-of-11 behavior initialization",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceCanonicalLegAnchoredWheelSafeSkill-v0",
+  "contract": {
+    "actor_observation_dim": 246,
+    "critic_observation_dim": 243,
+    "action_dim": 16,
+    "control_hz": 50,
+    "canonical_command_abi": true,
+    "official_wheel_scale": 5.0,
+    "anchor_kl_coef": 2.5,
+    "anchor_action_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "learned_unanchored_wheel_indices": [12, 13, 14, 15],
+    "anchor_straight_env_remainders": [0, 1],
+    "ppo_env_remainders": [0, 1, 2, 3],
+    "wheel_raw_action_soft_limit": 2.0,
+    "wheel_processed_command_soft_limit_radps": 10.0,
+    "wheel_command_barrier_weight": -2.0,
+    "asset_or_physics_changed": false,
+    "terrain_label": false,
+    "scripted_fsm": false,
+    "route_adapter": false
+  },
+  "training_budget": {
+    "seed": 42,
+    "num_envs": 2048,
+    "terrain_rows": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "max_iterations": 5,
+    "checkpoints": [0, 2, 4]
+  },
+  "ordered_gates": [
+    "live contract must verify exact leg-only anchor indices and active command barrier",
+    "one-update smoke must save model_0 and log finite leg-anchor KL plus wheel-command barrier reward",
+    "fixed zero-yaw full15: all forward levels 0-9 and 14 must pass behavior and wheel-p99 <= 12 rad/s",
+    "only fixed-gate eligible checkpoints enter paired command_wz +/-0.1 evaluation",
+    "paired evaluation requires 11/11 no-failure, correct-sign, mean-wz error <= 0.05 and wheel-safe rows for each sign, with paired max magnitude difference <= 0.03"
+  ],
+  "stop_rules": [
+    "if smoke contract fails, do not train",
+    "if no checkpoint passes fixed behavior plus wheel safety, reject and do not run paired commands",
+    "do not increase iterations, barrier weight, damping, action clipping, or wheel scale after failure",
+    "training reward and lower command p99 alone cannot qualify a Skill"
+  ],
+  "interpretation_limit": "A fixed-seed pass would remain provisional pending signed command, braking, perturbation, route and multi-seed gates."
+}

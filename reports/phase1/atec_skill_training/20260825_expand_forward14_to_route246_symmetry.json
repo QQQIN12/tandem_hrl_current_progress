@@ -1,0 +1,15 @@
+{
+  "schema": "tandem.task_a.forward14_to_route246_symmetry_adapter.v1",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface/2026-08-24_22-23-37_20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42/model_14.pt",
+  "output_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/checkpoint_adapters/unified_forward_surface_route246_symmetry_from_forward14.pt",
+  "exit_code": 0,
+  "output_exists": true,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/20260825_expand_forward14_to_route246_symmetry.log",
+  "actor_input_dim": 246,
+  "critic_input_dim": 243,
+  "new_actor_columns_zero": 3,
+  "regression_exact": true,
+  "source_status": "rejected_as_skill_but_permitted_as_training_initialization",
+  "interpretation_limit": "ABI adapter only; no policy-quality or Skill-acceptance claim.",
+  "passed": true
+}

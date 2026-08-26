@@ -1,0 +1,225 @@
+{
+  "schema": "tandem.task_a.terrain_turn_recovery_branch_decision.v1",
+  "created_date": "2026-08-24",
+  "scope": {
+    "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedTerrainTurnRecoverySkill-v0",
+    "seed": 42,
+    "envs": 32,
+    "steps": 300,
+    "command": "turn_bidir",
+    "yaw_rate_rad_s": [
+      -0.4,
+      0.4
+    ],
+    "max_initial_terrain_level": 6,
+    "domain_randomization": false,
+    "primary_gate": "no termination, tilt <0.35 rad, wheel speed <=12 rad/s, yaw tracking gates, and displacement <0.40 m"
+  },
+  "training": {
+    "run": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_terrain_recovery/2026-08-24_21-51-25_unified_turn_terrain_recovery_from_flatturn14_15_env2048_seed42",
+    "iterations": 15,
+    "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-33-46_unified_turn_canonical243_driftl1_wheelexcess_final_from_contm14_15_env2048_seed42/model_14.pt",
+    "checkpoints_screened": [
+      "model_0.pt",
+      "model_5.pt",
+      "model_10.pt",
+      "model_14.pt"
+    ],
+    "interface": "243D observation to 16D leg-wheel action",
+    "asset_or_physics_change": false,
+    "terrain_label_switching": false,
+    "scripted_fsm": false
+  },
+  "integrity": {
+    "first_smoke_valid": false,
+    "first_smoke_issue": "DenseSafe inheritance required terrain_first_riser and produced a traceback while the Isaac wrapper returned exit 0.",
+    "launcher_hardening": "Subsequent launchers scanned logs for Traceback/Error and returned rc=96 on detected runtime errors.",
+    "corrected_smoke": "One iteration with 64 environments passed registration and checkpoint creation only; it was not acceptance evidence."
+  },
+  "primary_gate_results": {
+    "source": {
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-33-46_unified_turn_canonical243_driftl1_wheelexcess_final_from_contm14_15_env2048_seed42/model_14.pt",
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_terrain_recovery_source_terrainpatch_bidir_seed42_env32_steps300/turn_bidir_seed42_summary.json",
+      "success": 0,
+      "envs": 32,
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 18,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      },
+      "displacement_m": {
+        "mean": 0.7787525523453951,
+        "min": 0.6180340647697449,
+        "max": 0.8855851292610168
+      },
+      "max_wheel_speed_rad_s": {
+        "mean": 11.398572325706482,
+        "min": 7.9707136154174805,
+        "max": 17.654510498046875
+      },
+      "max_tilt_rad": {
+        "mean": 0.21409383276477456,
+        "min": 0.1709425300359726,
+        "max": 0.28856363892555237
+      }
+    },
+    "m0": {
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_terrain_recovery/2026-08-24_21-51-25_unified_turn_terrain_recovery_from_flatturn14_15_env2048_seed42/model_0.pt",
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_terrain_recovery_m0_terrainpatch_bidir_seed42_env32_steps300/turn_bidir_seed42_summary.json",
+      "success": 0,
+      "envs": 32,
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 22,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      },
+      "displacement_m": {
+        "mean": 0.7762654311954975,
+        "min": 0.650102436542511,
+        "max": 0.9052461981773376
+      },
+      "max_wheel_speed_rad_s": {
+        "mean": 11.533964842557907,
+        "min": 8.082686424255371,
+        "max": 21.463462829589844
+      },
+      "max_tilt_rad": {
+        "mean": 0.21510231215506792,
+        "min": 0.17717845737934113,
+        "max": 0.2888396680355072
+      }
+    },
+    "m5": {
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_terrain_recovery/2026-08-24_21-51-25_unified_turn_terrain_recovery_from_flatturn14_15_env2048_seed42/model_5.pt",
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_terrain_recovery_m5_terrainpatch_bidir_seed42_env32_steps300/turn_bidir_seed42_summary.json",
+      "success": 0,
+      "envs": 32,
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 24,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      },
+      "displacement_m": {
+        "mean": 0.7711589988321066,
+        "min": 0.6741755604743958,
+        "max": 0.9451563358306885
+      },
+      "max_wheel_speed_rad_s": {
+        "mean": 11.564117074012756,
+        "min": 8.495904922485352,
+        "max": 22.921113967895508
+      },
+      "max_tilt_rad": {
+        "mean": 0.21471628081053495,
+        "min": 0.16953031718730927,
+        "max": 0.2886768877506256
+      }
+    },
+    "m10": {
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_terrain_recovery/2026-08-24_21-51-25_unified_turn_terrain_recovery_from_flatturn14_15_env2048_seed42/model_10.pt",
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_terrain_recovery_m10_terrainpatch_bidir_seed42_env32_steps300/turn_bidir_seed42_summary.json",
+      "success": 0,
+      "envs": 32,
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 24,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 31,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      },
+      "displacement_m": {
+        "mean": 0.7654389794915915,
+        "min": 0.6225424408912659,
+        "max": 0.8868972063064575
+      },
+      "max_wheel_speed_rad_s": {
+        "mean": 10.949081867933273,
+        "min": 8.32447624206543,
+        "max": 15.534364700317383
+      },
+      "max_tilt_rad": {
+        "mean": 0.21611544862389565,
+        "min": 0.16936780512332916,
+        "max": 0.28924569487571716
+      }
+    },
+    "m14": {
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_terrain_recovery/2026-08-24_21-51-25_unified_turn_terrain_recovery_from_flatturn14_15_env2048_seed42/model_14.pt",
+      "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_terrain_recovery_m14_terrainpatch_bidir_seed42_env32_steps300/turn_bidir_seed42_summary.json",
+      "success": 0,
+      "envs": 32,
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 24,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      },
+      "displacement_m": {
+        "mean": 0.7667656242847443,
+        "min": 0.6674197912216187,
+        "max": 0.9333696961402893
+      },
+      "max_wheel_speed_rad_s": {
+        "mean": 11.01198211312294,
+        "min": 8.002943992614746,
+        "max": 17.448278427124023
+      },
+      "max_tilt_rad": {
+        "mean": 0.21576412627473474,
+        "min": 0.1697186678647995,
+        "max": 0.2898397445678711
+      }
+    }
+  },
+  "aggregate_finding": {
+    "success": 0,
+    "envs": 160,
+    "displacement_lt_0p40": 0,
+    "wheel_speed_le_12_range": [
+      18,
+      24
+    ],
+    "yaw_tracking": "All 32 passed per model except final_yaw_tracking for m10 at 31/32.",
+    "termination_and_tilt": "All 32 passed per model.",
+    "interpretation": "The policies produced yaw authority but coupled it to excessive translation; trained checkpoints did not improve the primary failure mode over the flat-turn source."
+  },
+  "decision": {
+    "accepted": false,
+    "promoted_checkpoint": null,
+    "extend_current_training": false,
+    "repeat_current_reward_or_reset_design": false,
+    "run_flat_regression": false,
+    "run_multiseed": false,
+    "run_composition_probe": false,
+    "reason": "All five checkpoints scored 0/32 because every episode violated displacement <0.40 m; wheel-speed compliance was also incomplete. The primary terrain-contact gate failed before regression or composition.",
+    "skill_library_status": "rejected experimental branch; no TerrainTurnRecovery Skill added"
+  },
+  "interpretation_limit": "This fixed-seed diagnostic rejects only the current terrain-turn training design. It does not prove that learned terrain-aware turning is impossible or that Task A is complete."
+}

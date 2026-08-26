@@ -1,0 +1,34 @@
+{
+  "schema": "tandem.task_a.unified_slope_regular243_recovery_protocol.v1",
+  "status": "predeclared_before_smoke_or_training",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243Skill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+  "initialization": "exact_copy_actor_first53_zero_new190_copy_compatible_critic_and_actor_parameters",
+  "reason": "Zero-update migration preserved regular-slope traversal and wheel safety, but 23 of 132 perturbed rollouts exceeded the 0.60 rad tilt gate and 5 also exceeded the 0.60 rad yaw gate.",
+  "training": {
+    "terrain_family": "slope_regular_only",
+    "slope_range": [0.39, 0.40],
+    "terrain_label_observation": false,
+    "scripted_fsm": false,
+    "num_envs": 2048,
+    "max_iterations": 15,
+    "save_interval": 5,
+    "seed": 42,
+    "reward_change_from_legacy_slope": "none",
+    "asset_change": false,
+    "new_learnable_input_columns": 190
+  },
+  "checkpoint_screen": [0, 5, 10, 14],
+  "gates": {
+    "fixed_seed_regular_seed5": "all independent columns pass behavior and wheel_p99_le_12",
+    "perturbed_geometry_reset_pairs": [[5, 42], [6, 43], [7, 44]],
+    "perturbed_required": "132_of_132_behavior_and_wheel_safety_with_zero_termination_failures",
+    "source_retention": "no fixed-seed regression versus zero-update migrated source"
+  },
+  "stop_rules": {
+    "do_not_test_robustness_if_fixed_seed_fails": true,
+    "do_not_claim_slope_down_or_bidirectional_slope": true,
+    "do_not_add_wheel_reward_or_change_damping": true,
+    "do_not_extend_iterations_if_all_screened_checkpoints_fail": true
+  }
+}

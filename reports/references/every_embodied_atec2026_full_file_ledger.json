@@ -1,0 +1,1323 @@
+{
+  "schema_version": 1,
+  "audit_kind": "full_git_tracked_file_coverage_without_hash_verification",
+  "repository_name": "every-embodied-ATEC2026",
+  "repository_root": "/root/gpufree-data/tandem_hrl_workspace/external_references/every-embodied",
+  "path_prefix": "15-Challenge竞赛/ATEC2026",
+  "branch": "main",
+  "commit": "9a391eb9579f1b43f91c58ecf3fed2a8238e5ca6",
+  "tracked_file_count": 59,
+  "read_status_counts": {
+    "binary_metadata_only": 5,
+    "full_text_read": 54
+  },
+  "suffix_counts": {
+    ".csv": 2,
+    ".json": 1,
+    ".md": 30,
+    ".png": 3,
+    ".py": 12,
+    ".sh": 4,
+    ".sha256": 2,
+    ".txt": 3,
+    ".yaml": 2
+  },
+  "license_candidates": [
+    "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/references/SLAM_ATEC2026/LICENSE.txt"
+  ],
+  "files": [
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-机器人徒步/README.md",
+      "exists": true,
+      "bytes": 26536,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 633,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ATEC2026 线上赛·赛道1 L0 机器人徒步复现与冲榜教程",
+        "## 1. 这场比赛在考什么",
+        "## 2. 如何报名和进入提交页",
+        "## 3. 算力选择：本地机器或租用 L40",
+        "## 4. 下载官方代码与机器人模型",
+        "## 5. 安装 Isaac Lab 扩展",
+        "## 6. 跑通官方 L0 baseline",
+        "## 7. 我们的第一版线上提交：能出分，但很低",
+        "## 8. 为什么选择 B2Piper，而不是一开始就上轮足",
+        "## 9. 一次真实的高速训练实验",
+        "### 9.1 训练曲线",
+        "### 9.2 本地 checkpoint 评估",
+        "## 10. 这次阶段性提分说明了什么",
+        "### 10.1 reward 教会了“活着”，没有教会“走完路线”",
+        "### 10.2 速度命令太激进，破坏了官方 prior",
+        "### 10.3 actor 没有地形高度输入",
+        "### 10.4 横向漂移没有被足够惩罚",
+        "## 11. 正确的中途评估方式",
+        "## 12. 下一版应该怎么改",
+        "## 13. 提交前检查清单",
+        "## 14. 本章小结",
+        "## 15. 赛后开源更新：我们实际走过的完整路线",
+        "### 15.1 我们最终确认的几个事实",
+        "### 15.2 我们全网检索到的开源情况",
+        "### 15.3 我们最终开源的代码骨架",
+        "### 15.4 为什么会卡在 rough 地形",
+        "### 15.5 我们踩过的坑",
+        "### 15.6 如果重新打一遍，我会怎么做",
+        "## 参考资料"
+      ],
+      "keyword_counts": {
+        "action": 3,
+        "command": 4,
+        "contact": 3,
+        "curriculum": 2,
+        "option": 16,
+        "ppo": 5,
+        "reward": 20,
+        "teacher": 1,
+        "termination": 2,
+        "wheel": 5
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-机器人徒步/assets/local_eval_scores.png",
+      "exists": true,
+      "bytes": 70865,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-机器人徒步/assets/training_error_terrain.png",
+      "exists": true,
+      "bytes": 86713,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-机器人徒步/assets/training_reward.png",
+      "exists": true,
+      "bytes": 61284,
+      "suffix": ".png",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-机器人徒步/code/l0_b2piper_option_moe/README.md",
+      "exists": true,
+      "bytes": 1282,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 41,
+      "replacement_character_count": 0,
+      "headings": [
+        "# L0 B2Piper option-MoE 提交代码骨架"
+      ],
+      "keyword_counts": {
+        "option": 3
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-机器人徒步/code/l0_b2piper_option_moe/requirements.txt",
+      "exists": true,
+      "bytes": 38,
+      "suffix": ".txt",
+      "read_status": "full_text_read",
+      "line_count": 4,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-机器人徒步/code/l0_b2piper_option_moe/solution.py",
+      "exists": true,
+      "bytes": 164,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 6,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Submission entry point for ATEC Task A locomotion.",
+        "classes": [],
+        "functions": [],
+        "imports": []
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-机器人徒步/code/l0_b2piper_option_moe/solution_rl.py",
+      "exists": true,
+      "bytes": 16812,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 399,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 103,
+        "command": 16,
+        "option": 10,
+        "wheel": 8
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "AlgSolution"
+        ],
+        "functions": [],
+        "imports": [
+          "json",
+          "os",
+          "torch",
+          "typing"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/README.md",
+      "exists": true,
+      "bytes": 8569,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 246,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ATEC2026 赛道2 L0 桌面整理 Task E 赛后复盘",
+        "## 任务目标",
+        "## HF 复现资源入口",
+        "## 最终分数与提交包",
+        "## 我们尝试过的路线",
+        "### 1. 官方 / scripted oracle 数据生成",
+        "### 2. ACT / XSA-ACT",
+        "### 3. GraspNet / AnyGrasp / SAM3 / GraspGen-style PCA",
+        "### 4. pi0.5 / OpenPI",
+        "## 本目录内容",
+        "## 如何复现提交包",
+        "## 为什么不直接把 policy_act.pt 放进 GitHub",
+        "## Hugging Face 链接",
+        "## 能否安全删除本地内容"
+      ],
+      "keyword_counts": {
+        "action": 6,
+        "grasp": 11,
+        "place": 1,
+        "release": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/POLICY_WEIGHT_NOT_INCLUDED.md",
+      "exists": true,
+      "bytes": 508,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 21,
+      "replacement_character_count": 0,
+      "headings": [
+        "# policy_act.pt 未随 GitHub 提交"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/UPLOAD_README.md",
+      "exists": true,
+      "bytes": 392,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 17,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ATEC2026 L0 Task E Upload Package"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/act/detr/backbone.py",
+      "exists": true,
+      "bytes": 4798,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 126,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved"
+      ],
+      "keyword_counts": {
+        "place": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Backbone modules.",
+        "classes": [
+          "FrozenBatchNorm2d",
+          "BackboneBase",
+          "Backbone",
+          "Joiner"
+        ],
+        "functions": [
+          "build_backbone"
+        ],
+        "imports": [
+          "collections",
+          "torch",
+          "torch.nn.functional",
+          "torchvision",
+          "torch",
+          "torchvision.models._utils",
+          "typing",
+          "utils",
+          "position_encoding"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/act/detr/detr_vae.py",
+      "exists": true,
+      "bytes": 6856,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 137,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved"
+      ],
+      "keyword_counts": {
+        "action": 15
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "DETR model and criterion classes.",
+        "classes": [
+          "DETRVAE"
+        ],
+        "functions": [
+          "reparametrize",
+          "get_sinusoid_encoding_table",
+          "build_encoder"
+        ],
+        "imports": [
+          "torch",
+          "torch",
+          "torch.autograd",
+          "transformer",
+          "numpy"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/act/detr/position_encoding.py",
+      "exists": true,
+      "bytes": 3353,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 90,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved"
+      ],
+      "keyword_counts": {
+        "ppo": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Various positional encodings for the transformer.",
+        "classes": [
+          "PositionEmbeddingSine",
+          "PositionEmbeddingLearned"
+        ],
+        "functions": [
+          "build_position_encoding"
+        ],
+        "imports": [
+          "math",
+          "torch",
+          "torch",
+          "utils"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/act/detr/transformer.py",
+      "exists": true,
+      "bytes": 18981,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 455,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved"
+      ],
+      "keyword_counts": {
+        "option": 53
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "DETR Transformer class.\n\nCopy-paste from torch.nn.Transformer with modifications:\n    * positional encodings are passed in MHattention\n    * extra LN at the end of encoder is removed\n    * decoder returns a stack of activations from all decoding layers",
+        "classes": [
+          "Transformer",
+          "TransformerEncoder",
+          "TransformerDecoder",
+          "TransformerEncoderLayer",
+          "TransformerDecoderLayer",
+          "_XSAAttention",
+          "XSATransformerEncoderLayer",
+          "XSATransformerDecoderLayer"
+        ],
+        "functions": [
+          "_get_clones",
+          "build_transformer",
+          "_get_activation_fn"
+        ],
+        "imports": [
+          "copy",
+          "typing",
+          "torch",
+          "torch.nn.functional",
+          "torch"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/act/detr/utils.py",
+      "exists": true,
+      "bytes": 5800,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 161,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 6,
+        "option": 2,
+        "ppo": 1,
+        "reward": 2
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "NestedTensor",
+          "IterationBasedBatchSampler"
+        ],
+        "functions": [
+          "is_dist_avail_and_initialized",
+          "get_rank",
+          "is_main_process",
+          "worker_init_fn",
+          "load_content_from_h5_file",
+          "load_hdf5",
+          "load_traj_hdf5",
+          "load_demo_dataset"
+        ],
+        "imports": [
+          "torch.utils.data.sampler",
+          "numpy",
+          "torch",
+          "torch.distributed",
+          "torch",
+          "h5py",
+          "typing"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/requirements.txt",
+      "exists": true,
+      "bytes": 38,
+      "suffix": ".txt",
+      "read_status": "full_text_read",
+      "line_count": 4,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/run.sh",
+      "exists": true,
+      "bytes": 209,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 8,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/server.py",
+      "exists": true,
+      "bytes": 5438,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 166,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Setup logging"
+      ],
+      "keyword_counts": {
+        "action": 7,
+        "option": 6,
+        "ppo": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [],
+        "functions": [
+          "setup_logging",
+          "step",
+          "reset",
+          "synchronize",
+          "health",
+          "get_action_spec",
+          "stop",
+          "quit"
+        ],
+        "imports": [
+          "fastapi",
+          "fastapi.responses",
+          "logging",
+          "os",
+          "sys",
+          "signal",
+          "threading",
+          "base64",
+          "torch",
+          "pickle",
+          "json",
+          "io",
+          "numpy",
+          "typing"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/code/act_seed1_best_submission/solution.py",
+      "exists": true,
+      "bytes": 11394,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 292,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 45,
+        "command": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": null,
+        "classes": [
+          "Args",
+          "Agent",
+          "AlgSolution"
+        ],
+        "functions": [],
+        "imports": [
+          "torch",
+          "torch.nn",
+          "collections",
+          "torchvision.transforms.functional",
+          "torchvision.transforms",
+          "dataclasses",
+          "sys",
+          "os",
+          "act.detr.backbone",
+          "act.detr.transformer",
+          "act.detr.detr_vae"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/docs/ATEC2026_TaskE_规则物理配置与提交说明_20260604.md",
+      "exists": true,
+      "bytes": 16020,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 273,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ATEC2026 L0 Task E：规则、物理配置与当前抓取问题说明",
+        "## 1. 结论先行",
+        "## 2. 已下载/整理的官方资料",
+        "## 3. 官方仓库对 Task E 的关键要求",
+        "## 4. Task E 本地评分逻辑",
+        "## 5. 官方/本地物理配置证据",
+        "### 5.1 Piper 机械臂配置",
+        "### 5.2 三个物体配置",
+        "### 5.3 地面/桌面物理材料",
+        "### 5.4 物体随机摆放",
+        "## 6. 为什么香蕉会“夹住又滑落”",
+        "## 7. 能不能改物理配置",
+        "### 可以做的",
+        "### 不建议作为提交依赖",
+        "## 8. 当前方案状态",
+        "### 8.1 ACT/XSA",
+        "### 8.2 pi0.5",
+        "### 8.3 AnyGrasp",
+        "### 8.4 GraspGen-style PCA/AABB",
+        "## 9. 推荐的后续技术路线",
+        "## 10. 参考链接",
+        "## 11. 给团队的交接提醒"
+      ],
+      "keyword_counts": {
+        "action": 10,
+        "contact": 4,
+        "grasp": 16,
+        "release": 1,
+        "reward": 3,
+        "termination": 2,
+        "wheel": 2
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/docs/WORKSPACE_MEMORY_TaskE_完整调试记录.md",
+      "exists": true,
+      "bytes": 102486,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 233,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Workspace Memory",
+        "## ATEC2026 L0 Task E"
+      ],
+      "keyword_counts": {
+        "action": 74,
+        "command": 12,
+        "contact": 26,
+        "grasp": 240,
+        "option": 1,
+        "place": 33,
+        "ppo": 9,
+        "release": 25,
+        "reward": 6,
+        "skill": 1,
+        "stability": 6,
+        "termination": 2,
+        "wheel": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/hf_model_package/README.md",
+      "exists": true,
+      "bytes": 1726,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 78,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Hugging Face 模型上传说明",
+        "## 模型仓库",
+        "## 需要上传的文件",
+        "## SHA256",
+        "## 网页上传",
+        "## CLI 上传"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/hf_model_package/policy_act.sha256",
+      "exists": true,
+      "bytes": 80,
+      "suffix": ".sha256",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/L0-桌面整理TaskE/hf_model_package/task_e_act_seed1_best_20260608_upload.zip.sha256",
+      "exists": true,
+      "bytes": 108,
+      "suffix": ".sha256",
+      "read_status": "binary_metadata_only"
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/README.md",
+      "exists": true,
+      "bytes": 3712,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 52,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ATEC2026 线上赛：赛后复盘、公开方案与复现入口",
+        "## 目录结构",
+        "## 任务总览",
+        "## 推荐阅读",
+        "## 公开资源",
+        "## 复现约定"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/README.md",
+      "exists": true,
+      "bytes": 4135,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 64,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ATEC2026 Task B：B2-Piper 垃圾收集",
+        "## 先看结论",
+        "## 推荐阅读顺序",
+        "## 公开代码",
+        "## 快速检查",
+        "## 评估证据",
+        "## Hugging Face"
+      ],
+      "keyword_counts": {
+        "release": 3
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/assets/README.md",
+      "exists": true,
+      "bytes": 616,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 7,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 公开素材说明"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/code/README.md",
+      "exists": true,
+      "bytes": 1061,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 22,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Task B 轻量代码",
+        "## 文件",
+        "## 使用边界",
+        "## 最小 smoke test"
+      ],
+      "keyword_counts": {
+        "action": 1,
+        "release": 2
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/code/build_public_manifest.py",
+      "exists": true,
+      "bytes": 1534,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 54,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "release": 1
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Build a deterministic manifest for a public competition release.",
+        "classes": [],
+        "functions": [
+          "sha256",
+          "main"
+        ],
+        "imports": [
+          "__future__",
+          "argparse",
+          "hashlib",
+          "json",
+          "pathlib"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/code/fetch_reference_repos.sh",
+      "exists": true,
+      "bytes": 821,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 27,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Fetch public references outside the tutorial repository so they are not",
+        "# accidentally vendored into the Datawhale release."
+      ],
+      "keyword_counts": {
+        "release": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/code/inspect_task_b_observation.py",
+      "exists": true,
+      "bytes": 1610,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 52,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {},
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Inspect a redacted Task B observation JSON without importing the simulator.\n\nInput: a JSON file containing an observation-like mapping.\nOutput: a stable tree of keys, Python types, and list shapes.\nThe tool intentionally does not read simulator ground truth or model checkpoints.",
+        "classes": [],
+        "functions": [
+          "shape",
+          "walk",
+          "main"
+        ],
+        "imports": [
+          "__future__",
+          "argparse",
+          "json",
+          "pathlib",
+          "typing"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/code/scan_public_release.sh",
+      "exists": true,
+      "bytes": 1092,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 38,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "release": 3
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/configs/observation_contract.yaml",
+      "exists": true,
+      "bytes": 634,
+      "suffix": ".yaml",
+      "read_status": "full_text_read",
+      "line_count": 23,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 1,
+        "grasp": 1,
+        "place": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/docs/01_比赛定义与观测边界.md",
+      "exists": true,
+      "bytes": 2718,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 51,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 1. 比赛定义与观测边界",
+        "## 1.1 任务是什么",
+        "## 1.2 合法观测",
+        "## 1.3 禁止依赖",
+        "## 1.4 为什么“拿坐标去导航”不够"
+      ],
+      "keyword_counts": {
+        "grasp": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/docs/02_问题清单与解决方案.md",
+      "exists": true,
+      "bytes": 4518,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 78,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 2. 比赛问题清单与解决方案",
+        "## 2.1 把 Task B 误认为“只捡垃圾”",
+        "## 2.2 以为仿真中存在可直接读取的全局坐标",
+        "## 2.3 加了环境相机后，结果看起来更清楚",
+        "## 2.4 接近目标后分数很高，但物体没有被带走",
+        "## 2.5 机械臂动作能执行，但姿态不稳定",
+        "## 2.6 GPU 或 PhysX 报错后误判策略",
+        "## 2.7 外部项目能否直接迁移"
+      ],
+      "keyword_counts": {
+        "action": 1,
+        "place": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/docs/03_实现路线与阶段状态机.md",
+      "exists": true,
+      "bytes": 2822,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 63,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 3. 实现路线与阶段状态机",
+        "## 3.1 推荐路线",
+        "### 阶段 0：环境和接口审计",
+        "### 阶段 1：只做合法观测的搜索",
+        "### 阶段 2：目标定位和基座接近",
+        "### 阶段 3：末端相机锁定",
+        "### 阶段 4：抓取和提起验证",
+        "### 阶段 5：搬运和放置",
+        "## 3.2 状态机",
+        "## 3.3 关键门槛",
+        "## 3.4 任务 B 的工程取舍"
+      ],
+      "keyword_counts": {
+        "action": 2,
+        "contact": 1,
+        "grasp": 1,
+        "place": 2,
+        "release": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/docs/04_环境相机与调试视角.md",
+      "exists": true,
+      "bytes": 1770,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 41,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 4. 环境相机与调试视角",
+        "## 4.1 可以加吗",
+        "## 4.2 不能怎么用",
+        "## 4.3 推荐的三路视频",
+        "## 4.4 最小验证"
+      ],
+      "keyword_counts": {
+        "action": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/docs/05_外部优秀方案对照.md",
+      "exists": true,
+      "bytes": 4091,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 53,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 5. 外部优秀方案对照",
+        "## 5.1 最接近完整 Task B 的方案：SLAM fork",
+        "## 5.2 Clear fork：运动和下蹲校准参考",
+        "## 5.3 Lhy fork：G1/GR00T 适配参考",
+        "## 5.4 其他 fork 的判断",
+        "## 5.5 许可证和获取方式"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/docs/06_公开发布与可复现检查.md",
+      "exists": true,
+      "bytes": 2029,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 57,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 6. 公开发布与可复现检查",
+        "## 6.1 GitHub 与 Hugging Face 的分工",
+        "## 6.2 发布前清单",
+        "## 6.3 复现报告最小字段",
+        "## 6.4 对教程读者的建议"
+      ],
+      "keyword_counts": {
+        "action": 1,
+        "grasp": 2,
+        "place": 2
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/hf/README.md",
+      "exists": true,
+      "bytes": 3196,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 66,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Hugging Face 公开归档",
+        "## 内容边界",
+        "## 从 GitHub 复现",
+        "## 从 HF 获取",
+        "## 复现能力边界",
+        "## 其他公开比赛资料"
+      ],
+      "keyword_counts": {
+        "release": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/hf/media_manifest.csv",
+      "exists": true,
+      "bytes": 1674,
+      "suffix": ".csv",
+      "read_status": "full_text_read",
+      "line_count": 10,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "place": 1,
+        "release": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/references/SLAM_ATEC2026/LICENSE.txt",
+      "exists": true,
+      "bytes": 1088,
+      "suffix": ".txt",
+      "read_status": "full_text_read",
+      "line_count": 7,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/references/SLAM_ATEC2026/README.md",
+      "exists": true,
+      "bytes": 1640,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 28,
+      "replacement_character_count": 0,
+      "headings": [
+        "# SLAM ATEC2026 公开参考方案",
+        "## 原始链接",
+        "## 获取",
+        "## 归因",
+        "## 复现时的重点"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/results/evaluation_summary.json",
+      "exists": true,
+      "bytes": 598,
+      "suffix": ".json",
+      "read_status": "full_text_read",
+      "line_count": 14,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "contact": 1,
+        "grasp": 1,
+        "place": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/results/evidence_boundary.md",
+      "exists": true,
+      "bytes": 1120,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 25,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 评估证据边界",
+        "## 可以证明什么",
+        "## 不能仅凭这些证明什么",
+        "## 完整成功的最低证据"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/results/experiment_ledger.csv",
+      "exists": true,
+      "bytes": 1279,
+      "suffix": ".csv",
+      "read_status": "full_text_read",
+      "line_count": 7,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 1,
+        "contact": 2,
+        "grasp": 1,
+        "place": 1,
+        "release": 3
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/TaskB-B2Piper/中文_Workspace_Memory.md",
+      "exists": true,
+      "bytes": 4205,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 54,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ATEC2026 Task B 中文 Workspace Memory",
+        "## 目的",
+        "## 已确认事实",
+        "## 最值得参考的公开方案",
+        "## 不能写成结论的内容",
+        "## 后续维护顺序",
+        "## 发布边界",
+        "## 2026-07-31 公开归档与清理状态"
+      ],
+      "keyword_counts": {
+        "action": 1,
+        "release": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/code/README.md",
+      "exists": true,
+      "bytes": 668,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 13,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ATEC2026 轻量代码",
+        "## 文件",
+        "## 边界"
+      ],
+      "keyword_counts": {
+        "action": 2
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/code/external_repo_audit/clone_references.sh",
+      "exists": true,
+      "bytes": 908,
+      "suffix": ".sh",
+      "read_status": "full_text_read",
+      "line_count": 35,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/code/external_repo_audit/external_repos.yaml",
+      "exists": true,
+      "bytes": 780,
+      "suffix": ".yaml",
+      "read_status": "full_text_read",
+      "line_count": 20,
+      "replacement_character_count": 0,
+      "headings": [
+        "# Public references pinned for reproducible code review.",
+        "# These are upstream projects, not Datawhale-owned code."
+      ],
+      "keyword_counts": {
+        "action": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/code/taskd_reference_adapter.py",
+      "exists": true,
+      "bytes": 2082,
+      "suffix": ".py",
+      "read_status": "full_text_read",
+      "line_count": 63,
+      "replacement_character_count": 0,
+      "headings": [],
+      "keyword_counts": {
+        "action": 14,
+        "command": 4,
+        "option": 1,
+        "wheel": 3
+      },
+      "python": {
+        "parse_status": "ok",
+        "module_docstring": "Small, dependency-free reference adapter for the ATEC Task D contract.\n\nThe adapter illustrates the boundary between a 16-D locomotion policy and a\n24-D B2wPiper submission action. It is not a complete controller and does not\nstart Isaac Sim.",
+        "classes": [],
+        "functions": [
+          "_as_float_list",
+          "adapt_taskd_16d_to_official",
+          "taskd_stage_from_score"
+        ],
+        "imports": [
+          "__future__",
+          "typing"
+        ]
+      },
+      "manager_term_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/docs/01_任务定义与观测边界.md",
+      "exists": true,
+      "bytes": 4779,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 101,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 1. 任务定义与观测边界",
+        "## 1.1 先把任务名称对齐",
+        "## 1.2 Task B 与 Task D 的控制结构不同",
+        "## 1.3 官方观测边界",
+        "### 能不能使用全局相机",
+        "## 1.4 相机与场景排查顺序",
+        "## 1.5 动作维度必须以机器人构型为准"
+      ],
+      "keyword_counts": {
+        "action": 4
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/docs/02_问题清单与解决方案.md",
+      "exists": true,
+      "bytes": 6251,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 161,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 2. 比赛问题清单与解决方案",
+        "## 2.1 任务理解问题",
+        "### 现象：一直在找垃圾，但场景是坑、平台和箱子",
+        "## 2.2 视角和“什么都看不到”问题",
+        "### 现象：viewer 是黑的，或者画面中没有机器人和目标",
+        "## 2.3 评分问题",
+        "### 现象：机器人动了，但分数只有 2.0",
+        "## 2.4 观测维度和动作维度问题",
+        "### 现象：policy 能训练，但提交时 shape error 或机器人动作异常",
+        "## 2.5 推箱接触问题",
+        "### 现象：机器人走到箱子附近，但箱子被顶偏、丢失或卡住",
+        "## 2.6 训练问题",
+        "### 现象：训练 reward 上升，但官方分数没有上升",
+        "## 2.7 公开方案迁移问题",
+        "### 现象：把另一个仓库的 `solution.py` 复制过来后，程序能启动但行为不对",
+        "## 2.8 Task B 感知与操作脱节问题",
+        "### 现象：YOLO 能识别垃圾，但机器人不会捡或投放",
+        "## 2.9 发布问题",
+        "### 现象：想把全部训练目录和外部仓库直接提交 GitHub",
+        "## 2.10 验证记录模板"
+      ],
+      "keyword_counts": {
+        "action": 9,
+        "grasp": 1,
+        "place": 1,
+        "release": 1,
+        "reward": 2
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/docs/03_公开方案与Logic-TARS.md",
+      "exists": true,
+      "bytes": 5356,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 116,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 3. 公开方案与 Logic-TARS 解读",
+        "## 3.1 公开方案检索结论",
+        "## 3.2 Logic-TARS 为什么最值得看",
+        "### 训练与部署接口",
+        "### 课程训练",
+        "### Task D 高层状态机",
+        "### 61D 观测的任务信息",
+        "## 3.3 可以搬过来的部分",
+        "### 高优先级",
+        "### 需要重新确认",
+        "## 3.4 不能直接搬过来的部分",
+        "## 3.5 外部仓库固定版本"
+      ],
+      "keyword_counts": {
+        "action": 4,
+        "command": 1,
+        "heading": 1,
+        "ppo": 1,
+        "wheel": 3
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/docs/04_复现、HF与GitHub发布.md",
+      "exists": true,
+      "bytes": 3907,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 120,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 4. 复现、Hugging Face 与 GitHub 发布",
+        "## 4.1 发布分层",
+        "## 4.2 外部仓库复现",
+        "## 4.3 最小 smoke test",
+        "### 代码层",
+        "### 接口层",
+        "### 仿真层",
+        "## 4.4 Hugging Face 上传内容",
+        "## 4.5 发布前检查",
+        "## 4.6 教程读者应如何理解结果"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/docs/05_归档对账与本地清理.md",
+      "exists": true,
+      "bytes": 3765,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 48,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 5. 归档对账与本地清理",
+        "## 5.1 公开归档映射",
+        "## 5.2 脱敏处理",
+        "## 5.3 已删除的本地副本",
+        "## 5.4 复现边界"
+      ],
+      "keyword_counts": {}
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/docs/WORKSPACE_MEMORY_ATEC2026_赛后复盘.md",
+      "exists": true,
+      "bytes": 2167,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 42,
+      "replacement_character_count": 0,
+      "headings": [
+        "# ATEC2026 赛后复盘 Workspace Memory",
+        "## 工作边界",
+        "## 任务事实",
+        "## 当前最值得参考的外部方案",
+        "## 重要边界",
+        "## 实验纪律"
+      ],
+      "keyword_counts": {
+        "action": 1,
+        "place": 1,
+        "reward": 1
+      }
+    },
+    {
+      "path": "15-Challenge竞赛/ATEC2026/references/README.md",
+      "exists": true,
+      "bytes": 1667,
+      "suffix": ".md",
+      "read_status": "full_text_read",
+      "line_count": 28,
+      "replacement_character_count": 0,
+      "headings": [
+        "# 外部方案索引",
+        "## Logic-TARS",
+        "## ZSN2024",
+        "## yma867"
+      ],
+      "keyword_counts": {
+        "action": 1,
+        "place": 1
+      }
+    }
+  ]
+}

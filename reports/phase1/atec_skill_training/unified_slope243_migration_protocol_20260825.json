@@ -1,0 +1,39 @@
+{
+  "schema": "tandem.task_a.unified_slope243_migration_protocol.v1",
+  "status": "predeclared_before_behavior_evaluation",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+  "target_task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlope243Skill-v0",
+  "migration": {
+    "learned_updates": 0,
+    "actor_first_53_columns": "exact_copy",
+    "actor_added_190_columns": "exact_zero",
+    "critic": "exact_shape_copy",
+    "action_contract": "canonical_16_leg12_wheel4_official_scale5",
+    "control_hz": 50
+  },
+  "fixed_seed_gate": {
+    "seed": 42,
+    "terrain": "exact_bidirectional_slope_0.39_to_0.40",
+    "terrain_level": 0,
+    "terrain_columns": 20,
+    "envs_per_column": 4,
+    "steps": 600,
+    "command": [0.4, 0.0, 0.0],
+    "behavior_pass_required": 80,
+    "safe_pass_required": 80,
+    "wheel_p99_limit_radps": 12.0,
+    "both_families_required": true
+  },
+  "decision": {
+    "if_gate_passes": "promote_to_multiseed_and_reset_perturbation_evaluation_before_skill_acceptance",
+    "if_behavior_passes_but_safety_fails": "diagnose_actor_commands_by_family; do_not_repeat_generic_wheel_reward_branches",
+    "if_behavior_fails": "allow_short_slope_only_PPO_recovery_only_after_failure_localization",
+    "no_training_before_zero_update_evaluation": true
+  },
+  "constraints": {
+    "terrain_label_observation": false,
+    "scripted_fsm": false,
+    "asset_change": false,
+    "upper_level_forced_switch": false
+  }
+}

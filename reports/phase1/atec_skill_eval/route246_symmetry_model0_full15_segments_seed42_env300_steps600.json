@@ -1,0 +1,198 @@
+{
+  "schema": "tandem.task_a.route246_symmetry_full15_segment_eval.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceRouteSymmetrySkill-v0",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_0.pt",
+  "iteration": 0,
+  "scope": {
+    "seed": 42,
+    "terrain_levels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "envs_per_level": 20,
+    "total_envs": 300,
+    "steps": 600,
+    "command_vx_mps": 0.4,
+    "domain_randomization": false
+  },
+  "actor_observation_dim": 246,
+  "critic_observation_dim": 243,
+  "action_dim": 16,
+  "control_hz": 50,
+  "training_symmetry": "left_right_data_augmentation",
+  "pid": 1512907,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/route246_symmetry_model0_full15_segments_seed42_env300_steps600.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/route246_symmetry_model0_full15_segments_seed42_env300_steps600.exit",
+  "csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/route246_symmetry_model0_full15_segments_seed42_env300_steps600.csv",
+  "exit_code": 0,
+  "summary": {
+    "checkpoint": "model_0.pt",
+    "seed": 42,
+    "steps": 600,
+    "levels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "keep_reset_perturbations": false,
+    "fixed_yaw": null,
+    "pass": 160,
+    "total": 300,
+    "failures": 20,
+    "max_lateral_m": 1.8253066539764404,
+    "max_yaw_rad": 1.0747101306915283,
+    "max_tilt_rad": 0.6493427157402039,
+    "wheel_p99_max_radps": 18.29655647277832,
+    "wheel_peak_radps": 31.347187042236328,
+    "per_level": {
+      "0": {
+        "family": "flat",
+        "pass": 0,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 6.5425262451171875
+      },
+      "1": {
+        "family": "flat",
+        "pass": 0,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 6.569709777832031
+      },
+      "2": {
+        "family": "rough",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.550041198730469
+      },
+      "3": {
+        "family": "rough",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.570526123046875
+      },
+      "4": {
+        "family": "rough",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.199382781982422
+      },
+      "5": {
+        "family": "rough",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.145099639892578
+      },
+      "6": {
+        "family": "slope_regular",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 7.577973365783691
+      },
+      "7": {
+        "family": "slope_inverted",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.6134448051452637
+      },
+      "8": {
+        "family": "slope_regular",
+        "pass": 0,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 7.738454818725586
+      },
+      "9": {
+        "family": "slope_inverted",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.150775909423828
+      },
+      "10": {
+        "family": "stairs_regular",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.4214019775390625
+      },
+      "11": {
+        "family": "stairs_inverted",
+        "pass": 0,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 2.9534912109375
+      },
+      "12": {
+        "family": "stairs_regular",
+        "pass": 0,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.291656494140625
+      },
+      "13": {
+        "family": "stairs_inverted",
+        "pass": 0,
+        "total": 20,
+        "failures": 20,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 0.3358612060546875
+      },
+      "14": {
+        "family": "flat",
+        "pass": 0,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 5.999420166015625
+      }
+    },
+    "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/route246_symmetry_model0_full15_segments_seed42_env300_steps600.csv"
+  },
+  "passed_execution": true,
+  "interpretation_limit": "Fixed-zero-reset checkpoint screen only; not perturbation robustness, Skill acceptance, route, upper-policy, or Task-A completion."
+}

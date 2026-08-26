@@ -1,0 +1,96 @@
+{
+  "schema": "tandem.task_a.slope_regular.tilt_impact_front_full132_diagnostic.v1",
+  "metric_contract": {
+    "previous_foot_downward_velocity_mps": [
+      0.2,
+      0.45
+    ],
+    "current_contact_force_n": [
+      250.0,
+      450.0
+    ],
+    "current_tilt_rad": [
+      0.35,
+      0.75
+    ],
+    "foot_scope": "max over FL and FR",
+    "episode_reduction": "maximum over non-done policy steps",
+    "decision_threshold": 0.1
+  },
+  "branches": {
+    "source": {
+      "replay": {
+        "rows": 132,
+        "pass_mismatch_count": 0,
+        "safe_pass_mismatch_count": 0,
+        "max_tilt_abs_error_rad": 0.0
+      },
+      "pass_risk_distribution": {
+        "count": 121,
+        "min": 7.608732994413003e-05,
+        "median": 0.002344362437725067,
+        "p90": 0.010170117020606995,
+        "p95": 0.01757577620446682,
+        "max": 0.05844562128186226
+      },
+      "fail_risk_distribution": {
+        "count": 11,
+        "min": 0.11182308197021484,
+        "median": 0.4008547365665436,
+        "p90": 0.5345184206962585,
+        "p95": 0.6044694483280182,
+        "max": 0.6744204759597778
+      },
+      "threshold_0p10": {
+        "true_positive_failures": 11,
+        "failure_count": 11,
+        "false_positive_passes": 0,
+        "pass_count": 121,
+        "false_positive_rows": [],
+        "false_negative_rows": []
+      }
+    },
+    "candidate": {
+      "replay": {
+        "rows": 132,
+        "pass_mismatch_count": 0,
+        "safe_pass_mismatch_count": 0,
+        "max_tilt_abs_error_rad": 0.0
+      },
+      "pass_risk_distribution": {
+        "count": 121,
+        "min": 0.0,
+        "median": 0.0016418476589024067,
+        "p90": 0.009175058454275131,
+        "p95": 0.01248197816312313,
+        "max": 0.05351800471544266
+      },
+      "fail_risk_distribution": {
+        "count": 11,
+        "min": 0.18724654614925385,
+        "median": 0.47763052582740784,
+        "p90": 0.584208607673645,
+        "p95": 0.5914753377437592,
+        "max": 0.5987420678138733
+      },
+      "threshold_0p10": {
+        "true_positive_failures": 11,
+        "failure_count": 11,
+        "false_positive_passes": 0,
+        "pass_count": 121,
+        "false_positive_rows": [],
+        "false_negative_rows": []
+      }
+    }
+  },
+  "combined": {
+    "pass_count": 242,
+    "failure_count": 22,
+    "false_positive_passes": 0,
+    "true_positive_failures": 22,
+    "false_negative_failures": 0,
+    "pass_risk_max": 0.05844562128186226,
+    "failure_risk_min": 0.11182308197021484
+  },
+  "interpretation_limit": "diagnostic association on the same 132-row gates; it does not prove that optimizing the metric will improve policy behavior"
+}

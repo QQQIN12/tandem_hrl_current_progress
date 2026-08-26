@@ -1,0 +1,25 @@
+{
+  "schema": "tandem.task_a.slope_regular_temporalresidual_protocol.v1",
+  "date": "2026-08-25",
+  "source_checkpoint": "height-feedback-only residual model10, 116/132, zero terminations, wheel p99 max 10.2032",
+  "architecture": {
+    "base_actor": "frozen source-exact 243->512->256->128->16",
+    "temporal_residual": "GRU 243->64->16, zero-init output, tanh bounded",
+    "residual_action_limit": 0.25,
+    "base_critic": "frozen source-exact 243->512->256->128->1",
+    "temporal_critic": "GRU 243->64->1",
+    "action_noise": "copied from source and frozen",
+    "hidden_state_reset": "episode termination",
+    "terrain_label_or_scripted_fsm": false
+  },
+  "required_live_gates": [
+    "zero-hidden and sequential zero-init action mean matches source <= 1e-5",
+    "base actor and action noise frozen",
+    "GRU residual and temporal critic trainable",
+    "checkpoint round-trip contains both GRU memories"
+  ],
+  "training_after_live_only": {"iterations": 10, "save_interval": 5, "num_envs": 2048, "seed": 42},
+  "behavior_gate_unchanged": "fixed 12/12 then perturbed 132/132, zero termination, wheel p99 <= 12 rad/s",
+  "failure_action": "reject without increasing residual bound, iterations, or adding scripted recovery",
+  "asset_or_physics_change": false
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "tandem.task_a.yaw_authority_multiseed_decision.v1",
+  "candidate": "left299 actor expanded 53-to-243 actor-only with canonical action reflection",
+  "screen": {
+    "seeds": [
+      7,
+      42,
+      2026
+    ],
+    "envs_per_seed": [
+      32,
+      32,
+      32
+    ],
+    "steps": [
+      300,
+      300,
+      300
+    ],
+    "command_wz_values": [
+      -0.4000000059604645,
+      0.4000000059604645
+    ],
+    "initial_perturbations": {
+      "yaw_rad": [
+        -0.15,
+        0.15
+      ],
+      "roll_pitch_rad": [
+        -0.05,
+        0.05
+      ],
+      "six_axis_velocity": [
+        -0.1,
+        0.1
+      ]
+    }
+  },
+  "aggregate": {
+    "envs": 96,
+    "success": 0,
+    "failure": 96,
+    "success_rate": 0.0,
+    "turn_gate_component_pass_counts": {
+      "no_termination": 96,
+      "tilt_lt_0p35": 96,
+      "wheel_speed_le_12": 77,
+      "mean_yaw_tracking_ge_0p80": 96,
+      "final_yaw_tracking_ge_0p70": 96,
+      "mean_yaw_sign_correct": 96,
+      "final_yaw_sign_correct": 96,
+      "mean_abs_yaw_error_lt_gate": 96,
+      "displacement_lt_0p40": 0
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 7,
+      "success": 0,
+      "envs": 32,
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 26,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      },
+      "displacement": {
+        "mean": 0.5052168946713209,
+        "min": 0.4259040057659149,
+        "max": 0.5519943237304688
+      },
+      "max_wheel_speed": {
+        "mean": 11.478319346904755,
+        "min": 9.718757629394531,
+        "max": 17.0609188079834
+      },
+      "max_tilt": {
+        "mean": 0.08100492204539478,
+        "min": 0.07341767847537994,
+        "max": 0.09974053502082825
+      },
+      "mean_wz": {
+        "mean": -0.0024118954315781593,
+        "min": -0.41432151198387146,
+        "max": 0.40705230832099915
+      }
+    },
+    {
+      "seed": 42,
+      "success": 0,
+      "envs": 32,
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 27,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      },
+      "displacement": {
+        "mean": 0.5139635382220149,
+        "min": 0.41774865984916687,
+        "max": 0.5983075499534607
+      },
+      "max_wheel_speed": {
+        "mean": 11.238355547189713,
+        "min": 9.284260749816895,
+        "max": 14.541364669799805
+      },
+      "max_tilt": {
+        "mean": 0.08240165840834379,
+        "min": 0.074635811150074,
+        "max": 0.11400707066059113
+      },
+      "mean_wz": {
+        "mean": -0.0011378787457942963,
+        "min": -0.4116227626800537,
+        "max": 0.40920230746269226
+      }
+    },
+    {
+      "seed": 2026,
+      "success": 0,
+      "envs": 32,
+      "component_pass_counts": {
+        "no_termination": 32,
+        "tilt_lt_0p35": 32,
+        "wheel_speed_le_12": 24,
+        "mean_yaw_tracking_ge_0p80": 32,
+        "final_yaw_tracking_ge_0p70": 32,
+        "mean_yaw_sign_correct": 32,
+        "final_yaw_sign_correct": 32,
+        "mean_abs_yaw_error_lt_gate": 32,
+        "displacement_lt_0p40": 0
+      },
+      "displacement": {
+        "mean": 0.5099949082359672,
+        "min": 0.4675379693508148,
+        "max": 0.5595434308052063
+      },
+      "max_wheel_speed": {
+        "mean": 11.795171052217484,
+        "min": 9.324337005615234,
+        "max": 17.917016983032227
+      },
+      "max_tilt": {
+        "mean": 0.08157256804406643,
+        "min": 0.07181594520807266,
+        "max": 0.09662359207868576
+      },
+      "mean_wz": {
+        "mean": -0.001661805436015129,
+        "min": -0.4111989140510559,
+        "max": 0.4099224805831909
+      }
+    }
+  ],
+  "decision": {
+    "accepted_as_task_a_turn_skill": false,
+    "accepted_as_bootstrap_candidate": true,
+    "reason": "Canonical reflection restores correct bilateral yaw authority, but the perturbed 6 s multiseed gate is 0/96. Do not relax the gate: reduce pure-yaw translation drift and wheel-speed excursions through learning.",
+    "next_training_source": "unified_turn_left299_actor243_actoronly_init.pt actor only; initialize a fresh target-compatible critic and train under the canonical 243-to-16 contract"
+  },
+  "source_summaries": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_left299_canonicalactions_turnbidir_wz040_perturbed_multiseed_env32_steps300_seed7/turn_bidir_seed7_summary.json",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_left299_canonicalactions_turnbidir_wz040_perturbed_multiseed_env32_steps300_seed42/turn_bidir_seed42_summary.json",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_left299_canonicalactions_turnbidir_wz040_perturbed_multiseed_env32_steps300_seed2026/turn_bidir_seed2026_summary.json"
+  ],
+  "scope_limit": "This does not establish rough-terrain, sequence, or Task A success."
+}

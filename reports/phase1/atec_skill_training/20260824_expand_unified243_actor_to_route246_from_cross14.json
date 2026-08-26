@@ -1,0 +1,20 @@
+{
+  "schema": "tandem.task_a.unified243_to_route246_checkpoint_adapter.v1",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_official_riser/2026-08-24_18-11-54_unified_traverse_dense13_postliftcrosstrack_from_stable19_init0to6_fixedlr1e5_15_env2048_seed42/model_14.pt",
+  "output_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/checkpoint_adapters/unified_forward_surface_route246_from_cross14.pt",
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/checkpoint_adapters/20260824_expand_unified243_actor_to_route246_from_cross14.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/checkpoint_adapters/20260824_expand_unified243_actor_to_route246_from_cross14.exit",
+  "exit_code": 0,
+  "actor_input_before": 243,
+  "actor_input_after": 246,
+  "critic_input_before": 243,
+  "critic_input_after": 243,
+  "action_dim": 16,
+  "control_hz": 50,
+  "new_actor_columns_initialized_to_zero": 3,
+  "first_layer_regression_max_abs_error": 0.0,
+  "terrain_label_observation": false,
+  "scripted_control": false,
+  "passed": true,
+  "interpretation_limit": "This proves checkpoint tensor compatibility and exact zero-column first-layer regression only; it is not policy-quality evidence."
+}

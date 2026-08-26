@@ -1,0 +1,25 @@
+{
+  "schema": "tandem.task_a.canonical_leganchored_wheelsafe_smoke.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceCanonicalLegAnchoredWheelSafeSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_anchored_command/2026-08-25_02-38-56_20260825_canonical_anchored_command_rows0to9_from_symmetry5_10_env2048_seed42/model_0.pt",
+  "seed": 42,
+  "num_envs": 64,
+  "max_iterations": 1,
+  "pid": 1571729,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_canonical_leganchored_wheelsafe_from_anchored0_smoke1_env64_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_canonical_leganchored_wheelsafe_from_anchored0_smoke1_env64_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_leganchored_wheelsafe/2026-08-25_02-59-00_20260825_canonical_leganchored_wheelsafe_from_anchored0_smoke1_env64_seed42",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_leganchored_wheelsafe/2026-08-25_02-59-00_20260825_canonical_leganchored_wheelsafe_from_anchored0_smoke1_env64_seed42/model_0.pt",
+  "anchor_kl_values": [
+    0.0058
+  ],
+  "wheel_command_barrier_rewards": [
+    0.0
+  ],
+  "anchor_initialized_marker": true,
+  "passed": true,
+  "policy_quality_evidence": false,
+  "interpretation_limit": "One-update optimizer and reward-path smoke only; no behavior or Skill claim.",
+  "report_parser_repaired": true
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "tandem.task_a.rough_forward_perturbed_eval.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedTraverseTaskASkill-v0",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface/2026-08-24_22-23-37_20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42/model_14.pt",
+  "scope": {
+    "seed": 42,
+    "terrain_levels": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "envs_per_level": 20,
+    "total_envs": 80,
+    "steps": 600,
+    "command_vx_mps": 0.4,
+    "task_bounded_reset_perturbations": true,
+    "domain_randomization": false
+  },
+  "pid": 1492546,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/rough_forward_model14_rows2to5_perturbed_seed42_env80_steps600.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/rough_forward_model14_rows2to5_perturbed_seed42_env80_steps600.exit",
+  "csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed42_env80_steps600.csv",
+  "exit_code": 0,
+  "summary": {
+    "checkpoint": "model_14.pt",
+    "seed": 42,
+    "steps": 600,
+    "levels": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "keep_reset_perturbations": true,
+    "pass": 69,
+    "total": 80,
+    "failures": 0,
+    "max_lateral_m": 1.8937803506851196,
+    "max_yaw_rad": 0.6762405633926392,
+    "max_tilt_rad": 0.3041881024837494,
+    "wheel_p99_max_radps": 12.688377380371094,
+    "wheel_peak_radps": 39.9820556640625,
+    "per_level": {
+      "2": {
+        "family": "rough",
+        "pass": 17,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 20,
+        "progress_median_m": 4.5161895751953125
+      },
+      "3": {
+        "family": "rough",
+        "pass": 15,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 20,
+        "progress_median_m": 4.286033630371094
+      },
+      "4": {
+        "family": "rough",
+        "pass": 18,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 20,
+        "progress_median_m": 4.335227966308594
+      },
+      "5": {
+        "family": "rough",
+        "pass": 19,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 20,
+        "progress_median_m": 4.5781402587890625
+      }
+    },
+    "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed42_env80_steps600.csv"
+  },
+  "passed_execution": true,
+  "interpretation_limit": "Multi-seed bounded-reset qualification of a RoughForward candidate only; not frozen Skill, route, upper-policy, robustness, or Task-A completion evidence."
+}

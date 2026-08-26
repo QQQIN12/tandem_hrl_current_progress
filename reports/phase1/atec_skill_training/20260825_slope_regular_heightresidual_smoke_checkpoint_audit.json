@@ -1,0 +1,15 @@
+{
+  "schema": "tandem.task_a.slope_regular_heightresidual_checkpoint_audit.v1",
+  "source": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope243/2026-08-25_zeroupdate_migration_from_legacy99/model_migrated0.pt",
+  "candidate": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-27-02_20260825_slope_regular_heightresidual_from_migrated0_smoke1_retry2_env64_seed42/model_0.pt",
+  "passed": true,
+  "actor_first_layer": {
+    "legacy53_max_abs_delta": 0.0,
+    "appended190_max_abs_delta": 0.0005356075707823038,
+    "appended190_l1_delta": 20.931177139282227
+  },
+  "other_actor_max_abs_delta": 0.0,
+  "action_noise_max_abs_delta": 0.0,
+  "critic_max_abs_delta": 0.000553324818611145,
+  "interpretation_limit": "Parameter partition after one PPO update only; no behavior claim."
+}

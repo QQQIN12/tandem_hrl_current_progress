@@ -1,0 +1,65 @@
+{
+  "schema": "tandem.task_a.turn_candidate_report.v1",
+  "candidate_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-33-46_unified_turn_canonical243_driftl1_wheelexcess_final_from_contm14_15_env2048_seed42/model_14.pt",
+  "contract": {
+    "actor_observation_dim": 243,
+    "action_dim": 16,
+    "action_ownership": "legs12+wheels4",
+    "negative_yaw_action_reflection": "canonical",
+    "control_hz": 50,
+    "asset_physics_changed": false,
+    "scripted_fsm": false,
+    "terrain_label_observation": false
+  },
+  "training": {
+    "source_actor": "/root/gpufree-data/tandem_hrl_workspace/external_references/Logic-TARS-ATEC2026/outputs/rsl_rl/unitree_b2w_flat_omni_retention/2026-08-21_20-08-03_upstream_damping1_leftturn_acquisition_from_migrated94_300_env2048/model_299.pt",
+    "initialization": "53-to-243 actor semantic transfer; fresh target critic and optimizer",
+    "runs": [
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical/2026-08-24_19-10-31_unified_turn_canonical243_from_left299_driftwheel_acq20_env2048_seed42",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-22-46_unified_turn_canonical243_driftl1_wheelexcess_from_acq19_15_env2048_seed42",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-28-02_unified_turn_canonical243_driftl1_wheelexcess_cont_from_l1m14_15_env2048_seed42",
+      "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-33-46_unified_turn_canonical243_driftl1_wheelexcess_final_from_contm14_15_env2048_seed42"
+    ],
+    "same_reward_chain_closed": true
+  },
+  "nominal_fixed_seed_gate": {
+    "seed": 42,
+    "envs": 32,
+    "steps": 300,
+    "command_wz_rad_s": [-0.4, 0.4],
+    "success": 32,
+    "failure": 0,
+    "termination_rows": 0,
+    "displacement_max_m": 0.395180,
+    "max_tilt_rad": 0.079515,
+    "max_wheel_speed_rad_s": 8.384921,
+    "summary": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_driftl1_final14_nominal_turnbidir_wz040_seed42_env32_steps300/turn_bidir_seed42_summary.json"
+  },
+  "perturbed_fixed_seed_gate": {
+    "seed": 42,
+    "envs": 32,
+    "steps": 300,
+    "initial_yaw_rad": [-0.15, 0.15],
+    "initial_roll_pitch_rad": [-0.05, 0.05],
+    "initial_six_axis_velocity": [-0.1, 0.1],
+    "success": 24,
+    "failure": 8,
+    "termination_rows": 0,
+    "displacement_pass": 26,
+    "wheel_speed_pass": 29,
+    "positive_yaw_success": 12,
+    "negative_yaw_success": 12,
+    "displacement_mean_m": 0.375334,
+    "displacement_max_m": 0.442067,
+    "max_tilt_rad": 0.112981,
+    "max_wheel_speed_rad_s": 13.949970,
+    "summary": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_driftl1_final_ckptscreen_seed42_env32_steps300_model14/turn_bidir_seed42_summary.json"
+  },
+  "decision": {
+    "nominal_turn_gate_passed": true,
+    "accepted_as_task_a_skill_library_entry": false,
+    "accepted_as_next_acquisition_candidate": true,
+    "reason": "Nominal fixed-seed bilateral yaw passes, but perturbed success is 24/32 and turn-to-stop, variable-rate tracking, rough terrain, and continuous sequence gates are not yet complete.",
+    "do_not_continue_identical_reward_chain": true
+  }
+}

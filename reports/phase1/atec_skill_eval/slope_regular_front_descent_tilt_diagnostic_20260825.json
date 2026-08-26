@@ -1,0 +1,115 @@
+{
+  "schema": "tandem.task_a.slope_regular.front_precontact_descent_diagnostic.v1",
+  "date": "2026-08-25",
+  "checkpoint": "temporal-peak model_0.pt",
+  "sources": [
+    {
+      "terrain_seed": 5,
+      "reset_seed": 42,
+      "rows": 48
+    },
+    {
+      "terrain_seed": 6,
+      "reset_seed": 43,
+      "rows": 44
+    },
+    {
+      "terrain_seed": 7,
+      "reset_seed": 44,
+      "rows": 40
+    }
+  ],
+  "replay": {
+    "total": 132,
+    "pass": 121,
+    "safe_pass": 121,
+    "termination_failures": 0
+  },
+  "metric_contract": {
+    "feet": [
+      "FL_foot",
+      "FR_foot"
+    ],
+    "descent_normalization_mps": [
+      0.2,
+      0.45
+    ],
+    "clearance_window_m": [
+      0.02,
+      0.14
+    ],
+    "contact_force_gate_n": 50.0,
+    "tilt_normalization_rad": [
+      0.15,
+      0.45
+    ],
+    "terrain_height": "nearest height-scanner ray hit in world XY",
+    "terrain_label_used": false
+  },
+  "pass_risk": {
+    "count": 121,
+    "min": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+  },
+  "failure_risk": {
+    "count": 11,
+    "min": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+  },
+  "pairwise_auc_failure_greater_than_pass": 0.5,
+  "threshold_table": {
+    "0.01": {
+      "failure_rows_at_or_above": 0,
+      "pass_rows_at_or_above": 0
+    },
+    "0.05": {
+      "failure_rows_at_or_above": 0,
+      "pass_rows_at_or_above": 0
+    },
+    "0.1": {
+      "failure_rows_at_or_above": 0,
+      "pass_rows_at_or_above": 0
+    },
+    "0.2": {
+      "failure_rows_at_or_above": 0,
+      "pass_rows_at_or_above": 0
+    }
+  },
+  "failure_peak_lead_steps_vs_first_tilt_over_0p60": {
+    "comparable_rows": 0,
+    "peak_precedes_tilt_rows": 0,
+    "median_steps": null,
+    "min_steps": null,
+    "max_steps": null
+  },
+  "front_descent_tilt_without_airborne_gate": {
+    "contract": "squared normalized FL/FR downward speed times normalized tilt; no clearance, force, or terrain-label gate",
+    "pass_risk": {
+      "count": 121,
+      "min": 0.02105117030441761,
+      "median": 0.0929073914885521,
+      "p90": 0.27943235635757446,
+      "max": 0.4918932318687439
+    },
+    "failure_risk": {
+      "count": 11,
+      "min": 1.0,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 1.0
+    },
+    "pairwise_auc_failure_greater_than_pass": 1.0,
+    "failure_peak_lead_steps_vs_first_tilt_over_0p60": {
+      "comparable_rows": 11,
+      "peak_precedes_tilt_rows": 0,
+      "median_steps": -30,
+      "min_steps": -74,
+      "max_steps": -20
+    }
+  },
+  "interpretation_limit": "Read-only association and timing check on one checkpoint and three geometry/reset pairs. It is not causal proof, a reward validation, or Skill acceptance."
+}

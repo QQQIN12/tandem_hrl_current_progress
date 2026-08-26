@@ -64,6 +64,7 @@ class PayloadAwareSupportWBC:
         max_learned_unload_shift_m: float = 0.0,
         max_learned_support_relaxation: float = 0.0,
         max_learned_unload_joint_correction: float = 0.0,
+        action_term_name: str = "leg_pos",
     ) -> None:
         self.env = env
         self.robot = env.scene["robot"]
@@ -89,7 +90,11 @@ class PayloadAwareSupportWBC:
             max_learned_unload_joint_correction
         )
 
-        leg_term = env.action_manager.get_term("leg_pos")
+        # The original Skill graph called this term ``leg_pos``.  Upper HRL
+        # graphs may give the zero-dimensional lower executor an explicit
+        # name, so the WBC must receive the ownership name instead of
+        # silently depending on the legacy registry key.
+        leg_term = env.action_manager.get_term(action_term_name)
         self.action_leg_ids = torch.as_tensor(
             leg_term._joint_ids, device=env.device, dtype=torch.long
         ).flatten()
@@ -362,9 +367,12 @@ class PayloadAwareSupportWBC:
         target = torch.maximum(
             torch.minimum(target, limits[:, :, 1]), limits[:, :, 0]
         )
+        # This tensor is the internal 12-leg + 4-wheel lower contract.  It is
+        # intentionally independent of the manager's policy action width:
+        # the upper HRL graph can expose a zero-dimensional lower executor.
         actions = torch.zeros(
             self.env.num_envs,
-            self.env.action_manager.total_action_dim,
+            20,
             device=self.env.device,
         )
         actions[:, :12] = (target - self.action_offsets) / self.action_scales

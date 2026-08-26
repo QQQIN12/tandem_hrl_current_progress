@@ -1,0 +1,103 @@
+{
+  "schema": "tandem.task_a.rough_forward_paired_yaw_decision.v1",
+  "checkpoint_status": "already_rejected",
+  "scope": {
+    "fixed_initial_yaw_rad": [
+      -0.08,
+      -0.04,
+      0.04,
+      0.08
+    ],
+    "terrain_levels": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "steps": 600,
+    "seed": 42
+  },
+  "groups": {
+    "negative": {
+      "samples": 8,
+      "legacy_relative_behavior_pass": 5,
+      "mean_max_abs_route_lateral_m": 0.945561945438385,
+      "max_abs_route_lateral_m": 1.9755706787109375,
+      "mean_max_abs_route_yaw_rad": 0.32731679268181324,
+      "max_abs_route_yaw_rad": 0.6366243362426758
+    },
+    "positive": {
+      "samples": 8,
+      "legacy_relative_behavior_pass": 7,
+      "mean_max_abs_route_lateral_m": 0.4982352275401354,
+      "max_abs_route_lateral_m": 1.057784914970398,
+      "mean_max_abs_route_yaw_rad": 0.2125605046749115,
+      "max_abs_route_yaw_rad": 0.3256646692752838
+    }
+  },
+  "per_pair": {
+    "0.04": {
+      "2": {
+        "negative_max_abs_route_lateral_m": 1.9755706787109375,
+        "positive_max_abs_route_lateral_m": 1.057784914970398,
+        "negative_minus_positive_lateral_m": 0.9177857637405396,
+        "negative_final_route_lateral_m": -1.9755706787109375,
+        "positive_final_route_lateral_m": -1.057784914970398
+      },
+      "3": {
+        "negative_max_abs_route_lateral_m": 1.7863181829452515,
+        "positive_max_abs_route_lateral_m": 0.14511053264141083,
+        "negative_minus_positive_lateral_m": 1.6412076503038406,
+        "negative_final_route_lateral_m": -1.7862191200256348,
+        "positive_final_route_lateral_m": -0.06040254980325699
+      },
+      "4": {
+        "negative_max_abs_route_lateral_m": 0.34487029910087585,
+        "positive_max_abs_route_lateral_m": 0.8356373906135559,
+        "negative_minus_positive_lateral_m": -0.49076709151268005,
+        "negative_final_route_lateral_m": -0.2340446263551712,
+        "positive_final_route_lateral_m": 0.8356373906135559
+      },
+      "5": {
+        "negative_max_abs_route_lateral_m": 0.4352554976940155,
+        "positive_max_abs_route_lateral_m": 0.5142678022384644,
+        "negative_minus_positive_lateral_m": -0.07901230454444885,
+        "negative_final_route_lateral_m": -0.4352554976940155,
+        "positive_final_route_lateral_m": -0.439202219247818
+      }
+    },
+    "0.08": {
+      "2": {
+        "negative_max_abs_route_lateral_m": 0.7127171754837036,
+        "positive_max_abs_route_lateral_m": 0.28492820262908936,
+        "negative_minus_positive_lateral_m": 0.42778897285461426,
+        "negative_final_route_lateral_m": -0.6731390357017517,
+        "positive_final_route_lateral_m": -0.2560252547264099
+      },
+      "3": {
+        "negative_max_abs_route_lateral_m": 1.715119481086731,
+        "positive_max_abs_route_lateral_m": 0.16583341360092163,
+        "negative_minus_positive_lateral_m": 1.5492860674858093,
+        "negative_final_route_lateral_m": -1.715119481086731,
+        "positive_final_route_lateral_m": -0.11079896986484528
+      },
+      "4": {
+        "negative_max_abs_route_lateral_m": 0.1124953031539917,
+        "positive_max_abs_route_lateral_m": 0.38895896077156067,
+        "negative_minus_positive_lateral_m": -0.27646365761756897,
+        "negative_final_route_lateral_m": -0.1124953031539917,
+        "positive_final_route_lateral_m": 0.13770094513893127
+      },
+      "5": {
+        "negative_max_abs_route_lateral_m": 0.4821489453315735,
+        "positive_max_abs_route_lateral_m": 0.5933606028556824,
+        "negative_minus_positive_lateral_m": -0.11121165752410889,
+        "negative_final_route_lateral_m": -0.3931238651275635,
+        "positive_final_route_lateral_m": -0.5921204090118408
+      }
+    }
+  },
+  "diagnostic_conclusion": "aggregate_negative_initial_yaw_is_worse_driven_by_rows2_and3_but_rows4_and5_do_not_share_the_same_direction",
+  "next_objective_requirement": "Before new training, expose signed route lateral and route-heading error to the actor, sample paired left-right reset errors, and gate signed trajectory recovery plus mirrored action behavior.",
+  "limits": "Only one deterministic environment per row and yaw case. This establishes a targeted asymmetry signal, not Skill quality, robustness, or Task-A completion."
+}

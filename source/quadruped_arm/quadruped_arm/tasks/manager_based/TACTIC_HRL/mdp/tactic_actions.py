@@ -7,10 +7,59 @@ from typing import Optional, Sequence
 
 import torch
 
+from isaaclab.envs.mdp.actions.actions_cfg import JointVelocityActionCfg
+from isaaclab.envs.mdp.actions.joint_actions import JointVelocityAction
 from isaaclab.managers import ActionTerm, ActionTermCfg
 from isaaclab.utils import configclass
 
 from ..tactic_layout import ACTION_LAYOUT
+
+
+@configclass
+class TACTICLockedWheelVelocityActionCfg(JointVelocityActionCfg):
+    """Keep the four-wheel action shape while explicitly commanding zero."""
+
+    class_type: Optional[type] = None
+
+    def __post_init__(self):
+        if self.class_type is None:
+            self.class_type = TACTICLockedWheelVelocityAction
+
+
+class TACTICLockedWheelVelocityAction(JointVelocityAction):
+    """Diagnostic wheel lock; wheel joints remain in the contact topology.
+
+    This is deliberately not called a pure-quadruped mode. It preserves the
+    four wheel action dimensions and records zero targets, so a comparison can
+    distinguish locked wheel drives from a changed asset with lifted/removed
+    wheels.
+    """
+
+    cfg: TACTICLockedWheelVelocityActionCfg
+
+    def __init__(self, cfg: TACTICLockedWheelVelocityActionCfg, env):
+        super().__init__(cfg, env)
+        self._env = env
+        env.tactic_wheel_lock_active = torch.ones(
+            env.num_envs, dtype=torch.bool, device=env.device
+        )
+        env.tactic_wheel_lock_target = torch.zeros_like(
+            self._processed_actions
+        )
+
+    def process_actions(self, actions: torch.Tensor):
+        self._raw_actions[:] = actions
+        self._processed_actions.zero_()
+        self._env.tactic_wheel_lock_target[:] = self._processed_actions
+
+    def reset(self, env_ids: Sequence[int] | None = None):
+        super().reset(env_ids)
+        if env_ids is None:
+            self._processed_actions.zero_()
+            self._env.tactic_wheel_lock_target.zero_()
+        else:
+            self._processed_actions[env_ids] = 0.0
+            self._env.tactic_wheel_lock_target[env_ids] = 0.0
 
 
 @configclass

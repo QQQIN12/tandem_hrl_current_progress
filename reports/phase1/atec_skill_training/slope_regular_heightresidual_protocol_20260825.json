@@ -1,0 +1,23 @@
+{
+  "schema": "tandem.task_a.slope_regular_heightresidual_protocol.v1",
+  "status": "predeclared_before_live_contract_and_training",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243HeightResidualSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+  "hypothesis": "Perturbed regular-slope recovery needs perceptive correction, while unconstrained actor fine-tuning causes core lateral and wheel-policy drift.",
+  "optimizer_partition": {
+    "frozen_actor_parameters": "all legacy actor parameters, biases and action-noise parameters",
+    "trainable_actor_parameters": "only actor first-layer columns 53 through 242",
+    "trainable_actor_parameter_count": 97280,
+    "trainable_critic": true,
+    "anchor_kl_coef": 0.05
+  },
+  "initialization": {"actor_first53": "exact source copy", "actor_appended190": "exact zero", "other_actor": "exact source copy"},
+  "training": {"terrain": "regular_slope_only_0.39_to_0.40", "num_envs": 2048, "iterations": 15, "save_interval": 5, "seed": 42},
+  "screen_checkpoints": [0, 5, 10, 14],
+  "unchanged_gates": {
+    "fixed_seed": "12_of_12 behavior and wheel safety",
+    "perturbed": "132_of_132 behavior and wheel safety over terrain/reset pairs 5/42, 6/43, 7/44",
+    "termination_failures": 0
+  },
+  "stop_rules": {"no_iteration_extension_after_all_four_fail": true, "no_downhill_claim": true, "no_asset_reward_damping_or_action_scale_change": true}
+}

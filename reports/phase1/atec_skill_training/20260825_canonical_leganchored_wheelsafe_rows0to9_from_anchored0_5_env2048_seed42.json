@@ -1,0 +1,113 @@
+{
+  "schema": "tandem.task_a.canonical_leganchored_wheelsafe_training_run.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceCanonicalLegAnchoredWheelSafeSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_anchored_command/2026-08-25_02-38-56_20260825_canonical_anchored_command_rows0to9_from_symmetry5_10_env2048_seed42/model_0.pt",
+  "source_status": "rejected_skill_used_only_as_11of11_behavior_initialization",
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 5,
+  "save_interval": 2,
+  "terrain_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "actor_observation_dim": 246,
+  "critic_observation_dim": 243,
+  "action_dim": 16,
+  "control_hz": 50,
+  "algorithm": {
+    "class": "TANDEMAnchoredPPO",
+    "learning_rate": 1e-05,
+    "anchor_kl_coef": 2.5,
+    "anchor_action_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "unanchored_wheel_indices": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "ppo_remainders": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "anchor_env_remainders": [
+      0,
+      1
+    ]
+  },
+  "wheel_command_barrier": {
+    "raw_action_limit": 2.0,
+    "official_scale": 5.0,
+    "processed_limit_radps": 10.0,
+    "weight": -2.0
+  },
+  "asset_or_physics_changed": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "route_adapter": false,
+  "pid": 1573106,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_canonical_leganchored_wheelsafe_rows0to9_from_anchored0_5_env2048_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_canonical_leganchored_wheelsafe_rows0to9_from_anchored0_5_env2048_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_leganchored_wheelsafe/2026-08-25_03-01-36_20260825_canonical_leganchored_wheelsafe_rows0to9_from_anchored0_5_env2048_seed42",
+  "checkpoints": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_leganchored_wheelsafe/2026-08-25_03-01-36_20260825_canonical_leganchored_wheelsafe_rows0to9_from_anchored0_5_env2048_seed42/model_0.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_leganchored_wheelsafe/2026-08-25_03-01-36_20260825_canonical_leganchored_wheelsafe_rows0to9_from_anchored0_5_env2048_seed42/model_2.pt",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_leganchored_wheelsafe/2026-08-25_03-01-36_20260825_canonical_leganchored_wheelsafe_rows0to9_from_anchored0_5_env2048_seed42/model_4.pt"
+  ],
+  "logged_anchor_kl": [
+    0.0031,
+    0.0012,
+    0.0009,
+    0.0014,
+    0.0011
+  ],
+  "logged_wheel_command_barrier_rewards": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0
+  ],
+  "logged_yaw_error_rewards": [
+    -0.0009,
+    -0.0072,
+    -0.0105,
+    -0.0129,
+    -0.0176
+  ],
+  "logged_measured_wheel_excess_rewards": [
+    -0.0078,
+    -0.01,
+    -0.0086,
+    -0.007,
+    -0.0134
+  ],
+  "anchor_initialized_marker": true,
+  "completed": true,
+  "protocol": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/canonical_leganchored_wheelsafe_branch_protocol_20260825.json",
+  "interpretation_limit": "Training reward and KL are not closed-loop qualification evidence."
+}

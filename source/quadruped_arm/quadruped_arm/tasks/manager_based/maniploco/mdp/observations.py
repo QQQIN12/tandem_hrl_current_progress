@@ -68,6 +68,7 @@ class VbcPolicyObsTerm(ManagerTermBase):
         self.history_len = history_len
         self.use_priv = use_priv
         self.physical_action_dim = p.get("physical_action_dim", None)
+        self.last_action_source_attr = p.get("last_action_source_attr", None)
 
         # resolve joints
         self._joint_cfg = SceneEntityCfg(asset_name, joint_names=obs_joint_names, preserve_order=True)
@@ -121,7 +122,15 @@ class VbcPolicyObsTerm(ManagerTermBase):
 
         # last actions（VBC 取 action_history_buf[:,-1]）
         # 这里用 action_manager 的 last_action（包括 leg_pos + wheel_vel），你想只取 leg_pos 就切片
-        last_act = env.action_manager.action  # (N, total_action_dim)  取得最新actions
+        if self.last_action_source_attr is None:
+            last_act = env.action_manager.action  # (N, total_action_dim)
+        else:
+            last_act = getattr(env, self.last_action_source_attr, None)
+            if not torch.is_tensor(last_act):
+                raise RuntimeError(
+                    "VbcPolicyObsTerm last-action source is unavailable: "
+                    + str(self.last_action_source_attr)
+                )
         if self.physical_action_dim is not None:
             last_act = last_act[:, : int(self.physical_action_dim)]
 

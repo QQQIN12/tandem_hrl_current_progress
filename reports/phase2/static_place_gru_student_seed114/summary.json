@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "method": "trajectory_level_recurrent_behavior_cloning",
+  "dataset": "reports/phase2/static_place_best_teacher_dataset_seed113/teacher_dataset.pt",
+  "seed": 114,
+  "total_successful_trajectories": 40,
+  "training_trajectories": 32,
+  "validation_trajectories": 8,
+  "sequence_length": 432,
+  "observation_dim": 53,
+  "action_dim": 7,
+  "hidden_dim": 128,
+  "scripted_phase_input": false,
+  "best_validation_mse": 0.0001396586449118331,
+  "best_validation_mae": 0.004746137652546167,
+  "first_32_step_validation_mae": 0.005301125813275576,
+  "per_action_validation_mae": [
+    0.004622858017683029,
+    0.004150875844061375,
+    0.0038972455076873302,
+    0.004636087454855442,
+    0.004972023889422417,
+    0.004125863313674927,
+    0.006818006280809641
+  ],
+  "counts_as_closed_loop_policy_evaluation": false
+}

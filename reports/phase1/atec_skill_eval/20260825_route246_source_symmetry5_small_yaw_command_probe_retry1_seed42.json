@@ -1,0 +1,12 @@
+{
+  "schema": "tandem.task_a.route246_small_yaw_command_probe_pair.v1",
+  "pid": 1538095,
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/20260825_route246_source_symmetry5_small_yaw_command_probe_retry1_seed42.exit",
+  "exit_code": 0,
+  "reports": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/route246_source_symmetry5_command_wz_m0p10_rows0to9and14_seed42_env110_steps300_retry1.json",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/route246_source_symmetry5_command_wz_p0p10_rows0to9and14_seed42_env110_steps300_retry1.json"
+  ],
+  "all_executed": true,
+  "interpretation_limit": "Paired small-command diagnostic only; results decide whether a new learned mixed-command curriculum is justified."
+}

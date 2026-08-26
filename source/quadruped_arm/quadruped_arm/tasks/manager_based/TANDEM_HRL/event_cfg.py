@@ -19,6 +19,80 @@ from .physics_contract import (
 )
 
 
+VALIDATED_GRASP_ROOT_POS_QUAT = (
+    -0.07504852861166, -0.029101470485329628, 0.4648195207118988,
+    0.9992600679397583, -0.0037987774703651667,
+    0.02776569314301014, -0.02634468674659729,
+)
+VALIDATED_GRASP_ARM_JOINTS = (
+    0.18182969093322754, 0.060447730123996735,
+    -0.16221418976783752, -0.4481600224971771,
+    0.47896885871887207, 1.051141381263733,
+)
+VALIDATED_GRASP_FINGER_JOINTS = (
+    0.021914713084697723, -0.01606983318924904,
+)
+VALIDATED_GRASP_OBJECT_POS_QUAT = (
+    -0.4300658106803894, 0.01216363999992609, 0.7898164391517639,
+    0.9514074921607971, -0.2943119704723358,
+    0.005560349673032761, -0.09040530771017075,
+)
+
+
+def reset_validated_grasp_fixture(env, env_ids: torch.Tensor):
+    """Apply the seed83/seed85 validated physical C0 handoff at reset only."""
+
+    robot = env.scene["robot"]
+    grasp_object = env.scene["grasp_object"]
+    count = len(env_ids)
+    root = robot.data.root_pos_w.new_tensor(
+        VALIDATED_GRASP_ROOT_POS_QUAT
+    ).view(1, 7).repeat(count, 1)
+    root[:, :3] += env.scene.env_origins[env_ids]
+    robot.write_root_pose_to_sim(root, env_ids=env_ids)
+    robot.write_root_velocity_to_sim(
+        torch.zeros(count, 6, device=robot.device), env_ids=env_ids
+    )
+
+    arm_ids, _ = robot.find_joints(
+        [f"joint{index}" for index in range(1, 7)], preserve_order=True
+    )
+    finger_ids, _ = robot.find_joints(
+        ["joint7", "joint8"], preserve_order=True
+    )
+    arm_ids = torch.as_tensor(arm_ids, device=robot.device, dtype=torch.long)
+    finger_ids = torch.as_tensor(
+        finger_ids, device=robot.device, dtype=torch.long
+    )
+    joint_position = robot.data.default_joint_pos[env_ids].clone()
+    joint_velocity = torch.zeros_like(joint_position)
+    joint_position[:, arm_ids] = joint_position.new_tensor(
+        VALIDATED_GRASP_ARM_JOINTS
+    )
+    joint_position[:, finger_ids] = joint_position.new_tensor(
+        VALIDATED_GRASP_FINGER_JOINTS
+    )
+    robot.write_joint_state_to_sim(
+        joint_position, joint_velocity, env_ids=env_ids
+    )
+    robot.set_joint_position_target(joint_position, env_ids=env_ids)
+
+    object_pose = grasp_object.data.root_pos_w.new_tensor(
+        VALIDATED_GRASP_OBJECT_POS_QUAT
+    ).view(1, 7).repeat(count, 1)
+    object_pose[:, :3] += env.scene.env_origins[env_ids]
+    grasp_object.write_root_pose_to_sim(object_pose, env_ids=env_ids)
+    grasp_object.write_root_velocity_to_sim(
+        torch.zeros(count, 6, device=grasp_object.device), env_ids=env_ids
+    )
+
+    if not hasattr(env, "tandem_validated_grasp_reset"):
+        env.tandem_validated_grasp_reset = torch.zeros(
+            env.num_envs, device=robot.device, dtype=torch.bool
+        )
+    env.tandem_validated_grasp_reset[env_ids] = True
+
+
 def reset_mainline_root(
     env,
     env_ids: torch.Tensor,

@@ -1,0 +1,30 @@
+{
+  "schema": "tandem.task_a.slope_regular_heightresidual_train15_decision.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243HeightResidualSkill-v0",
+  "optimizer_contract_passed": true,
+  "checkpoint_partition_audit_passed": true,
+  "training": {"iterations": 15, "num_envs": 2048, "seed": 42, "trainable_actor_scope": "first_layer_input_columns_53_to_242_only"},
+  "fixed_seed": {
+    "model0": {"pass": 12, "safe_pass": 12, "total": 12, "wheel_p99_max_radps": 8.258639335632324},
+    "model5": {"pass": 12, "safe_pass": 12, "total": 12, "wheel_p99_max_radps": 8.135945320129395},
+    "model10": {"pass": 12, "safe_pass": 12, "total": 12, "wheel_p99_max_radps": 8.005392074584961},
+    "model14": {"pass": 12, "safe_pass": 12, "total": 12, "wheel_p99_max_radps": 8.067107200622559}
+  },
+  "perturbed_three_pair": {
+    "zero_update_source": {"behavior_pass": 109, "total": 132, "termination_failures": 0, "wheel_p99_max_radps": 11.456679344177246},
+    "model0": {"behavior_pass": 118, "safe_pass": 118, "total": 132, "termination_failures": 1, "wheel_p99_max_radps": 11.810811042785645, "max_lateral_m": 0.8430137634277344, "max_yaw_rad": 0.8254848718643188, "max_tilt_rad": 0.8881545662879944},
+    "model5": {"behavior_pass": 112, "safe_pass": 112, "total": 132, "termination_failures": 0, "wheel_p99_max_radps": 13.716408729553223, "max_lateral_m": 0.772003173828125, "max_yaw_rad": 0.9625799059867859, "max_tilt_rad": 0.8679816126823425},
+    "model10": {"behavior_pass": 116, "safe_pass": 116, "total": 132, "termination_failures": 0, "wheel_p99_max_radps": 10.203186988830566, "max_lateral_m": 0.8074150085449219, "max_yaw_rad": 1.0050313472747803, "max_tilt_rad": 0.8499161601066589},
+    "model14": {"behavior_pass": 114, "safe_pass": 114, "total": 132, "termination_failures": 0, "wheel_p99_max_radps": 12.647870063781738, "max_lateral_m": 0.7924041748046875, "max_yaw_rad": 1.101158618927002, "max_tilt_rad": 0.8000147938728333}
+  },
+  "decision": {
+    "accepted_checkpoint": null,
+    "branch_improved_over_zero_update_source": true,
+    "best_behavior_checkpoint": "model0_118_of_132_but_one_termination_failure",
+    "best_no_termination_and_wheel_margin_checkpoint": "model10_116_of_132",
+    "repeat_or_extend_same_training": false,
+    "promotion": "acquisition_evidence_only_not_skill_library_acceptance",
+    "remaining_measured_failure": "bounded-reset peak tilt and yaw recovery",
+    "next": "retain model0 and model10 as diagnostic acquisition candidates; predeclare a materially different learned peak-risk or temporal recovery objective before any further regular-slope training"
+  }
+}

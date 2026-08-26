@@ -1,0 +1,333 @@
+{
+  "schema": "tandem.task_a.rough_forward_reset_sensitivity.v1",
+  "samples": 240,
+  "behavior_pass": 197,
+  "behavior_fail": 43,
+  "correlations": {
+    "initial_local_x_m": {
+      "max_abs_lateral_m": {
+        "signed_pearson": 0.01894853782217073,
+        "absolute_pearson": 0.01894853782217073
+      },
+      "max_abs_yaw_rad": {
+        "signed_pearson": 0.11909264694974614,
+        "absolute_pearson": 0.11909264694974614
+      },
+      "wheel_p99_radps": {
+        "signed_pearson": 0.025737331340296158,
+        "absolute_pearson": 0.025737331340296158
+      }
+    },
+    "initial_local_y_m": {
+      "max_abs_lateral_m": {
+        "signed_pearson": -0.03012697617530653,
+        "absolute_pearson": -0.06755695235460296
+      },
+      "max_abs_yaw_rad": {
+        "signed_pearson": -0.1364746407798005,
+        "absolute_pearson": 0.03136022178666448
+      },
+      "wheel_p99_radps": {
+        "signed_pearson": -0.0756751286647631,
+        "absolute_pearson": 3.0079623000842173e-05
+      }
+    },
+    "initial_local_z_m": {
+      "max_abs_lateral_m": {
+        "signed_pearson": 0.00284347581830947,
+        "absolute_pearson": 0.00284347581830947
+      },
+      "max_abs_yaw_rad": {
+        "signed_pearson": 0.01854753562774179,
+        "absolute_pearson": 0.01854753562774179
+      },
+      "wheel_p99_radps": {
+        "signed_pearson": -0.024357625031900098,
+        "absolute_pearson": -0.024357625031900098
+      }
+    },
+    "initial_yaw_rad": {
+      "max_abs_lateral_m": {
+        "signed_pearson": -0.3228874746840959,
+        "absolute_pearson": 0.053976636501473156
+      },
+      "max_abs_yaw_rad": {
+        "signed_pearson": -0.016821425490285292,
+        "absolute_pearson": 0.03169859015667504
+      },
+      "wheel_p99_radps": {
+        "signed_pearson": -0.06261327359438885,
+        "absolute_pearson": 0.19413142655738538
+      }
+    },
+    "initial_vx_mps": {
+      "max_abs_lateral_m": {
+        "signed_pearson": 0.040176171058803944,
+        "absolute_pearson": 0.01763326043839069
+      },
+      "max_abs_yaw_rad": {
+        "signed_pearson": -0.10701392097968988,
+        "absolute_pearson": -0.011259965740237136
+      },
+      "wheel_p99_radps": {
+        "signed_pearson": 0.03747612488584889,
+        "absolute_pearson": -0.0075775945555687525
+      }
+    },
+    "initial_vy_mps": {
+      "max_abs_lateral_m": {
+        "signed_pearson": -0.04515289085065235,
+        "absolute_pearson": 0.066417782072877
+      },
+      "max_abs_yaw_rad": {
+        "signed_pearson": -0.06416432666220535,
+        "absolute_pearson": 0.09231666370507835
+      },
+      "wheel_p99_radps": {
+        "signed_pearson": 0.09094442625178203,
+        "absolute_pearson": 0.04106585723936844
+      }
+    },
+    "initial_vz_mps": {
+      "max_abs_lateral_m": {
+        "signed_pearson": -0.07095520398359402,
+        "absolute_pearson": -0.07525224898376084
+      },
+      "max_abs_yaw_rad": {
+        "signed_pearson": -0.04336383670943041,
+        "absolute_pearson": -0.028646610540231456
+      },
+      "wheel_p99_radps": {
+        "signed_pearson": -0.039414376014186014,
+        "absolute_pearson": -0.042457795721068885
+      }
+    },
+    "initial_roll_rate_radps": {
+      "max_abs_lateral_m": {
+        "signed_pearson": 0.06613635286259273,
+        "absolute_pearson": 0.03719310453004694
+      },
+      "max_abs_yaw_rad": {
+        "signed_pearson": 0.09999885296150371,
+        "absolute_pearson": 0.0158191326937553
+      },
+      "wheel_p99_radps": {
+        "signed_pearson": 0.03683017701304291,
+        "absolute_pearson": -0.07556736560900508
+      }
+    },
+    "initial_pitch_rate_radps": {
+      "max_abs_lateral_m": {
+        "signed_pearson": -0.06697080231618407,
+        "absolute_pearson": 0.18017904142882535
+      },
+      "max_abs_yaw_rad": {
+        "signed_pearson": 0.014743663481564133,
+        "absolute_pearson": 0.10265014986959504
+      },
+      "wheel_p99_radps": {
+        "signed_pearson": 0.10625934097589505,
+        "absolute_pearson": 0.003345093677490344
+      }
+    },
+    "initial_yaw_rate_radps": {
+      "max_abs_lateral_m": {
+        "signed_pearson": -0.13057183774276526,
+        "absolute_pearson": -0.04137300306448086
+      },
+      "max_abs_yaw_rad": {
+        "signed_pearson": -0.06151112551470534,
+        "absolute_pearson": -0.03689124000720281
+      },
+      "wheel_p99_radps": {
+        "signed_pearson": 0.23108477353394408,
+        "absolute_pearson": 0.09093281975114993
+      }
+    }
+  },
+  "top_correlations": [
+    {
+      "feature": "initial_yaw_rad",
+      "target": "max_abs_lateral_m",
+      "signed_pearson": -0.3228874746840959,
+      "absolute_pearson": 0.053976636501473156,
+      "max_abs_correlation": 0.3228874746840959
+    },
+    {
+      "feature": "initial_yaw_rate_radps",
+      "target": "wheel_p99_radps",
+      "signed_pearson": 0.23108477353394408,
+      "absolute_pearson": 0.09093281975114993,
+      "max_abs_correlation": 0.23108477353394408
+    },
+    {
+      "feature": "initial_yaw_rad",
+      "target": "wheel_p99_radps",
+      "signed_pearson": -0.06261327359438885,
+      "absolute_pearson": 0.19413142655738538,
+      "max_abs_correlation": 0.19413142655738538
+    },
+    {
+      "feature": "initial_pitch_rate_radps",
+      "target": "max_abs_lateral_m",
+      "signed_pearson": -0.06697080231618407,
+      "absolute_pearson": 0.18017904142882535,
+      "max_abs_correlation": 0.18017904142882535
+    },
+    {
+      "feature": "initial_local_y_m",
+      "target": "max_abs_yaw_rad",
+      "signed_pearson": -0.1364746407798005,
+      "absolute_pearson": 0.03136022178666448,
+      "max_abs_correlation": 0.1364746407798005
+    },
+    {
+      "feature": "initial_yaw_rate_radps",
+      "target": "max_abs_lateral_m",
+      "signed_pearson": -0.13057183774276526,
+      "absolute_pearson": -0.04137300306448086,
+      "max_abs_correlation": 0.13057183774276526
+    },
+    {
+      "feature": "initial_local_x_m",
+      "target": "max_abs_yaw_rad",
+      "signed_pearson": 0.11909264694974614,
+      "absolute_pearson": 0.11909264694974614,
+      "max_abs_correlation": 0.11909264694974614
+    },
+    {
+      "feature": "initial_vx_mps",
+      "target": "max_abs_yaw_rad",
+      "signed_pearson": -0.10701392097968988,
+      "absolute_pearson": -0.011259965740237136,
+      "max_abs_correlation": 0.10701392097968988
+    },
+    {
+      "feature": "initial_pitch_rate_radps",
+      "target": "wheel_p99_radps",
+      "signed_pearson": 0.10625934097589505,
+      "absolute_pearson": 0.003345093677490344,
+      "max_abs_correlation": 0.10625934097589505
+    },
+    {
+      "feature": "initial_pitch_rate_radps",
+      "target": "max_abs_yaw_rad",
+      "signed_pearson": 0.014743663481564133,
+      "absolute_pearson": 0.10265014986959504,
+      "max_abs_correlation": 0.10265014986959504
+    },
+    {
+      "feature": "initial_roll_rate_radps",
+      "target": "max_abs_yaw_rad",
+      "signed_pearson": 0.09999885296150371,
+      "absolute_pearson": 0.0158191326937553,
+      "max_abs_correlation": 0.09999885296150371
+    },
+    {
+      "feature": "initial_vy_mps",
+      "target": "max_abs_yaw_rad",
+      "signed_pearson": -0.06416432666220535,
+      "absolute_pearson": 0.09231666370507835,
+      "max_abs_correlation": 0.09231666370507835
+    }
+  ],
+  "absolute_feature_group_means": {
+    "initial_local_x_m": {
+      "pass_abs_mean": 0.993202732299185,
+      "fail_abs_mean": 0.9961488413256269
+    },
+    "initial_local_y_m": {
+      "pass_abs_mean": 0.09688921329484979,
+      "fail_abs_mean": 0.08628383660039236
+    },
+    "initial_local_z_m": {
+      "pass_abs_mean": 0.795610259329607,
+      "fail_abs_mean": 0.7965336053870445
+    },
+    "initial_yaw_rad": {
+      "pass_abs_mean": 0.037924846530669465,
+      "fail_abs_mean": 0.039168031711596996
+    },
+    "initial_vx_mps": {
+      "pass_abs_mean": 0.02555350580153429,
+      "fail_abs_mean": 0.024624997533338015
+    },
+    "initial_vy_mps": {
+      "pass_abs_mean": 0.023212499509986283,
+      "fail_abs_mean": 0.026389400583020476
+    },
+    "initial_vz_mps": {
+      "pass_abs_mean": 0.025710709563215372,
+      "fail_abs_mean": 0.02178709092008513
+    },
+    "initial_roll_rate_radps": {
+      "pass_abs_mean": 0.024521088549101414,
+      "fail_abs_mean": 0.025094174455071606
+    },
+    "initial_pitch_rate_radps": {
+      "pass_abs_mean": 0.02502460379701883,
+      "fail_abs_mean": 0.028664441779255867
+    },
+    "initial_yaw_rate_radps": {
+      "pass_abs_mean": 0.026507332344269996,
+      "fail_abs_mean": 0.023445686455382857
+    }
+  },
+  "directional_groups": {
+    "initial_yaw_rad": {
+      "negative": {
+        "samples": 105,
+        "behavior_pass": 78,
+        "pass_rate": 0.7428571428571429,
+        "max_abs_lateral_mean_m": 0.7425178301476297,
+        "max_abs_yaw_mean_rad": 0.22630740645385924,
+        "wheel_p99_mean_radps": 11.247304662068684
+      },
+      "nonnegative": {
+        "samples": 135,
+        "behavior_pass": 119,
+        "pass_rate": 0.8814814814814815,
+        "max_abs_lateral_mean_m": 0.5184864341108887,
+        "max_abs_yaw_mean_rad": 0.22348711187088932,
+        "wheel_p99_mean_radps": 11.20209402154993
+      }
+    },
+    "initial_local_y_m": {
+      "negative": {
+        "samples": 114,
+        "behavior_pass": 91,
+        "pass_rate": 0.7982456140350878,
+        "max_abs_lateral_mean_m": 0.6483756803760403,
+        "max_abs_yaw_mean_rad": 0.24153789936711914,
+        "wheel_p99_mean_radps": 11.24458310478612
+      },
+      "nonnegative": {
+        "samples": 126,
+        "behavior_pass": 106,
+        "pass_rate": 0.8412698412698413,
+        "max_abs_lateral_mean_m": 0.5876604222825595,
+        "max_abs_yaw_mean_rad": 0.20950569247915632,
+        "wheel_p99_mean_radps": 11.201327051435198
+      }
+    },
+    "initial_yaw_rate_radps": {
+      "negative": {
+        "samples": 103,
+        "behavior_pass": 79,
+        "pass_rate": 0.7669902912621359,
+        "max_abs_lateral_mean_m": 0.6947538641471307,
+        "max_abs_yaw_mean_rad": 0.23640226500416264,
+        "wheel_p99_mean_radps": 11.117219137913972
+      },
+      "nonnegative": {
+        "samples": 137,
+        "behavior_pass": 118,
+        "pass_rate": 0.8613138686131386,
+        "max_abs_lateral_mean_m": 0.5576671004621652,
+        "max_abs_yaw_mean_rad": 0.2159387188671279,
+        "wheel_p99_mean_radps": 11.300555556359953
+      }
+    }
+  },
+  "limits": "Pearson association on 240 nominal samples is diagnostic, not causal. The evaluator records maximum absolute errors, so signed correction dynamics require trajectory logging."
+}

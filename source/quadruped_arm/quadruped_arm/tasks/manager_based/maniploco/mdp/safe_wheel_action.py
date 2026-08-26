@@ -37,6 +37,22 @@ class SafeDifferentialWheelVelocityActionCfg(JointVelocityActionCfg):
     min_height: float = 0.24
     height_gate_width: float = 0.045
     tilt_gate_gain: float = 1.5
+    # Optional residual-only command-rate shield.  The analytic command
+    # remains available; only learned wheel corrections are attenuated when
+    # the measured yaw rate overshoots the current command.
+    command_rate_gate_enabled: bool = False
+    command_rate_error_limit: float = 0.25
+    command_rate_gate_width: float = 0.08
+    # Keep the checkpoint's four wheel outputs, but optionally project the
+    # residual onto the differential-drive symmetry subspace.  This is an
+    # action-space constraint, not a physical parameter.
+    residual_projection: str = "none"
+    # Optional teacher-student wheel channel.  The teacher target is supplied
+    # by the multi-teacher wrapper in normalized action coordinates.  It is
+    # deliberately separate from the analytic feed-forward command: a zero
+    # imitation target is not a yaw teacher.
+    teacher_residual_enabled: bool = False
+    teacher_residual_limit: float = 1.0
     # Optional measured-speed brake.  Zero keeps the historical behavior;
     # positive values add a feedback brake after target slew limiting.
     actual_speed_limit: float = 0.0
@@ -45,6 +61,10 @@ class SafeDifferentialWheelVelocityActionCfg(JointVelocityActionCfg):
     def __post_init__(self):
         if self.class_type is None:
             self.class_type = SafeDifferentialWheelVelocityAction
+        if self.residual_projection not in ("none", "side_average", "yaw_only"):
+            raise ValueError(
+                "residual_projection must be 'none', 'side_average', or 'yaw_only'"
+            )
 
 
 class SafeDifferentialWheelVelocityAction(JointVelocityAction):
@@ -69,6 +89,11 @@ class SafeDifferentialWheelVelocityAction(JointVelocityAction):
         env.safe_wheel_actual_velocity = torch.zeros_like(self._processed_actions)
         env.safe_wheel_brake_target = torch.zeros_like(self._processed_actions)
         env.safe_wheel_speed_brake = torch.zeros_like(self._processed_actions)
+        env.safe_wheel_teacher_residual = torch.zeros_like(self._processed_actions)
+        env.safe_wheel_blended_residual = torch.zeros_like(self._processed_actions)
+        env.safe_wheel_residual_gate = torch.ones(
+            self._env.num_envs, device=self.device
+        )
 
     def _safety_gate(self) -> torch.Tensor:
         robot = self._asset
@@ -77,6 +102,70 @@ class SafeDifferentialWheelVelocityAction(JointVelocityAction):
         height_gate = torch.sigmoid((height - self.cfg.min_height) / self.cfg.height_gate_width)
         tilt_gate = torch.exp(-self.cfg.tilt_gate_gain * tilt.square())
         return (height_gate * tilt_gate).clamp(0.0, 1.0)
+
+    def _command_rate_gate(self, target_wz: torch.Tensor) -> torch.Tensor:
+        if not self.cfg.command_rate_gate_enabled:
+            self._env.safe_wheel_residual_gate.fill_(1.0)
+            return self._env.safe_wheel_residual_gate
+        rate_error = (
+            self._asset.data.root_ang_vel_b[:, 2] - target_wz
+        ).abs()
+        self._env.safe_wheel_residual_gate[:] = torch.sigmoid(
+            (
+                float(self.cfg.command_rate_error_limit) - rate_error
+            )
+            / max(float(self.cfg.command_rate_gate_width), 1.0e-4)
+        ).clamp(0.0, 1.0)
+        return self._env.safe_wheel_residual_gate
+
+    def _project_residual_actions(self, actions: torch.Tensor) -> torch.Tensor:
+        """Project four policy outputs into the selected wheel subspace.
+
+        ``side_average`` preserves one residual per side, so it can still
+        inject a common-mode forward/braking component.  ``yaw_only`` removes
+        that common mode and leaves one signed differential residual.  This is
+        an action-contract restriction; it does not change the wheel model.
+        """
+        if self.cfg.residual_projection == "none":
+            return actions
+
+        left = 0.5 * (actions[:, 0] + actions[:, 2])
+        right = 0.5 * (actions[:, 1] + actions[:, 3])
+        if self.cfg.residual_projection == "side_average":
+            return torch.stack((left, right, left, right), dim=-1)
+
+        differential = 0.5 * (right - left)
+        return torch.stack(
+            (-differential, differential, -differential, differential), dim=-1
+        )
+
+    def _teacher_blended_residual_actions(
+        self, policy_actions: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Blend a measured-rate teacher with the projected PPO action.
+
+        The wrapper is optional.  Outside teacher-student training the
+        teacher weight is zero, so deployment keeps the student's learned
+        action path.  The returned second tensor is only for diagnostics.
+        """
+        policy_actions = self._project_residual_actions(policy_actions)
+        teacher_host = getattr(self._env, "unwrapped", self._env)
+        teacher = getattr(teacher_host, "teacher_wheel_residual", None)
+        blend = getattr(teacher_host, "teacher_action_blend", None)
+        if not self.cfg.teacher_residual_enabled:
+            return policy_actions, torch.zeros_like(policy_actions)
+        if teacher is None or blend is None:
+            return policy_actions, torch.zeros_like(policy_actions)
+        if teacher.shape != policy_actions.shape or blend.shape[0] != policy_actions.shape[0]:
+            return policy_actions, torch.zeros_like(policy_actions)
+
+        teacher = torch.nan_to_num(teacher.to(policy_actions), nan=0.0).clamp(
+            -float(self.cfg.teacher_residual_limit),
+            float(self.cfg.teacher_residual_limit),
+        )
+        blend = torch.nan_to_num(blend.to(policy_actions), nan=0.0).clamp(0.0, 1.0)
+        blended = (1.0 - blend.unsqueeze(-1)) * policy_actions + blend.unsqueeze(-1) * teacher
+        return blended, teacher
 
     def process_actions(self, actions: torch.Tensor):
         self._raw_actions[:] = actions
@@ -122,7 +211,13 @@ class SafeDifferentialWheelVelocityAction(JointVelocityAction):
         ff = ff * self._safety_gate().unsqueeze(-1)
         ff = ff.clamp(-self.cfg.max_wheel_speed, self.cfg.max_wheel_speed)
 
-        residual = actions * self.cfg.residual_scale
+        residual_gate = self._command_rate_gate(wz)
+        residual_actions, teacher_actions = self._teacher_blended_residual_actions(actions)
+        residual = (
+            residual_actions
+            * self.cfg.residual_scale
+            * residual_gate.unsqueeze(-1)
+        )
         target = (ff + residual).clamp(-self.cfg.max_wheel_speed, self.cfg.max_wheel_speed)
         max_delta = self.cfg.max_wheel_accel * float(self._env.step_dt)
         target = torch.maximum(torch.minimum(target, self._last_target + max_delta), self._last_target - max_delta)
@@ -163,6 +258,8 @@ class SafeDifferentialWheelVelocityAction(JointVelocityAction):
         self._env.safe_wheel_actual_velocity[:] = actual_velocity.detach()
         self._env.safe_wheel_brake_target[:] = (brake_target_effective * self._wheel_signs).detach()
         self._env.safe_wheel_speed_brake[:] = speed_brake.detach()
+        self._env.safe_wheel_teacher_residual[:] = teacher_actions.detach()
+        self._env.safe_wheel_blended_residual[:] = residual_actions.detach()
 
     def reset(self, env_ids: Sequence[int] | None = None) -> None:
         super().reset(env_ids)
@@ -171,8 +268,14 @@ class SafeDifferentialWheelVelocityAction(JointVelocityAction):
             self._env.safe_wheel_actual_velocity.zero_()
             self._env.safe_wheel_brake_target.zero_()
             self._env.safe_wheel_speed_brake.zero_()
+            self._env.safe_wheel_teacher_residual.zero_()
+            self._env.safe_wheel_blended_residual.zero_()
+            self._env.safe_wheel_residual_gate.fill_(1.0)
         else:
             self._last_target[env_ids] = 0.0
             self._env.safe_wheel_actual_velocity[env_ids] = 0.0
             self._env.safe_wheel_brake_target[env_ids] = 0.0
             self._env.safe_wheel_speed_brake[env_ids] = 0.0
+            self._env.safe_wheel_teacher_residual[env_ids] = 0.0
+            self._env.safe_wheel_blended_residual[env_ids] = 0.0
+            self._env.safe_wheel_residual_gate[env_ids] = 1.0

@@ -1,0 +1,16 @@
+test=BASE_V2-final-current-contract-after-local-asset-repair
+date=2026-08-19
+timezone=Asia/Shanghai
+task=ZYB-PhysicalSafeCommandBaseV2StudentLower-v0
+checkpoint=logs/rsl_rl/maniploco/2026-08-19_04-03-28_command_base_v2_resume100/model_99.pt
+num_envs=4
+num_steps=300
+command_bank=vx{-0.25,+0.25},wz{-0.10,+0.10}
+trace_all_envs=true
+timeout_s=300
+remote_status=0
+evaluator_elapsed_s=40.832
+client_observed_wall_s=65.8
+control_csv=present
+remote_asset_hits=none
+decision=current-contract-replay-valid; proceed-to-P1.3-screening-with-P1.4-torque-caveat

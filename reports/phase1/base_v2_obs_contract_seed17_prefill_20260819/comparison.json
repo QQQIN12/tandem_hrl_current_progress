@@ -1,0 +1,135 @@
+{
+  "native_saved_action_max_error": 1.1920928955078125e-07,
+  "upper_saved_action_max_error": 1.1920928955078125e-07,
+  "raw_observation_l2": 0.657848596572876,
+  "raw_observation_max_abs": 0.38713526725769043,
+  "action_l2": 0.13823674619197845,
+  "native_projected_asymmetry": 0.03464290872216225,
+  "upper_projected_asymmetry": 0.035172924399375916,
+  "native_action": [
+    0.29297658801078796,
+    0.19808322191238403,
+    -0.012852400541305542,
+    -0.001970488578081131,
+    -0.16560129821300507,
+    0.2374662160873413,
+    1.8595829010009766,
+    -0.18295975029468536,
+    -0.6697018146514893,
+    0.9205861687660217,
+    -0.23059235513210297,
+    -0.522799551486969,
+    0.5320647954940796,
+    -0.6129063367843628,
+    -0.39659416675567627,
+    0.9785572290420532
+  ],
+  "upper_action": [
+    0.2560029923915863,
+    0.23291625082492828,
+    -0.08391337841749191,
+    0.05700194090604782,
+    -0.1413445919752121,
+    0.2646574378013611,
+    1.860999584197998,
+    -0.18586596846580505,
+    -0.6795196533203125,
+    0.9363889098167419,
+    -0.19134661555290222,
+    -0.45614635944366455,
+    0.5244983434677124,
+    -0.6199994683265686,
+    -0.411499559879303,
+    0.9807175397872925
+  ],
+  "blocks": {
+    "body_rp": {
+      "width": 2,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.13823674619197845,
+      "hybrid_projected_asymmetry": 0.035172924399375916
+    },
+    "base_ang_vel": {
+      "width": 3,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.13823674619197845,
+      "hybrid_projected_asymmetry": 0.035172924399375916
+    },
+    "joint_pos_rel": {
+      "width": 22,
+      "raw_l2": 0.004019200801849365,
+      "raw_max_abs": 0.004019200801849365,
+      "action_shift_l2": 0.008861062116920948,
+      "distance_to_native_action_l2": 0.1372774988412857,
+      "hybrid_projected_asymmetry": 0.03523201867938042
+    },
+    "joint_vel": {
+      "width": 22,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.13823674619197845,
+      "hybrid_projected_asymmetry": 0.035172924399375916
+    },
+    "last_action": {
+      "width": 16,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.13823674619197845,
+      "hybrid_projected_asymmetry": 0.035172924399375916
+    },
+    "contacts": {
+      "width": 4,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.13823674619197845,
+      "hybrid_projected_asymmetry": 0.035172924399375916
+    },
+    "locomotion_command": {
+      "width": 3,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.13823674619197845,
+      "hybrid_projected_asymmetry": 0.035172924399375916
+    },
+    "ee_goal_local": {
+      "width": 3,
+      "raw_l2": 0.44464391469955444,
+      "raw_max_abs": 0.38713526725769043,
+      "action_shift_l2": 0.10334707796573639,
+      "distance_to_native_action_l2": 0.10644198209047318,
+      "hybrid_projected_asymmetry": 0.03608504682779312
+    },
+    "ee_tool_z_local": {
+      "width": 3,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.13823674619197845,
+      "hybrid_projected_asymmetry": 0.035172924399375916
+    },
+    "privileged": {
+      "width": 18,
+      "raw_l2": 0.0,
+      "raw_max_abs": 0.0,
+      "action_shift_l2": 0.0,
+      "distance_to_native_action_l2": 0.13823674619197845,
+      "hybrid_projected_asymmetry": 0.035172924399375916
+    },
+    "history": {
+      "width": 780,
+      "raw_l2": 0.4848096966743469,
+      "raw_max_abs": 0.38713526725769043,
+      "action_shift_l2": 0.10937897115945816,
+      "distance_to_native_action_l2": 0.10753091424703598,
+      "hybrid_projected_asymmetry": 0.03298843279480934
+    }
+  }
+}

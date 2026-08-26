@@ -1,0 +1,59 @@
+{
+  "schema": "tandem.task_a.route246_symmetry_checkpoint_audit.v1",
+  "samples": 2048,
+  "results": [
+    {
+      "name": "source_symmetry5",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_5.pt",
+      "equivariance_mean_abs_action_error": 1.5822230577468872,
+      "equivariance_rms_action_error": 2.2544703483581543,
+      "equivariance_p99_abs_action_error": 7.633408546447754,
+      "equivariance_max_abs_action_error": 16.22054100036621,
+      "mean_abs_action": 1.3683408498764038,
+      "relative_mean_abs_equivariance_error": 1.1563076972961426,
+      "route_columns_frobenius": 0.008370424620807171,
+      "route_to_mean_base_column_l2_ratio": 0.004742821212857962,
+      "mean_abs_equivariance_error_ratio_vs_source": 1.0
+    },
+    {
+      "name": "mirror0",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_mirrorloss/2026-08-25_01-20-10_20260825_route246_mirrorloss0p01_rows0to9_from_symmetry5_10_env2048_seed42/model_0.pt",
+      "equivariance_mean_abs_action_error": 1.5821244716644287,
+      "equivariance_rms_action_error": 2.2544639110565186,
+      "equivariance_p99_abs_action_error": 7.632214546203613,
+      "equivariance_max_abs_action_error": 16.225669860839844,
+      "mean_abs_action": 1.36832594871521,
+      "relative_mean_abs_equivariance_error": 1.1562482118606567,
+      "route_columns_frobenius": 0.009920405223965645,
+      "route_to_mean_base_column_l2_ratio": 0.0056426869705319405,
+      "mean_abs_equivariance_error_ratio_vs_source": 0.999937691413372
+    },
+    {
+      "name": "mirror5",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_mirrorloss/2026-08-25_01-20-10_20260825_route246_mirrorloss0p01_rows0to9_from_symmetry5_10_env2048_seed42/model_5.pt",
+      "equivariance_mean_abs_action_error": 1.5810109376907349,
+      "equivariance_rms_action_error": 2.2534234523773193,
+      "equivariance_p99_abs_action_error": 7.631156921386719,
+      "equivariance_max_abs_action_error": 16.213878631591797,
+      "mean_abs_action": 1.367748498916626,
+      "relative_mean_abs_equivariance_error": 1.155922293663025,
+      "route_columns_frobenius": 0.015044276602566242,
+      "route_to_mean_base_column_l2_ratio": 0.00858351495116949,
+      "mean_abs_equivariance_error_ratio_vs_source": 0.9992339132904065
+    },
+    {
+      "name": "mirror9",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_mirrorloss/2026-08-25_01-20-10_20260825_route246_mirrorloss0p01_rows0to9_from_symmetry5_10_env2048_seed42/model_9.pt",
+      "equivariance_mean_abs_action_error": 1.58100426197052,
+      "equivariance_rms_action_error": 2.2534210681915283,
+      "equivariance_p99_abs_action_error": 7.622678756713867,
+      "equivariance_max_abs_action_error": 16.188987731933594,
+      "mean_abs_action": 1.3675241470336914,
+      "relative_mean_abs_equivariance_error": 1.1561070680618286,
+      "route_columns_frobenius": 0.01747986674308777,
+      "route_to_mean_base_column_l2_ratio": 0.010025504045188427,
+      "mean_abs_equivariance_error_ratio_vs_source": 0.9992296940874426
+    }
+  ],
+  "interpretation_limit": "Synthetic paired observations measure policy equivariance and route-column use. They do not establish closed-loop correction, safety, robustness, or Skill acceptance."
+}

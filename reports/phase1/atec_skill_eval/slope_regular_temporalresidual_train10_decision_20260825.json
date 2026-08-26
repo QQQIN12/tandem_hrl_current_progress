@@ -1,0 +1,151 @@
+{
+  "schema": "tandem.task_a.slope_regular_temporalresidual_train10_decision.v1",
+  "date": "2026-08-25",
+  "source_baseline": {
+    "checkpoint": "height-feedback-only residual model_10.pt",
+    "pass": 116,
+    "total": 132,
+    "termination_failures": 0,
+    "wheel_p99_max_radps": 10.2032
+  },
+  "fixed_screen": {
+    "model0": "12/12 safe, wheel p99 max 8.0949",
+    "model5": "12/12 safe, wheel p99 max 8.1625",
+    "model9": "12/12 safe, wheel p99 max 8.1878"
+  },
+  "perturbed_screen": {
+    "0": {
+      "checkpoint": "model_0.pt",
+      "sources": [
+        {
+          "terrain_seed": 5,
+          "reset_seed": 42,
+          "rows": 48
+        },
+        {
+          "terrain_seed": 6,
+          "reset_seed": 43,
+          "rows": 44
+        },
+        {
+          "terrain_seed": 7,
+          "reset_seed": 44,
+          "rows": 40
+        }
+      ],
+      "total": 132,
+      "pass": 112,
+      "safe_pass": 112,
+      "termination_failures": 0,
+      "wheel_p99_max_radps": 11.332780838012695,
+      "max_lateral_m": 0.7759246826171875,
+      "max_yaw_rad": 1.060378074645996,
+      "max_tilt_rad": 0.8506267666816711,
+      "failure_reasons_overlapping": {
+        "termination": 0,
+        "incomplete": 0,
+        "progress_below_1m": 0,
+        "mean_vx_below_0p08": 0,
+        "lateral_over_1m": 0,
+        "yaw_over_0p60": 3,
+        "tilt_over_0p60": 20,
+        "wheel_p99_over_12": 0
+      },
+      "failed_peak_tilt_time_s_median": 7.74,
+      "failed_peak_tilt_progress_m_median": 3.6192206144332886,
+      "failed_final_tilt_rad_median": 0.06676642596721649,
+      "accepted": false
+    },
+    "5": {
+      "checkpoint": "model_5.pt",
+      "sources": [
+        {
+          "terrain_seed": 5,
+          "reset_seed": 42,
+          "rows": 48
+        },
+        {
+          "terrain_seed": 6,
+          "reset_seed": 43,
+          "rows": 44
+        },
+        {
+          "terrain_seed": 7,
+          "reset_seed": 44,
+          "rows": 40
+        }
+      ],
+      "total": 132,
+      "pass": 112,
+      "safe_pass": 112,
+      "termination_failures": 1,
+      "wheel_p99_max_radps": 10.288561820983887,
+      "max_lateral_m": 0.7840976715087891,
+      "max_yaw_rad": 1.0242273807525635,
+      "max_tilt_rad": 0.8236812949180603,
+      "failure_reasons_overlapping": {
+        "termination": 1,
+        "incomplete": 1,
+        "progress_below_1m": 0,
+        "mean_vx_below_0p08": 0,
+        "lateral_over_1m": 0,
+        "yaw_over_0p60": 5,
+        "tilt_over_0p60": 19,
+        "wheel_p99_over_12": 0
+      },
+      "failed_peak_tilt_time_s_median": 7.59,
+      "failed_peak_tilt_progress_m_median": 3.5198460817337036,
+      "failed_final_tilt_rad_median": 0.06885743513703346,
+      "accepted": false
+    },
+    "9": {
+      "checkpoint": "model_9.pt",
+      "sources": [
+        {
+          "terrain_seed": 5,
+          "reset_seed": 42,
+          "rows": 48
+        },
+        {
+          "terrain_seed": 6,
+          "reset_seed": 43,
+          "rows": 44
+        },
+        {
+          "terrain_seed": 7,
+          "reset_seed": 44,
+          "rows": 40
+        }
+      ],
+      "total": 132,
+      "pass": 121,
+      "safe_pass": 121,
+      "termination_failures": 0,
+      "wheel_p99_max_radps": 12.66277027130127,
+      "max_lateral_m": 0.8366909027099609,
+      "max_yaw_rad": 1.0993704795837402,
+      "max_tilt_rad": 0.896037757396698,
+      "failure_reasons_overlapping": {
+        "termination": 0,
+        "incomplete": 0,
+        "progress_below_1m": 0,
+        "mean_vx_below_0p08": 0,
+        "lateral_over_1m": 0,
+        "yaw_over_0p60": 3,
+        "tilt_over_0p60": 11,
+        "wheel_p99_over_12": 1
+      },
+      "failed_peak_tilt_time_s_median": 7.78,
+      "failed_peak_tilt_progress_m_median": 3.5377256870269775,
+      "failed_final_tilt_rad_median": 0.059513963758945465,
+      "accepted": false
+    }
+  },
+  "accepted_checkpoint": null,
+  "decision": "reject all checkpoints for Skill acceptance and do not extend this temporal-residual branch",
+  "reason": "model9 improved behavior from 116 to 121 with zero terminations but retained 11 failures and one wheel-p99 row above 12 rad/s; model0/model5 regressed",
+  "best_acquisition_checkpoint": "model_9.pt",
+  "asset_or_physics_changed": false,
+  "terrain_label_or_scripted_fsm": false,
+  "skill_accepted": false
+}

@@ -1,0 +1,21 @@
+{
+  "status": 0,
+  "method": "exact_actor_and_actor_observation_normalizer_transfer",
+  "teacher": "logs/rsl_rl/tandem_atec_wheel_teacher_skill/2026-08-19_13-49-20_wheel_teacher_fixed_contract_50/model_49.pt",
+  "template": "logs/rsl_rl/tandem_atec_wheel_leg_skill/2026-08-19_14-01-30_wheel_teacher_to_16d_protected_8/model_0.pt",
+  "output": "logs/rsl_rl/tandem_atec_wheel_leg_skill/exact_wheel_teacher_to_16d/model_exact.pt",
+  "copied": [
+    "actor.0.weight:exact",
+    "actor.0.bias:exact",
+    "actor.2.weight:exact",
+    "actor.2.bias:exact",
+    "actor.4.weight:wheel-rows-12-16",
+    "actor.4.bias:wheel-bias-12-16",
+    "actor_obs_normalizer._mean:exact",
+    "actor_obs_normalizer._var:exact",
+    "actor_obs_normalizer._std:exact",
+    "actor_obs_normalizer.count:exact"
+  ],
+  "leg_output_rows_nonzero": 0,
+  "wheel_output_rows_equal_teacher": true
+}

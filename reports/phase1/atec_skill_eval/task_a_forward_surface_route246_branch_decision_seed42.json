@@ -1,0 +1,70 @@
+{
+  "schema": "tandem.task_a.forward_surface_route246_branch_decision.v1",
+  "scope": {
+    "seed": 42,
+    "terrain_rows": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+    "columns_per_row": 20,
+    "steps": 600,
+    "command_vx_mps": 0.4,
+    "domain_randomization": false,
+    "training_iterations": 15,
+    "training_envs": 2048
+  },
+  "contract_regression": {
+    "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_forward_surface_route246_adapter_regression_decision_seed42.json",
+    "actor_observation_dim": 246,
+    "critic_observation_dim": 243,
+    "action_dim": 16,
+    "control_hz": 50,
+    "source_and_adapter_csv_differing_lines": 0,
+    "passed": true
+  },
+  "fixed_seed_gate": {
+    "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/task_a_forward_surface_route246_full15_comparison_decision_seed42.json",
+    "required_forward_surface_rows": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 14],
+    "wheel_p99_limit_radps": 12.0,
+    "source_cross14_behavior_rows": 7,
+    "source_cross14_behavior_and_wheel_rows": 5,
+    "candidates": [
+      {"name": "route246_model0", "behavior_rows": 5, "behavior_and_wheel_rows": 3},
+      {"name": "route246_model5", "behavior_rows": 7, "behavior_and_wheel_rows": 5},
+      {"name": "route246_model10", "behavior_rows": 8, "behavior_and_wheel_rows": 6},
+      {"name": "route246_model14", "behavior_rows": 5, "behavior_and_wheel_rows": 3}
+    ],
+    "eligible_candidates": []
+  },
+  "best_checkpoint_diagnostics": {
+    "name": "route246_model10",
+    "flat_behavior_rows": "1/3",
+    "rough_behavior_rows": "3/4",
+    "regular_slope_behavior_rows": "2/2",
+    "inverted_slope_behavior_rows": "2/2",
+    "inverted_slope_max_wheel_p99_radps": 15.05642318725586,
+    "flat_max_lateral_m": 1.4671852588653564,
+    "route_to_mean_base_column_l2_ratio": 0.006825221121629293,
+    "synthetic_route_perturbation_mean_abs_action_delta": 0.0009486652561463416
+  },
+  "actor_column_audit": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_forward_surface_route246_actor_column_audit.json",
+  "facts": [
+    "The three route channels were exactly inert before training and acquired nonzero weights during PPO.",
+    "Their synthetic action influence remained very small through model10 and model14.",
+    "Increasing route-channel weight norm through model14 did not improve the registered gate; model14 regressed to 5/11 behavior rows.",
+    "The corridor training reward worsened late in training, so additional identical iterations are not evidence-backed.",
+    "The previously evaluated route-command adapter branch is separately rejected and must not be repeated."
+  ],
+  "decision": {
+    "accepted_into_skill_library": false,
+    "next_training_source": null,
+    "retain_for_contract_regression_only": [
+      "unified_forward_surface_route246_from_cross14.pt"
+    ],
+    "do_not_repeat": [
+      "the same 15-iteration route246 corridor-plus-absolute-heading continuation",
+      "additional identical iterations from route246 model10 or model14",
+      "the rejected continuous or post-lift route-command adapter branches"
+    ],
+    "park_forward_surface_route246_branch": true
+  },
+  "next_evidence_step": "Evaluate the existing 243D learned Forward-to-Hold transition once; do not treat static Hold evidence as braking acceptance. Revisit route246 only with a materially different immediate learned correction objective and a pre-registered wheel-safety gate.",
+  "interpretation_limit": "This rejects one bounded route246 training design. It neither proves route-state observations useless nor accepts any lower Skill, upper policy, continuous route, or Task A."
+}

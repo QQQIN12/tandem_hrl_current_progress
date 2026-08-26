@@ -1,0 +1,18 @@
+{
+  "schema": "tandem.task_a.slope_regular_peak_trace_protocol.v1",
+  "status": "predeclared_before_trace_rerun",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42/model_10.pt",
+  "reason": "Model10 has zero termination failures and full wheel-p99 margin but 16 of 132 perturbed behavior failures.",
+  "unchanged_rollouts": [[5, 42], [6, 43], [7, 44]],
+  "new_read_only_fields": [
+    "first_tilt_over_0p60_step",
+    "peak_tilt_step",
+    "peak_tilt_progress_m",
+    "first_yaw_over_0p60_step",
+    "peak_yaw_step",
+    "peak_yaw_progress_m",
+    "max_root_ang_vel_xy_radps",
+    "final_tilt_rad"
+  ],
+  "decision_use": "Select a materially different learned temporal or peak-risk objective; trace rerun cannot promote a checkpoint or change any gate."
+}

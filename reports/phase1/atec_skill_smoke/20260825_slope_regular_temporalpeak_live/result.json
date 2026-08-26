@@ -1,0 +1,41 @@
+{
+  "schema": "tandem.task_a.slope_regular_temporalpeak_live_contract.v1",
+  "passed": true,
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243TemporalPeakSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalresidual/2026-08-25_06-09-38_20260825_slope_regular_temporalresidual_from_heightresidual10_10_env2048_seed42_retry1/model_9.pt",
+  "source_state_max_error": 0.0,
+  "policy_shape": [
+    64,
+    243
+  ],
+  "critic_shape": [
+    64,
+    243
+  ],
+  "is_recurrent": true,
+  "base_and_noise_frozen": true,
+  "temporal_actor_and_critic_trainable": true,
+  "step_dense_tilt_term_removed": true,
+  "peak_increment": {
+    "weight": -500.0,
+    "params": {
+      "threshold_rad": 0.5,
+      "maximum_rad": 1.0
+    }
+  },
+  "yaw_excess": {
+    "weight": -5.0,
+    "params": {
+      "threshold_rad": 0.35,
+      "maximum_rad": 1.0,
+      "cross_track_gain": 0.08,
+      "max_target_yaw": 0.3
+    }
+  },
+  "residual_scale": 0.25,
+  "asset_or_physics_changed": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "accepted": false,
+  "interpretation_limit": "Continuation and reward contract only; no behavior claim."
+}

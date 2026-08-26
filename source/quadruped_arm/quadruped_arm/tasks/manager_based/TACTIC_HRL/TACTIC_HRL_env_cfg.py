@@ -26,6 +26,9 @@ from quadruped_arm.tasks.manager_based.maniploco.maniploco_env_cfg import (
     RewardsCfg,
     TerminationsCfg,
 )
+from quadruped_arm.tasks.manager_based.maniploco.mdp.safe_wheel_action import (
+    SafeDifferentialWheelVelocityActionCfg,
+)
 from quadruped_arm.tasks.manager_based.maniploco.mdp.observations import (
     VbcPolicyObsTerm,
 )
@@ -630,6 +633,62 @@ class TACTICActionsCfg(ActionsCfg):
 
 
 @configclass
+class TACTICCommandTeacherActionsCfg(TACTICActionsCfg):
+    """Keep the four-wheel command teacher in the TACTIC action path.
+
+    The former TACTIC path replaced the safe command-conditioned wheel
+    executor with a direct ``JointVelocityActionCfg``.  That made the upper
+    policy responsible for discovering differential-drive geometry and
+    removed the bounded command-to-wheel target used by the lower-body
+    baseline.  This variant restores that contract without changing the USD
+    or actuator parameters; PPO emits only a bounded residual around the
+    command teacher.
+    """
+
+    wheel_vel = SafeDifferentialWheelVelocityActionCfg(
+        asset_name="robot",
+        joint_names=[
+            "FL_foot_wheel_joint",
+            "FR_foot_wheel_joint",
+            "RL_foot_wheel_joint",
+            "RR_foot_wheel_joint",
+        ],
+        scale=1.0,
+        use_default_offset=False,
+        preserve_order=True,
+        command_name="locomotion",
+        wheel_radius=0.11,
+        track_width=0.4693,
+        wheel_dir_signs=(1.0, 1.0, 1.0, 1.0),
+        max_ref_vx=0.90,
+        max_ref_wz=1.25,
+        max_wheel_speed=5.0,
+        max_wheel_accel=10.0,
+        residual_scale=0.10,
+        vx_feedback_gain=0.35,
+        wz_feedback_gain=0.20,
+    )
+
+
+@configclass
+class TACTICWheelLockedActionsCfg(TACTICActionsCfg):
+    """Opt-in wheel-lock diagnostic with the original action dimensions."""
+
+    wheel_vel = mdp.TACTICLockedWheelVelocityActionCfg(
+        asset_name="robot",
+        joint_names=[
+            "FL_foot_wheel_joint",
+            "FR_foot_wheel_joint",
+            "RL_foot_wheel_joint",
+            "RR_foot_wheel_joint",
+        ],
+        scale=0.1,
+        use_default_offset=False,
+        preserve_order=True,
+    )
+
+
+@configclass
 class TACTICObservationsCfg:
     @configclass
     class PolicyCfg(ObsGroup):
@@ -855,6 +914,35 @@ class TACTICEnvCfg(ManipLocoEnvCfg):
         factor = 1.0 / (100.0 * self.sim.dt * self.decimation)
         for name, scale in TACTIC_REWARD_SCALES.items():
             getattr(self.rewards, name).weight = float(scale) * factor
+
+
+@configclass
+class TACTICCommandTeacherEnvCfg(TACTICEnvCfg):
+    """Four-wheel TACTIC bridge with a frozen command-to-wheel teacher.
+
+    This is an explicit migration environment.  It is kept separate from
+    ``TACTICEnvCfg`` until the command path passes the same yaw/velocity
+    acceptance tests as the lower-body branch.
+    """
+
+    actions: TACTICCommandTeacherActionsCfg = TACTICCommandTeacherActionsCfg()
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.mobility_mode = "wheeled"
+
+
+@configclass
+class TACTICWheelLockedEnvCfg(TACTICEnvCfg):
+    """Wheel-lock diagnostic; wheel contacts are intentionally unchanged."""
+
+    actions: TACTICWheelLockedActionsCfg = TACTICWheelLockedActionsCfg()
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.mobility_mode = "wheel_locked"
+        self.rewards.wheel_forward_use.weight = 0.0
+        self.rewards.wheel_turn_support.weight = 0.0
 
 
 @configclass

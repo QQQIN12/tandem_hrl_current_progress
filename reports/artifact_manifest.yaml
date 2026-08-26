@@ -1,0 +1,153 @@
+phase: 1
+date: 2026-08-19
+decision: ESCALATE
+integration_candidate: BASE_V2_model_99
+hash_verification: not_run
+artifacts:
+  - path: reports/PHASE_1_PLAN.md
+    kind: plan
+    status: complete
+  - path: reports/PHASE_1_DECISION.md
+    kind: decision
+    status: complete
+  - path: reports/experiment_registry.csv
+    kind: registry
+    status: complete
+  - path: reports/aggregate.csv
+    kind: aggregate
+    status: complete
+  - path: reports/per_env.csv
+    kind: per_env
+    status: complete
+  - path: reports/failure_taxonomy.csv
+    kind: failure_taxonomy
+    status: complete
+  - path: reports/commands_run.sh
+    kind: commands
+    status: complete
+  - path: reports/storage_ledger.csv
+    kind: storage_ledger
+    status: complete
+  - path: source/quadruped_arm/quadruped_arm/tasks/manager_based/TANDEM_HRL/controllers/frozen_base_adapter.py
+    kind: source
+    status: deployed_and_compiled
+  - path: source/quadruped_arm/quadruped_arm/tasks/manager_based/TANDEM_HRL/mdp/actions.py
+    kind: source
+    status: deployed_and_compiled
+  - path: scripts/phase1_tandem_frozen_base_contract_smoke.py
+    kind: smoke_test
+    status: seed_42_pass
+  - path: reports/phase1/P13_SCREENING.md
+    kind: lower_screening_report
+    status: complete_with_negative_60_caveat
+  - path: reports/phase1/KIT_STARTUP_DIAGNOSTIC.md
+    kind: runtime_diagnostic
+    status: resolved_for_local_asset_headless_runs
+  - path: reports/phase1/TANDEM_HRL_COMMAND_REGRESSION.md
+    kind: upper_integration_regression
+    status: production_candidate_with_speed_caveat
+  - path: reports/phase1/tandem_hrl_regression/production_contract_smoke.log
+    kind: raw_log
+    status: seed_42_pass
+  - path: reports/phase1/tandem_hrl_regression/production_command_regression.log
+    kind: raw_log
+    status: seed_42_pass_with_speed_caveat
+  - path: scripts/phase1_tandem_navigation_config_smoke.py
+    kind: runtime_smoke
+    status: seed_42_pass
+  - path: reports/phase1/tandem_hrl_regression/navigation_config_smoke.log
+    kind: raw_log
+    status: seed_42_pass
+  - path: scripts/phase1_tandem_task_registration_smoke.py
+    kind: registry_smoke
+    status: four_task_seed_42_pass
+  - path: scripts/phase1_tandem_skill_policy_regression.py
+    kind: student_only_policy_regression
+    status: deployed_and_compiled
+  - path: reports/phase1/TANDEM_HRL_PPO_GATE.md
+    kind: ppo_gate_report
+    status: raw_model_rejected_frozen_support_accepted_with_speed_caveat
+  - path: reports/phase1/tandem_hrl_regression/policy_gate/ppo_gate_train.log
+    kind: raw_log
+    status: bounded_training_completed
+  - path: reports/phase1/tandem_hrl_regression/policy_gate/model7_raw_stand.log
+    kind: raw_log
+    status: student_only_rejected
+  - path: reports/phase1/tandem_hrl_regression/policy_gate/model7_zero_leg_stand.log
+    kind: raw_log
+    status: causal_ab_pass
+  - path: reports/phase1/tandem_hrl_regression/policy_gate/skill_model7_frozen_forward
+    kind: per_env_and_trace_directory
+    status: independent_scenario_pass_with_speed_caveat
+  - path: reports/phase1/tandem_hrl_regression/policy_gate/skill_model7_frozen_turn_plus
+    kind: per_env_and_trace_directory
+    status: independent_scenario_pass_with_speed_caveat
+  - path: reports/phase1/tandem_hrl_regression/policy_gate/skill_model7_frozen_turn_minus
+    kind: per_env_and_trace_directory
+    status: independent_scenario_pass_with_speed_caveat
+  - path: reports/phase1/tandem_hrl_regression/policy_gate/skill_model7_frozen_stop_release
+    kind: per_env_and_trace_directory
+    status: independent_scenario_pass_with_speed_caveat
+  - path: source/quadruped_arm/quadruped_arm/tasks/manager_based/TANDEM_HRL/mdp/command_actions.py
+    kind: source
+    status: upper_two_dimensional_command_term
+  - path: source/quadruped_arm/quadruped_arm/tasks/manager_based/TANDEM_HRL/mdp/actions.py
+    kind: source
+    status: zero_dimensional_frozen_lower_executor_support
+  - path: source/quadruped_arm/quadruped_arm/tasks/manager_based/TANDEM_HRL/controllers/payload_wbc.py
+    kind: source
+    status: explicit_action_term_name_and_internal_lower_width
+  - path: reports/phase1/TANDEM_HRL_UPPER_COMMAND_PPO.md
+    kind: decision_report
+    status: upper_interface_pass_navigation_pending
+  - path: reports/phase1/tandem_hrl_regression/upper_command_contract
+    kind: per_env_and_trace_directory
+    status: deterministic_upper_command_pass_with_speed_caveat
+  - path: reports/phase1/tandem_hrl_regression/policy_gate/upper_command_gate_8
+    kind: checkpoint_logs_and_student_trace_directory
+    status: structural_student_pass_navigation_pending
+  - path: scripts/phase1_tandem_upper_command_contract_smoke.py
+    kind: test_script
+    status: upper_command_contract_smoke
+  - path: scripts/phase1_tandem_upper_policy_regression.py
+    kind: test_script
+    status: upper_student_only_regression
+  - path: source/quadruped_arm/quadruped_arm/tasks/manager_based/TANDEM_HRL/mdp/rewards.py
+    kind: source
+    status: upper_reward_only_teacher_target_not_promoted
+  - path: source/quadruped_arm/quadruped_arm/tasks/manager_based/TANDEM_HRL/navigation_skill_env_cfg.py
+    kind: source
+    status: six_task_teacher_registration
+  - path: reports/phase1/tandem_hrl_regression/policy_gate/upper_teacher_gate_8
+    kind: checkpoint_logs_and_student_trace_directory
+    status: teacher_reward_student_safety_pass_performance_pending
+  - path: reports/phase1/tandem_hrl_regression/upper_teacher_contract_smoke_retry
+    kind: runtime_contract_directory
+    status: bounded_retry_pass_after_intermittent_kit_stall
+  - path: reports/phase1/tandem_hrl_regression/upper_teacher_contract_smoke
+    kind: raw_runtime_attempt_directory
+    status: two_pre_completion_kit_stalls_recorded
+  - path: reports/phase1/tandem_hrl_regression/task_registration_teacher
+    kind: raw_log_directory
+    status: six_task_registration_pass
+  - path: scripts/phase1_tandem_upper_teacher_rollout.py
+    kind: test_script
+    status: direct_analytic_teacher_diagnostic
+  - path: reports/phase1/tandem_hrl_regression/upper_teacher_rollout
+    kind: per_env_and_trace_directory
+    status: direct_teacher_command_pass_nonuniform_goal_progress
+  - path: reports/phase1/TANDEM_HRL_UPPER_TEACHER_AB.md
+    kind: decision_report
+    status: teacher_target_not_promoted_next_distillation_gate
+  - path: source/quadruped_arm/quadruped_arm/tasks/manager_based/TANDEM_HRL/mdp/observations.py
+    kind: source
+    status: actor_58_critic_60_teacher_target_split
+  - path: source/quadruped_arm/quadruped_arm/tasks/manager_based/TANDEM_HRL/agents/rsl_rl_ppo_cfg.py
+    kind: source
+    status: asymmetric_critic_runner
+  - path: reports/phase1/tandem_hrl_regression/upper_privileged_critic_contract
+    kind: runtime_contract_directory
+    status: action_and_observation_wiring_pass
+  - path: reports/phase1/tandem_hrl_regression/policy_gate/upper_privileged_critic_gate_8
+    kind: checkpoint_logs_and_student_trace_directory
+    status: actor_critic_no_leak_pass_performance_not_promoted

@@ -1,0 +1,113 @@
+{
+  "schema": "tandem.task_a.wheel_action_diagnostic.v1",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_anchored_command/2026-08-25_02-38-56_20260825_canonical_anchored_command_rows0to9_from_symmetry5_10_env2048_seed42/model_0.pt",
+  "scope": {
+    "seed": 42,
+    "levels": [
+      3,
+      7,
+      9
+    ],
+    "envs_per_level": 20,
+    "steps": 600,
+    "command_vx_mps": 0.4,
+    "command_wz_radps": 0.0
+  },
+  "pid": 1567990,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/20260825_canonical_anchored_model0_levels3_7_9_wheel_action_diagnostic_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/20260825_canonical_anchored_model0_levels3_7_9_wheel_action_diagnostic_seed42.exit",
+  "exit_code": 0,
+  "csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_canonical_anchored_model0_levels3_7_9_wheel_action_diagnostic_seed42.csv",
+  "summary": {
+    "checkpoint": "model_0.pt",
+    "seed": 42,
+    "command_wz_radps": 0.0,
+    "observed_initial_command_wz_min_radps": 0.0,
+    "observed_initial_command_wz_max_radps": 0.0,
+    "command_contract_max_error": 0.0,
+    "steps": 600,
+    "levels": [
+      3,
+      7,
+      9
+    ],
+    "keep_reset_perturbations": false,
+    "fixed_yaw": null,
+    "fixed_lateral": null,
+    "pass": 60,
+    "total": 60,
+    "failures": 0,
+    "max_lateral_m": 0.6313846111297607,
+    "max_yaw_rad": 0.3309667110443115,
+    "max_tilt_rad": 0.5599853992462158,
+    "wheel_p99_max_radps": 15.399049758911133,
+    "wheel_peak_radps": 31.101696014404297,
+    "wheel_raw_action_p99_max": 3.117002248764038,
+    "wheel_raw_action_peak_max": 3.664013385772705,
+    "wheel_processed_command_p99_max_radps": 15.58501148223877,
+    "wheel_processed_command_peak_max_radps": 18.320066452026367,
+    "wheel_applied_torque_p99_max_nm": 20.0,
+    "wheel_applied_torque_peak_max_nm": 20.0,
+    "per_level": {
+      "3": {
+        "family": "rough",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 4.565971374511719
+      },
+      "7": {
+        "family": "slope_inverted",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.1745262145996094
+      },
+      "9": {
+        "family": "slope_inverted",
+        "pass": 20,
+        "total": 20,
+        "failures": 0,
+        "unique_initial_signatures": 1,
+        "progress_median_m": 3.2631874084472656
+      }
+    },
+    "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_canonical_anchored_model0_levels3_7_9_wheel_action_diagnostic_seed42.csv"
+  },
+  "per_level_maxima": {
+    "3": {
+      "wheel_p99_radps": 11.887246131896973,
+      "wheel_peak_radps": 19.984418869018555,
+      "wheel_raw_action_p99": 1.7680466175079346,
+      "wheel_raw_action_peak": 2.1117782592773438,
+      "wheel_processed_command_p99_radps": 8.840232849121094,
+      "wheel_processed_command_peak_radps": 10.558891296386719,
+      "wheel_applied_torque_p99_nm": 13.287942886352539,
+      "wheel_applied_torque_peak_nm": 20.0
+    },
+    "7": {
+      "wheel_p99_radps": 15.399049758911133,
+      "wheel_peak_radps": 31.101696014404297,
+      "wheel_raw_action_p99": 3.117002248764038,
+      "wheel_raw_action_peak": 3.664013385772705,
+      "wheel_processed_command_p99_radps": 15.58501148223877,
+      "wheel_processed_command_peak_radps": 18.320066452026367,
+      "wheel_applied_torque_p99_nm": 20.0,
+      "wheel_applied_torque_peak_nm": 20.0
+    },
+    "9": {
+      "wheel_p99_radps": 15.204289436340332,
+      "wheel_peak_radps": 30.1048641204834,
+      "wheel_raw_action_p99": 3.069671869277954,
+      "wheel_raw_action_peak": 3.642531156539917,
+      "wheel_processed_command_p99_radps": 15.348360061645508,
+      "wheel_processed_command_peak_radps": 18.212656021118164,
+      "wheel_applied_torque_p99_nm": 20.0,
+      "wheel_applied_torque_peak_nm": 20.0
+    }
+  },
+  "passed_execution": true,
+  "interpretation_limit": "Mechanism diagnostic only; it does not qualify a checkpoint or Skill."
+}

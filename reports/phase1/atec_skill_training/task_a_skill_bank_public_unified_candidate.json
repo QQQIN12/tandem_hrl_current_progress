@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "policy_contract": "logic_tars_b2w_piper_signed_53d16d_frfl_rrrl_damping1_calibrated_turns_v5",
+  "qualification_status": "passed",
+  "qualification_scope": "simulation_ab_candidate_not_production",
+  "production_qualified": false,
+  "gate_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/task_a_skill_bank_bootstrap_gate.json",
+  "roles": {
+    "hold": "/root/gpufree-data/tandem_hrl_workspace/external_references/Logic-TARS-ATEC2026/outputs/rsl_rl/unitree_b2w_task_a_traversal/2026-08-21_06-21-27_exact_task_a_from_rough200_1200_env2048/model_1399.pt",
+    "rough_forward": "/root/gpufree-data/tandem_hrl_workspace/external_references/Logic-TARS-ATEC2026/outputs/rsl_rl/unitree_b2w_task_a_traversal/2026-08-21_06-21-27_exact_task_a_from_rough200_1200_env2048/model_1399.pt",
+    "slope_traversal": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_slope_bidirectional/2026-08-22_04-22-06_upright3_from_exact299_100_env2048/model_99.pt",
+    "align_left": "/root/gpufree-data/tandem_hrl_workspace/external_references/Logic-TARS-ATEC2026/outputs/rsl_rl/unitree_b2w_task_a_traversal/2026-08-21_06-21-27_exact_task_a_from_rough200_1200_env2048/model_1399.pt",
+    "align_right": "/root/gpufree-data/tandem_hrl_workspace/external_references/Logic-TARS-ATEC2026/outputs/rsl_rl/unitree_b2w_task_a_traversal/2026-08-21_06-21-27_exact_task_a_from_rough200_1200_env2048/model_1399.pt",
+    "stairs_traversal": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_stairs_bidirectional/2026-08-22_05-04-47_bidirectional_taska_from_up299_300_env2048/model_299.pt"
+  },
+  "command_adapters": {
+    "forward": {
+      "enabled": true,
+      "vx": 0.4,
+      "vy": 0.0,
+      "wz": 0.0,
+      "min_vx": 0.25
+    },
+    "left_turn": {
+      "enabled": true,
+      "vx": 0.0,
+      "vy": 0.0,
+      "wz": 0.25,
+      "min_abs_wz": 0.1,
+      "yaw_kp": 1.0,
+      "wz_abs_max": 0.32,
+      "option_steps": 50,
+      "raw_wheel_action_clip": 1.7,
+      "max_wheel_target_radps": 8.5
+    },
+    "right_turn": {
+      "enabled": true,
+      "vx": 0.0,
+      "vy": 0.0,
+      "wz": -0.25,
+      "min_abs_wz": 0.1,
+      "yaw_kp": 1.0,
+      "wz_abs_max": 0.32,
+      "option_steps": 50,
+      "raw_wheel_action_clip": 1.7,
+      "max_wheel_target_radps": 8.5
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "tandem.task_a.unified_slope_regular_robustness_decision.v1",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope243/2026-08-25_zeroupdate_migration_from_legacy99/model_migrated0.pt",
+  "learned_updates_after_migration": 0,
+  "scope": "slope_regular_only",
+  "predeclared_gate_passed": false,
+  "aggregate": {
+    "geometry_seeds": [5, 6, 7],
+    "reset_seeds": [42, 43, 44],
+    "independent_geometry_columns": 33,
+    "unique_perturbed_resets_per_column": 4,
+    "total_rollouts": 132,
+    "behavior_pass": 109,
+    "behavior_pass_rate": 0.8257575757575758,
+    "termination_failures": 0,
+    "wheel_p99_le_12_radps": 132,
+    "wheel_p99_max_radps": 11.456679344177246
+  },
+  "per_seed": [
+    {"terrain_seed": 5, "reset_seed": 42, "pass": 43, "total": 48, "wheel_p99_max_radps": 10.53314208984375},
+    {"terrain_seed": 6, "reset_seed": 43, "pass": 31, "total": 44, "wheel_p99_max_radps": 11.456679344177246},
+    {"terrain_seed": 7, "reset_seed": 44, "pass": 35, "total": 40, "wheel_p99_max_radps": 10.01470947265625}
+  ],
+  "failure_localization": {
+    "behavior_failures": 23,
+    "tilt_over_0p60_rad": 23,
+    "yaw_over_0p60_rad": 5,
+    "progress_under_1m": 0,
+    "mean_vx_under_0p08_mps": 0,
+    "lateral_over_1m": 0,
+    "wheel_p99_over_12_radps": 0,
+    "max_observed_tilt_rad": 0.8574157953262329,
+    "max_observed_yaw_rad": 1.080669641494751,
+    "interpretation": "The migrated actor retains traversal and wheel safety on regular slopes, but bounded reset perturbations expose systematic peak-tilt recovery failures with a smaller yaw-recovery subset."
+  },
+  "decision": {
+    "accept_into_frozen_skill_library": false,
+    "repeat_same_evaluation": false,
+    "start_generic_wheel_reward_branch": false,
+    "next": "register a regular-slope-only 243D PPO recovery branch initialized exactly from legacy model99, preserving the fixed-seed traversal and wheel gates while training perturbation tilt/yaw recovery and allowing the previously zeroed height-feedback columns to learn"
+  }
+}

@@ -3,6 +3,8 @@
 from .tactic_actions import (
     TACTICHierarchyAction,
     TACTICHierarchyActionCfg,
+    TACTICLockedWheelVelocityAction,
+    TACTICLockedWheelVelocityActionCfg,
     TACTICSymmetricGripperAction,
     TACTICSymmetricGripperActionCfg,
 )
@@ -17,6 +19,8 @@ from .tactic_command import (
 __all__ = [
     "TACTICHierarchyAction",
     "TACTICHierarchyActionCfg",
+    "TACTICLockedWheelVelocityAction",
+    "TACTICLockedWheelVelocityActionCfg",
     "TACTICSymmetricGripperAction",
     "TACTICSymmetricGripperActionCfg",
     "TANDEMArmIkAction",

@@ -9,9 +9,10 @@ bank only supplies a privileged imitation target and a safety gate:
   default leg posture when tilt or height margin deteriorates.
 
 The wheel action term remains the command-conditioned differential-drive
-teacher.  Its four policy outputs are residuals, so the raw wheel target for
-imitation is zero; this prevents PPO exploration from fighting the bounded
-wheel feed-forward controller.
+teacher.  Unlike the earlier zero-target implementation, this module also
+publishes a bounded signed differential correction from the privileged body
+yaw-rate error.  The correction is a teacher target, not a physical gain
+sweep; the action executor can blend it out after student training.
 """
 
 from __future__ import annotations
@@ -88,12 +89,19 @@ class MultiTeacherVecEnv:
         teacher_blend_start: float = 0.85,
         teacher_blend_end: float = 0.20,
         teacher_blend_steps: int = 100_000,
+        teacher_wheel_rate_error_limit: float = 0.25,
     ):
         self.env = env
         self.teacher_sigma = float(teacher_sigma)
         self.teacher_blend_start = float(teacher_blend_start)
         self.teacher_blend_end = float(teacher_blend_end)
         self.teacher_blend_steps = max(int(teacher_blend_steps), 1)
+        # This is the normalized teacher error boundary shared with the
+        # existing command-rate action shield.  It is an action/credit
+        # contract, not a USD or actuator parameter.
+        self.teacher_wheel_rate_error_limit = max(
+            float(teacher_wheel_rate_error_limit), 1.0e-4
+        )
         self._total_steps = 0
         self._last_obs: torch.Tensor | None = None
         self._last_command: torch.Tensor | None = None
@@ -122,6 +130,9 @@ class MultiTeacherVecEnv:
         )
         self.base_env.teacher_action_blend = torch.zeros(
             self.num_envs, device=self.device
+        )
+        self.base_env.teacher_wheel_residual = torch.zeros(
+            self.num_envs, 4, device=self.device
         )
 
     @property
@@ -173,13 +184,30 @@ class MultiTeacherVecEnv:
         self._last_command = command.detach().clone()
         transient = torch.sigmoid((transient - 0.03) / 0.02)
 
-        # The raw wheel outputs are residuals around the safe wheel teacher.
-        # Keep all candidates at zero in those four dimensions.
+        # Privileged wheel teacher: use the observed body yaw-rate error to
+        # request only a signed left/right differential.  Positive error
+        # means the right side must be driven faster and the left side slower
+        # under the current wheel convention.  Stability gates the correction
+        # so a deteriorating support state falls back to the nominal command.
+        yaw_rate_error = command[:, 2] - robot.data.root_ang_vel_b[:, 2]
+        teacher_signal = (
+            yaw_rate_error / self.teacher_wheel_rate_error_limit
+        ).clamp(-1.0, 1.0) * stability
+        wheel_teacher = torch.stack(
+            (-teacher_signal, teacher_signal, -teacher_signal, teacher_signal),
+            dim=-1,
+        ).to(dtype=obs.dtype)
+        self.base_env.teacher_wheel_residual = wheel_teacher.detach()
+
+        # The wheel outputs are residuals around the safe wheel teacher.  All
+        # three leg candidates share the same signed wheel correction so the
+        # ensemble reward does not silently revert to a zero wheel target.
         zyb = zyb.clone()
-        zyb[:, 12:16] = 0.0
+        zyb[:, 12:16] = wheel_teacher
         conservative = zyb.clone()
         conservative[:, :12] *= 0.50
         neutral = torch.zeros_like(zyb)
+        neutral[:, 12:16] = wheel_teacher
         candidates = torch.stack((zyb, conservative, neutral), dim=1)
 
         # Stable cruising prefers the learned support teacher.  During a

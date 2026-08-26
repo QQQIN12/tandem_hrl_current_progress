@@ -1,0 +1,23 @@
+{
+  "name": "postlift_stability_checkpoint_gates_seed42",
+  "started_at": "2026-08-24T17:55:41.685458+08:00",
+  "pid": 1295365,
+  "seed": 42,
+  "steps": 500,
+  "envs_per_level": 20,
+  "checkpoint_indices": [
+    0,
+    5,
+    10,
+    15,
+    19
+  ],
+  "gates": {
+    "fixed4": 4,
+    "dense13": 13
+  },
+  "sequential_gpu_execution": true,
+  "pid_path": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/postlift_stability_checkpoint_gates_seed42.pid",
+  "log_path": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/postlift_stability_checkpoint_gates_seed42.log",
+  "exit_path": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/postlift_stability_checkpoint_gates_seed42.exit"
+}

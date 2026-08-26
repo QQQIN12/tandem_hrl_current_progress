@@ -1,0 +1,132 @@
+[
+  {
+    "trace": "reports/phase1/base_v2_native_seed17_20260819/turn_plus_trace.csv",
+    "envs": [
+      {
+        "env_id": 0,
+        "steps": 180,
+        "integrated_heading_rad": 0.288821436620007,
+        "mean_wz_rad_s": 0.048136906103334494,
+        "yaw_direction_fraction": 0.8611111111111112,
+        "integrated_forward_proxy_m": 1.0192381129910548,
+        "max_tilt_rad": 0.08823411166667938,
+        "max_abs_wheel_speed_rad_s": 4.035542964935303,
+        "p99_abs_wheel_speed_rad_s": 3.123628389835358,
+        "over_3p1_fraction": 0.022222222222222223,
+        "longest_over_3p1_steps": 2,
+        "sustained_overspeed": false,
+        "failure_any": false
+      },
+      {
+        "env_id": 1,
+        "steps": 180,
+        "integrated_heading_rad": 0.27277985321707093,
+        "mean_wz_rad_s": 0.04546330886951182,
+        "yaw_direction_fraction": 0.8555555555555555,
+        "integrated_forward_proxy_m": 1.0066414292591312,
+        "max_tilt_rad": 0.08328749239444733,
+        "max_abs_wheel_speed_rad_s": 4.521389961242676,
+        "p99_abs_wheel_speed_rad_s": 2.978332142829896,
+        "over_3p1_fraction": 0.005555555555555556,
+        "longest_over_3p1_steps": 1,
+        "sustained_overspeed": false,
+        "failure_any": false
+      },
+      {
+        "env_id": 2,
+        "steps": 180,
+        "integrated_heading_rad": 0.3319624475824336,
+        "mean_wz_rad_s": 0.05532707459707227,
+        "yaw_direction_fraction": 0.8611111111111112,
+        "integrated_forward_proxy_m": 0.989252419428279,
+        "max_tilt_rad": 0.09062079340219498,
+        "max_abs_wheel_speed_rad_s": 3.0367729663848877,
+        "p99_abs_wheel_speed_rad_s": 2.95835718870163,
+        "over_3p1_fraction": 0.0,
+        "longest_over_3p1_steps": 0,
+        "sustained_overspeed": false,
+        "failure_any": false
+      },
+      {
+        "env_id": 3,
+        "steps": 180,
+        "integrated_heading_rad": 0.28032979077349107,
+        "mean_wz_rad_s": 0.04672163179558184,
+        "yaw_direction_fraction": 0.9,
+        "integrated_forward_proxy_m": 1.000148103820781,
+        "max_tilt_rad": 0.08511954545974731,
+        "max_abs_wheel_speed_rad_s": 3.900178909301758,
+        "p99_abs_wheel_speed_rad_s": 3.164485387802126,
+        "over_3p1_fraction": 0.016666666666666666,
+        "longest_over_3p1_steps": 1,
+        "sustained_overspeed": false,
+        "failure_any": false
+      }
+    ]
+  },
+  {
+    "trace": "reports/phase1/base_v2_native_seed17_20260819/turn_minus_trace.csv",
+    "envs": [
+      {
+        "env_id": 0,
+        "steps": 180,
+        "integrated_heading_rad": -0.34483049071083466,
+        "mean_wz_rad_s": -0.057471748451805776,
+        "yaw_direction_fraction": 0.8944444444444445,
+        "integrated_forward_proxy_m": 0.9988017499446868,
+        "max_tilt_rad": 0.11486278474330902,
+        "max_abs_wheel_speed_rad_s": 4.110284328460693,
+        "p99_abs_wheel_speed_rad_s": 3.41645704030991,
+        "over_3p1_fraction": 0.016666666666666666,
+        "longest_over_3p1_steps": 2,
+        "sustained_overspeed": false,
+        "failure_any": false
+      },
+      {
+        "env_id": 1,
+        "steps": 180,
+        "integrated_heading_rad": -0.3659175814672684,
+        "mean_wz_rad_s": -0.060986263577878064,
+        "yaw_direction_fraction": 0.8944444444444445,
+        "integrated_forward_proxy_m": 0.9999075441000362,
+        "max_tilt_rad": 0.11516399681568146,
+        "max_abs_wheel_speed_rad_s": 4.047861576080322,
+        "p99_abs_wheel_speed_rad_s": 2.922782540321356,
+        "over_3p1_fraction": 0.011111111111111112,
+        "longest_over_3p1_steps": 1,
+        "sustained_overspeed": false,
+        "failure_any": false
+      },
+      {
+        "env_id": 2,
+        "steps": 180,
+        "integrated_heading_rad": -0.3672774795209989,
+        "mean_wz_rad_s": -0.06121291325349982,
+        "yaw_direction_fraction": 0.8666666666666667,
+        "integrated_forward_proxy_m": 0.99697281755507,
+        "max_tilt_rad": 0.11279646307229996,
+        "max_abs_wheel_speed_rad_s": 4.092143535614014,
+        "p99_abs_wheel_speed_rad_s": 3.041822652816773,
+        "over_3p1_fraction": 0.005555555555555556,
+        "longest_over_3p1_steps": 1,
+        "sustained_overspeed": false,
+        "failure_any": false
+      },
+      {
+        "env_id": 3,
+        "steps": 180,
+        "integrated_heading_rad": -0.3485185526000957,
+        "mean_wz_rad_s": -0.05808642543334928,
+        "yaw_direction_fraction": 0.8777777777777778,
+        "integrated_forward_proxy_m": 1.0084721917907398,
+        "max_tilt_rad": 0.11357112973928452,
+        "max_abs_wheel_speed_rad_s": 3.900888204574585,
+        "p99_abs_wheel_speed_rad_s": 2.837611241340638,
+        "over_3p1_fraction": 0.005555555555555556,
+        "longest_over_3p1_steps": 1,
+        "sustained_overspeed": false,
+        "failure_any": false
+      }
+    ]
+  }
+]

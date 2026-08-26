@@ -50,6 +50,18 @@ class StabilizedLegPositionActionCfg(JointPositionActionCfg):
     safety_tilt_gate_width: float = 0.04
     safety_min_height: float = 0.30
     safety_height_gate_width: float = 0.04
+    # Optional command-rate shield for learned support residuals.  It is an
+    # action-path safety rule, not a physical parameter: when yaw rate greatly
+    # exceeds the current command, return authority to the nominal stance.
+    command_rate_gate_enabled: bool = False
+    command_rate_gate_command_name: str = "locomotion"
+    command_rate_error_limit: float = 0.25
+    command_rate_gate_width: float = 0.08
+    # Optional action-space trust region for the learned leg target.  This
+    # limits policy-step target jumps without changing the joint actuator or
+    # any USD/physical parameter.
+    target_rate_limit_enabled: bool = False
+    max_target_delta: float = 0.03
     # Deterministic wheel/leg turning coordinator.  The wheel channel remains
     # the primary yaw actuator; this optional term only changes the two side
     # hip targets in proportion to lateral acceleration (vx * wz).
@@ -79,6 +91,19 @@ class StabilizedLegPositionActionCfg(JointPositionActionCfg):
     turn_load_balance_limit: float = 0.05
     turn_load_balance_smoothing: float = 0.12
     turn_load_balance_min_total_force: float = 40.0
+    # Versioned base_v2 action contract.  The policy still supplies the
+    # residual magnitude, but left/right leg pairs are projected into a
+    # command-signed differential subspace.  This removes an unidentifiable
+    # sign degree of freedom from the PPO action path; it is not a physical
+    # parameter or a gain sweep.
+    base_v2_symmetry_projection_enabled: bool = False
+    base_v2_command_name: str = "locomotion"
+    base_v2_command_basis: str = "wz"
+    base_v2_max_command_vx: float = 0.25
+    base_v2_max_command_wz: float = 0.10
+    base_v2_turn_sign: float = 1.0
+    base_v2_command_deadband: float = 0.01
+    base_v2_zero_command_freeze: bool = False
 
     def __post_init__(self):
         if self.class_type is None:
@@ -169,7 +194,16 @@ class StabilizedLegPositionAction(JointPositionAction):
 
         self._dls_identity = torch.eye(3, device=env.device).unsqueeze(0)
         self._feedback = torch.zeros_like(self._processed_actions)
+        self._last_safe_target = self._robot.data.default_joint_pos[
+            :, self._joint_ids
+        ].clone()
+        self._target_delta = torch.zeros(
+            self._env.num_envs, device=env.device
+        )
         self._safety_gate = torch.ones(self._env.num_envs, device=env.device)
+        self._command_rate_gate = torch.ones(
+            self._env.num_envs, device=env.device
+        )
         self._turn_signal = torch.zeros(self._env.num_envs, device=env.device)
         self._turn_hip_offset = torch.zeros_like(self._processed_actions)
         self._turn_stiffness_factor = torch.ones(
@@ -179,6 +213,15 @@ class StabilizedLegPositionAction(JointPositionAction):
             self._env.num_envs, device=env.device
         )
         self._turn_load_offset = torch.zeros_like(self._processed_actions)
+        self._base_v2_turn_signal = torch.zeros(
+            self._env.num_envs, device=env.device
+        )
+        self._base_v2_raw_asymmetry = torch.zeros(
+            self._env.num_envs, device=env.device
+        )
+        self._base_v2_projected_asymmetry = torch.zeros(
+            self._env.num_envs, device=env.device
+        )
         self._default_leg_stiffness = self._robot.data.default_joint_stiffness[
             :, self._joint_ids
         ].clone()
@@ -224,13 +267,123 @@ class StabilizedLegPositionAction(JointPositionAction):
         self._turn_coord_weights = torch.tensor(
             coord_weights, device=env.device, dtype=torch.float32
         ).view(1, -1)
+        base_v2_left_names = []
+        base_v2_right_names = []
+        for left_leg, right_leg in ((0, 1), (2, 3)):
+            base_v2_left_names.extend(cfg.foot_leg_joint_names[left_leg])
+            base_v2_right_names.extend(cfg.foot_leg_joint_names[right_leg])
+        missing_base_v2 = [
+            name
+            for name in tuple(base_v2_left_names) + tuple(base_v2_right_names)
+            if name not in action_name_to_local
+        ]
+        if missing_base_v2:
+            raise ValueError(
+                "base_v2 symmetry joints are missing from the leg action: "
+                + ", ".join(missing_base_v2)
+            )
+        self._base_v2_left_ids = torch.tensor(
+            [action_name_to_local[name] for name in base_v2_left_names],
+            device=env.device,
+            dtype=torch.long,
+        )
+        self._base_v2_right_ids = torch.tensor(
+            [action_name_to_local[name] for name in base_v2_right_names],
+            device=env.device,
+            dtype=torch.long,
+        )
         env.safe_leg_posture_feedback = self._feedback
         env.safe_leg_safety_gate = self._safety_gate
+        env.safe_leg_command_rate_gate = self._command_rate_gate
+        env.safe_leg_target_delta = self._target_delta
         env.turn_coordination_signal = self._turn_signal
         env.turn_hip_offset = self._turn_hip_offset
         env.turn_stiffness_factor = self._turn_stiffness_factor
         env.turn_load_balance_signal = self._turn_load_signal
         env.turn_load_balance_offset = self._turn_load_offset
+        env.base_v2_turn_signal = self._base_v2_turn_signal
+        env.base_v2_raw_asymmetry = self._base_v2_raw_asymmetry
+        env.base_v2_projected_asymmetry = self._base_v2_projected_asymmetry
+
+    def _apply_base_v2_symmetry_projection(
+        self, residual: torch.Tensor
+    ) -> torch.Tensor:
+        """Project learned leg residuals into the base_v2 command subspace.
+
+        The common mode is learned normally.  The left/right differential
+        magnitude is learned from the policy, while its sign is supplied by
+        the commanded yaw direction.  This keeps the contract observable and
+        makes the four command quadrants share the same action semantics.
+        """
+
+        if not self.cfg.base_v2_symmetry_projection_enabled:
+            self._base_v2_turn_signal.zero_()
+            self._base_v2_raw_asymmetry.zero_()
+            self._base_v2_projected_asymmetry.zero_()
+            return residual
+
+        command = self._env.command_manager.get_command(
+            self.cfg.base_v2_command_name
+        )
+        max_wz = max(float(self.cfg.base_v2_max_command_wz), 1.0e-6)
+        wz_signal = (command[:, 2] / max_wz).clamp(-1.0, 1.0)
+        if self.cfg.base_v2_command_basis == "wz":
+            basis_signal = wz_signal
+        elif self.cfg.base_v2_command_basis == "curvature":
+            max_vx = max(float(self.cfg.base_v2_max_command_vx), 1.0e-6)
+            vx_signal = (command[:, 0] / max_vx).clamp(-1.0, 1.0)
+            # Leg support must reverse its lateral placement when the
+            # platform walks backward: centripetal demand follows vx*wz.
+            basis_signal = vx_signal * wz_signal
+        else:
+            raise ValueError(
+                "Unsupported base_v2_command_basis: "
+                + str(self.cfg.base_v2_command_basis)
+            )
+        turn_signal = (
+            basis_signal * float(self.cfg.base_v2_turn_sign)
+        ).clamp(-1.0, 1.0)
+        active = turn_signal.abs() >= float(self.cfg.base_v2_command_deadband)
+        turn_sign = torch.sign(turn_signal)
+
+        left = residual[:, self._base_v2_left_ids]
+        right = residual[:, self._base_v2_right_ids]
+        common = 0.5 * (left + right)
+        raw_differential = 0.5 * (left - right)
+        projected_differential = (
+            raw_differential.abs()
+            * turn_sign.unsqueeze(-1)
+            * turn_signal.abs().unsqueeze(-1)
+        )
+        projected_differential = torch.where(
+            active.unsqueeze(-1),
+            projected_differential,
+            torch.zeros_like(projected_differential),
+        )
+
+        projected = residual.clone()
+        projected[:, self._base_v2_left_ids] = (
+            common + projected_differential
+        )
+        projected[:, self._base_v2_right_ids] = (
+            common - projected_differential
+        )
+        if self.cfg.base_v2_zero_command_freeze:
+            command_active = (
+                command[:, :3].abs().amax(dim=1)
+                >= float(self.cfg.base_v2_command_deadband)
+            )
+            projected = torch.where(
+                command_active.unsqueeze(-1),
+                projected,
+                torch.zeros_like(projected),
+            )
+        self._base_v2_turn_signal[:] = turn_signal
+        self._base_v2_raw_asymmetry[:] = raw_differential.abs().mean(dim=1)
+        self._base_v2_projected_asymmetry[:] = (
+            projected_differential.abs().mean(dim=1)
+        )
+        return projected
 
     def _compute_safety_gate(self) -> torch.Tensor:
         """Return the standalone leg-action authority in [0, 1]."""
@@ -254,6 +407,24 @@ class StabilizedLegPositionAction(JointPositionAction):
         )
         self._safety_gate[:] = (tilt_gate * height_gate).clamp(0.0, 1.0)
         return self._safety_gate
+
+    def _compute_command_rate_gate(self) -> torch.Tensor:
+        if not self.cfg.command_rate_gate_enabled:
+            self._command_rate_gate.fill_(1.0)
+            return self._command_rate_gate
+        command = self._env.command_manager.get_command(
+            self.cfg.command_rate_gate_command_name
+        )
+        rate_error = (
+            self._robot.data.root_ang_vel_b[:, 2] - command[:, 2]
+        ).abs()
+        self._command_rate_gate[:] = torch.sigmoid(
+            (
+                float(self.cfg.command_rate_error_limit) - rate_error
+            )
+            / max(float(self.cfg.command_rate_gate_width), 1.0e-4)
+        ).clamp(0.0, 1.0)
+        return self._command_rate_gate
 
     def _posture_feedback_target(self) -> torch.Tensor:
         if not self.cfg.posture_feedback_enabled:
@@ -462,7 +633,7 @@ class StabilizedLegPositionAction(JointPositionAction):
         target = self._processed_actions
         default = self._robot.data.default_joint_pos[:, self._joint_ids]
         if self.cfg.max_policy_residual > 0.0:
-            target = default + (
+            residual = (
                 target - default
             ).clamp(
                 -float(self.cfg.max_policy_residual),
@@ -473,8 +644,11 @@ class StabilizedLegPositionAction(JointPositionAction):
             # previous implementation skipped the clamp in this case and
             # accidentally passed the unrestricted policy target through,
             # so configurations documented as "frozen" still moved the legs.
-            target = default
+            residual = torch.zeros_like(default)
+        residual = self._apply_base_v2_symmetry_projection(residual)
+        target = default + residual
         safety_gate = self._compute_safety_gate()
+        safety_gate = safety_gate * self._compute_command_rate_gate()
         self._update_turn_coordination(safety_gate)
         target = default + safety_gate.unsqueeze(-1) * (
             target - default + self._turn_hip_offset
@@ -488,6 +662,15 @@ class StabilizedLegPositionAction(JointPositionAction):
             torch.minimum(target, limits[..., 1] - margin),
             limits[..., 0] + margin,
         )
+        if self.cfg.target_rate_limit_enabled:
+            delta = target - self._last_safe_target
+            max_delta = max(float(self.cfg.max_target_delta), 1.0e-5)
+            delta = delta.clamp(-max_delta, max_delta)
+            target = self._last_safe_target + delta
+            self._target_delta[:] = delta.abs().mean(dim=1)
+        else:
+            self._target_delta.zero_()
+        self._last_safe_target[:] = target
         self._processed_actions[:] = target
         self._robot.set_joint_position_target(
             target, joint_ids=self._joint_ids
@@ -497,21 +680,37 @@ class StabilizedLegPositionAction(JointPositionAction):
         super().reset(env_ids)
         if env_ids is None:
             self._feedback.zero_()
+            self._last_safe_target[:] = self._robot.data.default_joint_pos[
+                :, self._joint_ids
+            ]
+            self._target_delta.zero_()
             self._safety_gate.fill_(1.0)
+            self._command_rate_gate.fill_(1.0)
             self._turn_signal.zero_()
             self._turn_hip_offset.zero_()
             self._turn_stiffness_factor.fill_(1.0)
             self._turn_load_signal.zero_()
             self._turn_load_offset.zero_()
+            self._base_v2_turn_signal.zero_()
+            self._base_v2_raw_asymmetry.zero_()
+            self._base_v2_projected_asymmetry.zero_()
             reset_ids = None
         else:
             self._feedback[env_ids] = 0.0
+            self._last_safe_target[env_ids] = self._robot.data.default_joint_pos[
+                env_ids
+            ][:, self._joint_ids]
+            self._target_delta[env_ids] = 0.0
             self._safety_gate[env_ids] = 1.0
+            self._command_rate_gate[env_ids] = 1.0
             self._turn_signal[env_ids] = 0.0
             self._turn_hip_offset[env_ids] = 0.0
             self._turn_stiffness_factor[env_ids] = 1.0
             self._turn_load_signal[env_ids] = 0.0
             self._turn_load_offset[env_ids] = 0.0
+            self._base_v2_turn_signal[env_ids] = 0.0
+            self._base_v2_raw_asymmetry[env_ids] = 0.0
+            self._base_v2_projected_asymmetry[env_ids] = 0.0
             reset_ids = env_ids
         if self.cfg.turn_stiffness_enabled:
             if reset_ids is None:

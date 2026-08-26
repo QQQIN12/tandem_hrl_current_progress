@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "test_kind": "scripted_natural_grasp_to_physical_static_place_feasibility",
+  "counts_as_learned_policy_evaluation": false,
+  "object_pose_writes_after_reset": false,
+  "physics_parameter_sweep": false,
+  "seed": 80,
+  "num_envs": 1,
+  "steps": 500,
+  "local_target_position": [
+    -0.4,
+    0.24,
+    0.7
+  ],
+  "release_mode": "atomic",
+  "pose_mode": "position3d",
+  "far_mainline_target_unchanged_in_source": [
+    0.65,
+    0.45,
+    0.82
+  ],
+  "place_started_count": 1,
+  "max_place_step": 134,
+  "release_triggered_count": 0,
+  "handoff_snapshot": {
+    "robot_root_pos_quat_w": [
+      [
+        -0.07567394524812698,
+        -0.029194116592407227,
+        0.46465370059013367,
+        0.9992665648460388,
+        -0.003167931456118822,
+        0.027571456506848335,
+        -0.026383062824606895
+      ]
+    ],
+    "arm_joint_pos": [
+      [
+        -0.06378569453954697,
+        0.2602066993713379,
+        -0.29895108938217163,
+        0.2352885603904724,
+        0.2979445159435272,
+        0.7527334094047546
+      ]
+    ],
+    "finger_joint_pos": [
+      [
+        0.023475373163819313,
+        -0.014506293460726738
+      ]
+    ],
+    "object_pos_w": [
+      [
+        -0.45073598623275757,
+        0.001813389710150659,
+        0.8408020734786987
+      ]
+    ],
+    "object_quat_w": [
+      [
+        0.8760082721710205,
+        -0.4724099636077881,
+        0.04080033302307129,
+        -0.08816858381032944
+      ]
+    ]
+  },
+  "event_counts": {
+    "bilateral": 1,
+    "secure": 1,
+    "lift": 1,
+    "target_support": 0,
+    "release": 0,
+    "settled": 0,
+    "placement": 0,
+    "drop": 0
+  },
+  "event_per_env": {
+    "bilateral": [
+      true
+    ],
+    "secure": [
+      true
+    ],
+    "lift": [
+      true
+    ],
+    "target_support": [
+      false
+    ],
+    "release": [
+      false
+    ],
+    "settled": [
+      false
+    ],
+    "placement": [
+      false
+    ],
+    "drop": [
+      false
+    ]
+  },
+  "final_xy_error_m": [
+    0.14292611181735992
+  ],
+  "final_object_z_m": [
+    0.8592302203178406
+  ],
+  "final_object_linear_speed_mps": [
+    0.03886750712990761
+  ],
+  "final_object_angular_speed_rps": [
+    0.27108991146087646
+  ],
+  "finger_platform_collision_steps": [
+    0
+  ],
+  "termination_rows": 0
+}

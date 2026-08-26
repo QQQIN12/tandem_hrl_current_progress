@@ -28,6 +28,12 @@ parser.add_argument(
 parser.add_argument("--seed", type=int, default=None, help="Seed used for the environment")
 parser.add_argument("--max_iterations", type=int, default=None, help="RL Policy training iterations.")
 parser.add_argument(
+    "--max_init_terrain_level",
+    type=int,
+    default=None,
+    help="Override the highest generated terrain row used at reset.",
+)
+parser.add_argument(
     "--save_interval",
     type=int,
     default=None,
@@ -40,10 +46,100 @@ parser.add_argument(
     help="Initialize shape-compatible policy parameters and overlapping action heads from a checkpoint.",
 )
 parser.add_argument(
+    "--task_a_heading_expert_checkpoint",
+    type=str,
+    default=None,
+    help="Initialize the modular Task-A heading expert from a learned drive/turn checkpoint.",
+)
+parser.add_argument(
+    "--freeze_task_a_expert_trunks",
+    action="store_true",
+    default=False,
+    help="Freeze both pretrained modular Task-A encoder trunks while PPO adapts the gate and semantic heads.",
+)
+parser.add_argument(
+    "--freeze_task_a_experts",
+    action="store_true",
+    default=False,
+    help="Freeze both pretrained Task-A encoders and semantic heads; train the expert gate and termination adaptation.",
+)
+parser.add_argument(
+    "--freeze_hybrid_task_family",
+    action="store_true",
+    default=False,
+    help=(
+        "Freeze the separately learned hybrid Task-family encoder/head while "
+        "PPO adapts terrain Tasks, Skills, and termination on the full route."
+    ),
+)
+parser.add_argument(
+    "--hybrid_terrain_task_head_only",
+    action="store_true",
+    default=False,
+    help=(
+        "Train only the hybrid terrain Task head and critic, preserving all "
+        "validated Task-family and Skill branches."
+    ),
+)
+parser.add_argument(
+    "--hybrid_termination_only",
+    action="store_true",
+    default=False,
+    help=(
+        "Freeze learned hybrid Task/Skill gates and train only the shared "
+        "termination encoder/head plus critic."
+    ),
+)
+parser.add_argument(
+    "--hybrid_joint_option_termination_heads",
+    action="store_true",
+    default=False,
+    help=(
+        "Freeze pretrained hybrid option encoders and train only the Task/Skill "
+        "decision heads, shared termination encoder/head, and critic."
+    ),
+)
+parser.add_argument(
+    "--reset_hybrid_terrain_task_normalizer",
+    action="store_true",
+    default=False,
+    help=(
+        "Reset the independent terrain-Task observation statistics before "
+        "a fresh classifier stage."
+    ),
+)
+parser.add_argument(
     "--tactic_init_checkpoint",
     type=str,
     default=None,
     help="Initialize only the original ZYB-v0 physical policy for TACTIC-HRL.",
+)
+parser.add_argument(
+    "--atec_actor_checkpoint",
+    type=str,
+    default=None,
+    help=(
+        "Transfer only the actor from a 45-D/12-action PureLegSkill "
+        "checkpoint into the 53-D/16-action WheelLegSkill layout."
+    ),
+)
+parser.add_argument(
+    "--mjlab_b2w_actor_checkpoint",
+    type=str,
+    default=None,
+    help=(
+        "Initialize the exact 242-D actor and empirical normalizer from the "
+        "public unitree_rl_mjlab B2-W stair checkpoint."
+    ),
+)
+parser.add_argument(
+    "--wheel_teacher_actor_checkpoint",
+    type=str,
+    default=None,
+    help=(
+        "Transfer a 53-D/4-action learned wheel teacher into wheel rows "
+        "12:16 of the 53-D/16-action WheelLegSkill actor."
+    ),
 )
 parser.add_argument(
     "--stability_teacher_only",
@@ -158,10 +254,82 @@ parser.add_argument(
     help="Set the first iteration label after loading a stage-transition checkpoint.",
 )
 parser.add_argument(
+    "--copy_hybrid_skill_row_from",
+    type=int,
+    default=None,
+    help="Source categorical Skill row used to initialize a newly enabled HRL Skill.",
+)
+parser.add_argument(
+    "--copy_hybrid_skill_row_to",
+    type=int,
+    default=None,
+    help="Destination categorical Skill row initialized at an HRL stage transition.",
+)
+parser.add_argument(
+    "--copy_hybrid_task_row_from",
+    type=int,
+    default=None,
+    help="Source categorical Task row used to initialize a newly enabled HRL Task.",
+)
+parser.add_argument(
+    "--copy_hybrid_task_row_to",
+    type=int,
+    default=None,
+    help="Destination categorical Task row initialized at an HRL stage transition.",
+)
+parser.add_argument(
+    "--initialize_task_a_alignment_rows",
+    action="store_true",
+    help="Initialize Task-A route-align Task and left/right Skill rows from learned traversal features.",
+)
+parser.add_argument(
+    "--initialize_task_a_drive_rows",
+    action="store_true",
+    help=(
+        "Initialize newly enabled Task-A drive Task/Skill rows from the "
+        "learned left/right representation to remove inactive-logit barriers."
+    ),
+)
+parser.add_argument(
+    "--initialize_task_a_traversal_rows",
+    action="store_true",
+    help=(
+        "Initialize newly enabled Task-A adverse-traverse Task and terrain "
+        "Skill rows from the learned drive representation."
+    ),
+)
+parser.add_argument(
     "--freeze_transferred_actor",
     action="store_true",
     default=False,
     help="Train only newly added action rows while keeping the transferred actor and physical actions fixed.",
+)
+parser.add_argument(
+    "--protect_transferred_action_rows_only",
+    action="store_true",
+    default=False,
+    help="Freeze leading output rows while allowing shared features and observation normalization to adapt.",
+)
+parser.add_argument(
+    "--feedback_input_only",
+    action="store_true",
+    default=False,
+    help=(
+        "Train only newly appended actor observation columns while keeping "
+        "the transferred actor mapping fixed; the critic remains trainable."
+    ),
+)
+parser.add_argument(
+    "--zero_actor_output",
+    action="store_true",
+    default=False,
+    help="Initialize the actor mean at zero while retaining trainable hidden features.",
+)
+parser.add_argument(
+    "--actor_output_scale",
+    type=float,
+    default=None,
+    help="Scale the actor output layer after partial initialization.",
 )
 parser.add_argument(
     "--physical_action_dim",
@@ -313,6 +481,160 @@ from isaaclab.utils.io import dump_yaml
 
 from isaaclab_rl.rsl_rl import RslRlBaseRunnerCfg, RslRlVecEnvWrapper
 
+
+class HIMLocoPositiveRewardVecEnvWrapper(RslRlVecEnvWrapper):
+    """Apply upstream HIMLoco's only_positive_rewards contract after summation."""
+
+    def __init__(self, env, clip_actions):
+        super().__init__(env, clip_actions=clip_actions)
+        cfg = self.unwrapped.cfg
+        self._highplatform_assist_enabled = bool(
+            getattr(cfg, "tandem_highplatform_assist_enabled", False)
+        )
+        if self._highplatform_assist_enabled:
+            device = self.unwrapped.device
+            count = self.unwrapped.num_envs
+            self._assist_stall = torch.zeros(count, dtype=torch.long, device=device)
+            self._assist_cooldown = torch.zeros_like(self._assist_stall)
+            self._assist_count = torch.zeros_like(self._assist_stall)
+            robot = self.unwrapped.scene["robot"]
+            base_names = [getattr(cfg, "tandem_highplatform_assist_body", "base_link")]
+            base_ids, _ = robot.find_bodies(base_names, preserve_order=True)
+            if len(base_ids) != 1:
+                raise RuntimeError(
+                    f"High-platform assist requires one base body, got {base_ids}"
+                )
+            self._assist_body_id = int(base_ids[0])
+            self._assist_last_fraction = 0.0
+            print(
+                "[INFO] Training-only high-platform force curriculum enabled; "
+                "evaluation wrappers do not apply it."
+            )
+
+    def _apply_highplatform_assist(self) -> torch.Tensor:
+        base = self.unwrapped
+        cfg = base.cfg
+        robot = base.scene["robot"]
+        command = base.command_manager.get_command("locomotion")
+        command_speed = torch.linalg.vector_norm(command[:, :2], dim=1)
+        actual_speed = torch.linalg.vector_norm(robot.data.root_lin_vel_b[:, :2], dim=1)
+        stalled = (
+            (command_speed > float(cfg.tandem_highplatform_assist_command_threshold))
+            & (actual_speed < float(cfg.tandem_highplatform_assist_speed_threshold))
+        )
+
+        # Require an actual positive height edge ahead. This prevents the
+        # training aid from becoming a generic flat-ground jump controller.
+        hits_z = base.scene["height_scanner"].data.ray_hits_w[..., 2]
+        scan = hits_z.reshape(base.num_envs, 11, 17)
+        center_height = torch.nanmedian(scan[:, :, 7:10].reshape(base.num_envs, -1), dim=1).values
+        ahead_height = torch.nan_to_num(
+            scan[:, :, 10:17], nan=-1.0e6, posinf=-1.0e6, neginf=-1.0e6
+        ).amax(dim=(1, 2))
+        edge_ahead = (
+            ahead_height - center_height
+            >= float(cfg.tandem_highplatform_assist_edge_height)
+        )
+        stalled &= edge_ahead
+        self._assist_stall = torch.where(
+            stalled, self._assist_stall + 1, torch.zeros_like(self._assist_stall)
+        )
+        self._assist_cooldown.clamp_min_(1).sub_(1)
+        selected = (
+            (self._assist_stall >= int(cfg.tandem_highplatform_assist_stall_steps))
+            & (self._assist_cooldown == 0)
+            & (self._assist_count < int(cfg.tandem_highplatform_assist_max_count))
+        )
+        if not bool(selected.any().item()):
+            return selected
+
+        self._assist_stall[selected] = 0
+        self._assist_cooldown[selected] = int(
+            cfg.tandem_highplatform_assist_cooldown_steps
+        )
+        self._assist_count[selected] += 1
+        # Isaac Lab keeps the immutable default-mass table on CPU in this
+        # version, while live observations and selection masks are on CUDA.
+        total_mass = robot.data.default_mass.sum(dim=1).to(base.device)
+        upward_force = (
+            total_mass
+            * 9.81
+            * float(cfg.tandem_highplatform_assist_weight_ratio)
+        )
+        forces = torch.zeros(base.num_envs, 1, 3, device=base.device)
+        torques = torch.zeros_like(forces)
+        positions = torch.zeros_like(forces)
+        forces[selected, 0, 2] = upward_force[selected]
+        positions[:, 0, 0] = float(cfg.tandem_highplatform_assist_forward_offset)
+        robot.set_external_force_and_torque(
+            forces=forces,
+            torques=torques,
+            positions=positions,
+            body_ids=[self._assist_body_id],
+            is_global=True,
+        )
+        return selected
+
+    def _clear_highplatform_assist(self) -> None:
+        base = self.unwrapped
+        zeros = torch.zeros(base.num_envs, 1, 3, device=base.device)
+        base.scene["robot"].set_external_force_and_torque(
+            forces=zeros,
+            torques=zeros,
+            positions=zeros,
+            body_ids=[self._assist_body_id],
+            is_global=True,
+        )
+
+    def step(self, actions: torch.Tensor):
+        if actions.shape[-1] != 16:
+            raise RuntimeError(f"HIMLoco action adapter requires 16D, got {actions.shape[-1]}")
+        # Source policy: FL/FR/RL/RR, each [hip, thigh, calf, wheel].
+        # B2-W manager: FR/FL/RR/RL leg triplets, then FR/FL/RR/RL wheels.
+        source_to_manager = (4, 5, 6, 0, 1, 2, 12, 13, 14, 8, 9, 10, 7, 3, 15, 11)
+        manager_actions = actions[:, source_to_manager]
+        assisted = None
+        if self._highplatform_assist_enabled:
+            assisted = self._apply_highplatform_assist()
+        observations, rewards, dones, extras = super().step(manager_actions)
+        if assisted is not None and bool(assisted.any().item()):
+            self._clear_highplatform_assist()
+        if assisted is not None:
+            fraction = assisted.float().mean()
+            extras.setdefault("log", {})["Assist/upward_fraction"] = fraction
+            extras["log"]["Assist/mean_count"] = self._assist_count.float().mean()
+            reset = dones.bool()
+            self._assist_stall[reset] = 0
+            self._assist_cooldown[reset] = 0
+            self._assist_count[reset] = 0
+        if os.environ.get("TANDEM_HIM_REWARD_DIAGNOSTIC") == "1":
+            count = getattr(self, "_him_reward_diag_count", 0)
+            if count < 8:
+                positive = (rewards > 0.0).float().mean().item()
+                print(
+                    "[HIM-REWARD] "
+                    f"step={count} raw_mean={rewards.mean().item():.6f} "
+                    f"raw_min={rewards.min().item():.6f} "
+                    f"raw_max={rewards.max().item():.6f} "
+                    f"positive_fraction={positive:.4f}"
+                )
+            self._him_reward_diag_count = count + 1
+        return observations, rewards.clamp_min(0.0), dones, extras
+
+
+class MJLabB2WActionOrderVecEnvWrapper(RslRlVecEnvWrapper):
+    """Map the public mjlab FL/FR/RL/RR output to ATEC FR/FL/RR/RL."""
+
+    def step(self, actions: torch.Tensor):
+        if actions.shape[-1] != 16:
+            raise RuntimeError(
+                f"mjlab B2-W action adapter requires 16D, got {actions.shape[-1]}"
+            )
+        source_to_manager = (
+            3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8, 13, 12, 15, 14
+        )
+        return super().step(actions[:, source_to_manager])
+
 import isaaclab_tasks  # noqa: F401
 from isaaclab_tasks.utils import get_checkpoint_path
 from isaaclab_tasks.utils.hydra import hydra_task_config
@@ -349,6 +671,24 @@ from quadruped_arm.tasks.manager_based.TACTIC_HRL.agents import (  # noqa: E402
 from quadruped_arm.tasks.manager_based.TACTIC_HRL.agents.tactic_checkpoint import (  # noqa: E402
     load_zyb_baseline_physical,
 )
+from quadruped_arm.tasks.manager_based.TANDEM_HRL.agents.bounded_actor_critic import (  # noqa: E402
+    TANDEMBoundedMeanActorCritic,
+)
+from quadruped_arm.tasks.manager_based.TANDEM_HRL.agents.him_actor_critic import (  # noqa: E402
+    TANDEMHIMActorCritic,
+    TANDEMPerceptiveHIMActorCritic,
+    transplant_accepted_b2w_input_weight,
+    transplant_accepted_b2w_output,
+)
+from quadruped_arm.tasks.manager_based.TANDEM_HRL.agents.him_ppo import (  # noqa: E402
+    TANDEMHIMPPO,
+)
+from quadruped_arm.tasks.manager_based.TANDEM_HRL.agents.anchored_ppo import (  # noqa: E402
+    TANDEMAnchoredPPO,
+)
+from quadruped_arm.tasks.manager_based.TANDEM_HRL.agents.temporal_residual_actor_critic import (  # noqa: E402
+    TANDEMTemporalResidualActorCritic,
+)
 
 import rsl_rl.runners.on_policy_runner as rsl_on_policy_runner  # noqa: E402
 
@@ -360,6 +700,12 @@ for class_name, class_type in (
     ("LRDeepHierarchicalPPO", LRDeepHierarchicalPPO),
     ("TACTICActorCritic", TACTICActorCritic),
     ("TACTICPPO", TACTICPPO),
+    ("TANDEMBoundedMeanActorCritic", TANDEMBoundedMeanActorCritic),
+    ("TANDEMHIMActorCritic", TANDEMHIMActorCritic),
+    ("TANDEMPerceptiveHIMActorCritic", TANDEMPerceptiveHIMActorCritic),
+    ("TANDEMHIMPPO", TANDEMHIMPPO),
+    ("TANDEMAnchoredPPO", TANDEMAnchoredPPO),
+    ("TANDEMTemporalResidualActorCritic", TANDEMTemporalResidualActorCritic),
 ):
     if class_type is not None:
         setattr(rsl_on_policy_runner, class_name, class_type)
@@ -368,6 +714,67 @@ torch.backends.cuda.matmul.allow_tf32 = True
 torch.backends.cudnn.allow_tf32 = True
 torch.backends.cudnn.deterministic = False
 torch.backends.cudnn.benchmark = False
+
+
+def load_mjlab_b2w_actor(runner: OnPolicyRunner, checkpoint_path: str) -> None:
+    """Load the public 242-D actor without modifying its learned coordinates."""
+
+    payload = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    source = payload.get("actor_state_dict")
+    if not isinstance(source, dict):
+        raise RuntimeError("mjlab checkpoint lacks actor_state_dict")
+    target = runner.alg.policy.state_dict()
+    actor_map = {
+        "mlp.0.weight": "actor.0.weight",
+        "mlp.0.bias": "actor.0.bias",
+        "mlp.2.weight": "actor.2.weight",
+        "mlp.2.bias": "actor.2.bias",
+        "mlp.4.weight": "actor.4.weight",
+        "mlp.4.bias": "actor.4.bias",
+        "mlp.6.weight": "actor.6.weight",
+        "mlp.6.bias": "actor.6.bias",
+        "obs_normalizer._mean": "actor_obs_normalizer._mean",
+        "obs_normalizer._var": "actor_obs_normalizer._var",
+        "obs_normalizer._std": "actor_obs_normalizer._std",
+        "obs_normalizer.count": "actor_obs_normalizer.count",
+    }
+    copied = []
+    for source_key, target_key in actor_map.items():
+        source_value = source.get(source_key)
+        target_value = target.get(target_key)
+        if not isinstance(source_value, torch.Tensor) or not isinstance(
+            target_value, torch.Tensor
+        ):
+            raise RuntimeError(
+                f"mjlab actor mapping is unavailable: {source_key} -> {target_key}"
+            )
+        if source_value.shape != target_value.shape:
+            raise RuntimeError(
+                f"mjlab actor shape mismatch {source_key} {source_value.shape} "
+                f"-> {target_key} {target_value.shape}"
+            )
+        target[target_key] = source_value.to(dtype=target_value.dtype)
+        copied.append(target_key)
+    source_std = source.get("distribution.std_param")
+    if not isinstance(source_std, torch.Tensor):
+        raise RuntimeError("mjlab checkpoint lacks distribution.std_param")
+    if "std" in target:
+        if source_std.shape != target["std"].shape:
+            raise RuntimeError("mjlab action std shape mismatch")
+        target["std"] = source_std.to(dtype=target["std"].dtype)
+        copied.append("std")
+    elif "log_std" in target:
+        if source_std.shape != target["log_std"].shape:
+            raise RuntimeError("mjlab log action std shape mismatch")
+        target["log_std"] = source_std.clamp_min(1.0e-6).log().to(
+            dtype=target["log_std"].dtype
+        )
+        copied.append("log_std")
+    else:
+        raise RuntimeError("target actor has neither std nor log_std")
+    runner.alg.policy.load_state_dict(target, strict=True)
+    print(f"[INFO] Source-exact mjlab B2-W actor loaded: {checkpoint_path}")
+    print(f"[INFO] Verified mjlab tensors: {copied}")
 
 
 def load_partial_policy(runner: OnPolicyRunner, checkpoint_path: str) -> None:
@@ -395,6 +802,17 @@ def load_partial_policy(runner: OnPolicyRunner, checkpoint_path: str) -> None:
             continue
         slices = tuple(slice(0, width) for width in overlap)
         merged = target_value.clone()
+        # Expanding only the actor observation width must preserve the exact
+        # transferred policy before learning starts.  Random weights in newly
+        # appended feedback/height columns otherwise perturb every action and
+        # can destroy a validated locomotion prior on the first rollout.
+        if (
+            key == "actor.0.weight"
+            and source_value.ndim == 2
+            and target_value.shape[0] == source_value.shape[0]
+            and target_value.shape[1] > source_value.shape[1]
+        ):
+            merged[:, source_value.shape[1] :] = 0.0
         merged[slices] = source_value[slices]
         if key in ("std", "log_std") and target_value.shape[0] > source_value.shape[0]:
             if key == "std":
@@ -408,6 +826,703 @@ def load_partial_policy(runner: OnPolicyRunner, checkpoint_path: str) -> None:
     print(f"[INFO] Partial policy initialization from: {checkpoint_path}")
     print(f"[INFO] Exact tensors copied: {len(copied_exact)}")
     print(f"[INFO] Overlap tensors copied: {copied_overlap}")
+
+
+def load_task_a_heading_expert(
+    runner: OnPolicyRunner, checkpoint_path: str
+) -> None:
+    """Load a drive/turn PPO into the modular heading expert tower."""
+
+    policy = runner.alg.policy
+    if not getattr(policy, "modular_task_a_experts", False):
+        raise RuntimeError(
+            "--task_a_heading_expert_checkpoint requires a modular Task-A policy"
+        )
+    payload = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    source = payload.get("model_state_dict", payload)
+    target = policy.state_dict()
+    prefix_map = (
+        ("actor.", "heading_actor."),
+        ("task_head.", "heading_task_head."),
+        ("skill_head.", "heading_skill_head."),
+        ("continuous_head.", "heading_continuous_head."),
+        ("termination_head.", "heading_termination_head."),
+    )
+    copied = []
+    for source_prefix, target_prefix in prefix_map:
+        for source_key, source_value in source.items():
+            if not source_key.startswith(source_prefix):
+                continue
+            target_key = target_prefix + source_key[len(source_prefix) :]
+            target_value = target.get(target_key)
+            if not isinstance(target_value, torch.Tensor):
+                continue
+            if source_value.shape != target_value.shape:
+                raise RuntimeError(
+                    f"Heading expert shape mismatch {source_key} {source_value.shape} "
+                    f"-> {target_key} {target_value.shape}"
+                )
+            target[target_key] = source_value.to(dtype=target_value.dtype)
+            copied.append(target_key)
+    mean = source.get("actor_obs_normalizer._mean")
+    std = source.get("actor_obs_normalizer._std")
+    if not isinstance(mean, torch.Tensor) or not isinstance(std, torch.Tensor):
+        raise RuntimeError("Heading checkpoint lacks actor observation normalization")
+    target["heading_obs_mean"] = mean.to(dtype=target["heading_obs_mean"].dtype)
+    target["heading_obs_std"] = std.to(dtype=target["heading_obs_std"].dtype)
+    policy.load_state_dict(target, strict=True)
+    print(f"[INFO] Modular heading expert initialization from: {checkpoint_path}")
+    print(f"[INFO] Heading expert tensors copied: {len(copied)}")
+
+
+def freeze_task_a_expert_trunks(runner: OnPolicyRunner) -> None:
+    """Protect pretrained terrain/heading representations during gate adaptation."""
+
+    policy = runner.alg.policy
+    if not getattr(policy, "modular_task_a_experts", False):
+        raise RuntimeError(
+            "--freeze_task_a_expert_trunks requires a modular Task-A policy"
+        )
+    for module_name in ("actor", "heading_actor"):
+        module = getattr(policy, module_name)
+        for parameter in module.parameters():
+            parameter.requires_grad_(False)
+    print(
+        "[INFO] Modular Task-A terrain/heading encoder trunks frozen; "
+        "expert gate and semantic heads remain trainable."
+    )
+
+
+def freeze_task_a_experts(runner: OnPolicyRunner) -> None:
+    """Preserve both learned option experts while PPO trains their gate."""
+
+    policy = runner.alg.policy
+    if not getattr(policy, "modular_task_a_experts", False):
+        raise RuntimeError("--freeze_task_a_experts requires a modular Task-A policy")
+    frozen_modules = (
+        "actor",
+        "task_head",
+        "skill_head",
+        "continuous_head",
+        "heading_actor",
+        "heading_task_head",
+        "heading_skill_head",
+        "heading_continuous_head",
+    )
+    for module_name in frozen_modules:
+        for parameter in getattr(policy, module_name).parameters():
+            parameter.requires_grad_(False)
+    print(
+        "[INFO] Modular Task-A expert encoders and semantic heads frozen; "
+        "the learned expert gate and termination heads remain trainable."
+    )
+
+
+def freeze_hybrid_task_family(runner: OnPolicyRunner) -> None:
+    """Protect learned route Task/Skill branches during terrain adaptation."""
+
+    policy = runner.alg.policy
+    if not getattr(policy, "separate_task_decision_trunk", False):
+        raise RuntimeError(
+            "--freeze_hybrid_task_family requires a separate hybrid Task trunk"
+        )
+    for module_name in ("task_actor", "task_decision_head"):
+        module = getattr(policy, module_name, None)
+        if module is None:
+            raise RuntimeError(
+                f"Hybrid Task-family module is missing: {module_name}"
+            )
+        for parameter in module.parameters():
+            parameter.requires_grad_(False)
+    if getattr(policy, "separate_route_skill_trunk", False):
+        for module_name in ("route_skill_actor", "route_skill_decision_head"):
+            module = getattr(policy, module_name, None)
+            if module is None:
+                raise RuntimeError(
+                    f"Hybrid route-Skill module is missing: {module_name}"
+                )
+            for parameter in module.parameters():
+                parameter.requires_grad_(False)
+    print(
+        "[INFO] Learned route Task/Skill encoders and heads frozen; terrain "
+        "Task/Skill and termination branches remain trainable."
+    )
+
+
+def train_hybrid_terrain_task_head_only(runner: OnPolicyRunner) -> None:
+    """Adapt terrain Task semantics without changing any learned Skill."""
+
+    policy = runner.alg.policy
+    if not getattr(policy, "factorized_task_family", False):
+        raise RuntimeError(
+            "--hybrid_terrain_task_head_only requires factorized Tasks"
+        )
+    for parameter in policy.parameters():
+        parameter.requires_grad_(False)
+    trainable_modules = ["critic"]
+    if getattr(policy, "separate_terrain_task_trunk", False):
+        trainable_modules.extend(
+            ("terrain_task_actor", "terrain_task_decision_head")
+        )
+    else:
+        trainable_modules.append("task_head")
+    for module_name in trainable_modules:
+        module = getattr(policy, module_name, None)
+        if module is None:
+            raise RuntimeError(f"Hybrid Task-only module is missing: {module_name}")
+        for parameter in module.parameters():
+            parameter.requires_grad_(True)
+    set_normalization_update_mode = getattr(
+        policy, "set_normalization_update_mode", None
+    )
+    if set_normalization_update_mode is None:
+        raise RuntimeError(
+            "Hybrid terrain Task-only stage requires selective normalizer updates"
+        )
+    set_normalization_update_mode("terrain_task_only")
+    print(
+        "[INFO] Hybrid terrain Task-only stage active; all Skill, route family, "
+        "termination, continuous actor parameters, and unrelated normalizers "
+        "are frozen."
+    )
+
+
+def train_hybrid_termination_only(runner: OnPolicyRunner) -> None:
+    """Preserve learned categorical gates while PPO learns option endings."""
+
+    policy = runner.alg.policy
+    required = (
+        "actor",
+        "termination_head",
+        "terrain_task_actor",
+        "terrain_task_decision_head",
+        "terrain_skill_actor",
+        "terrain_skill_decision_head",
+        "critic",
+    )
+    missing = [name for name in required if not hasattr(policy, name)]
+    if missing:
+        raise RuntimeError(
+            f"Hybrid termination-only stage is missing modules: {missing}"
+        )
+    for parameter in policy.parameters():
+        parameter.requires_grad_(False)
+    for module_name in ("actor", "termination_head", "critic"):
+        for parameter in getattr(policy, module_name).parameters():
+            parameter.requires_grad_(True)
+    noise_parameter = getattr(policy, "std", getattr(policy, "log_std", None))
+    if noise_parameter is not None:
+        noise_parameter.requires_grad_(False)
+    # Updating either independent terrain normalizer would silently move the
+    # frozen Gate decision boundary.  Keep all warm-start statistics fixed.
+    policy.update_normalization = lambda obs: None
+    trainable = sum(
+        parameter.numel()
+        for parameter in policy.parameters()
+        if parameter.requires_grad
+    )
+    total = sum(parameter.numel() for parameter in policy.parameters())
+    print(
+        "[INFO] Hybrid termination-only stage active: "
+        f"trainable={trainable}/{total}; Task/Skill gates frozen."
+    )
+
+
+def train_hybrid_joint_option_termination_heads(runner: OnPolicyRunner) -> None:
+    """Jointly adapt option logits and endings without rewriting their encoders."""
+
+    policy = runner.alg.policy
+    required = (
+        "actor",
+        "termination_head",
+        "task_actor",
+        "task_decision_head",
+        "route_skill_actor",
+        "route_skill_decision_head",
+        "terrain_task_actor",
+        "terrain_task_decision_head",
+        "terrain_skill_actor",
+        "terrain_skill_decision_head",
+        "critic",
+    )
+    missing = [name for name in required if not hasattr(policy, name)]
+    if missing:
+        raise RuntimeError(
+            "Hybrid joint option/termination stage is missing modules: "
+            f"{missing}"
+        )
+    for parameter in policy.parameters():
+        parameter.requires_grad_(False)
+    trainable_modules = (
+        "actor",
+        "termination_head",
+        "task_decision_head",
+        "route_skill_decision_head",
+        "terrain_task_decision_head",
+        "terrain_skill_decision_head",
+        "critic",
+    )
+    for module_name in trainable_modules:
+        for parameter in getattr(policy, module_name).parameters():
+            parameter.requires_grad_(True)
+    noise_parameter = getattr(policy, "std", getattr(policy, "log_std", None))
+    if noise_parameter is not None:
+        noise_parameter.requires_grad_(False)
+    # Frozen encoders require their exact warm-start normalization statistics.
+    # Updating them would move every categorical boundary even though the
+    # corresponding encoder weights cannot adapt.
+    policy.update_normalization = lambda obs: None
+    trainable = sum(
+        parameter.numel()
+        for parameter in policy.parameters()
+        if parameter.requires_grad
+    )
+    total = sum(parameter.numel() for parameter in policy.parameters())
+    print(
+        "[INFO] Hybrid joint option/termination head stage active: "
+        f"trainable={trainable}/{total}; option encoders frozen."
+    )
+
+
+def load_atec_actor_only(runner: OnPolicyRunner, checkpoint_path: str) -> None:
+    """Transfer semantic ATEC actors and any compatible critic representation.
+
+    The optimizer and PPO iteration are left fresh.  The actor normalizer
+    follows the same semantic mapping as the actor input.  For the 57-to-88
+    flat-to-rough transition, the critic's common state columns and all deeper
+    layers are retained while new feedback/terrain columns start at zero.
+    """
+
+    payload = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    source = payload.get("model_state_dict", payload)
+    policy = runner.alg.policy
+    target = policy.state_dict()
+    transferred = []
+    mapped_observation = False
+    mapped_output = False
+    source_has_actor_normalizer = any(
+        key.startswith("actor_obs_normalizer.") for key in source
+    )
+    target_has_actor_normalizer = any(
+        key.startswith("actor_obs_normalizer.") for key in target
+    )
+    mapped_normalizer = (
+        not source_has_actor_normalizer and not target_has_actor_normalizer
+    )
+    critic_transferred = []
+    actor_weight_keys = sorted(
+        (
+            key
+            for key, value in target.items()
+            if key.startswith("actor.")
+            and key.endswith(".weight")
+            and value.ndim == 2
+        ),
+        key=lambda key: int(key.split(".")[1]),
+    )
+    if not actor_weight_keys:
+        raise RuntimeError("ATEC actor transfer found no actor linear layers")
+    actor_input_key = actor_weight_keys[0]
+    actor_output_key = actor_weight_keys[-1]
+    actor_output_prefix = actor_output_key.rsplit(".", 1)[0] + "."
+
+    for key, source_value in source.items():
+        if key.startswith("actor_obs_normalizer.") and key in target:
+            target_value = target[key]
+            source_value = source_value.to(dtype=target_value.dtype)
+            if source_value.shape == target_value.shape:
+                target[key] = source_value
+                transferred.append(f"{key}:exact")
+                mapped_normalizer = True
+            elif source_value.shape[-1:] == (53,) and target_value.shape[-1:] == (45,):
+                merged = target_value.clone()
+                merged[..., :33] = source_value[..., :33]
+                merged[..., 33:45] = source_value[..., 37:49]
+                target[key] = merged
+                transferred.append(f"{key}:53-to-45-segmented")
+                mapped_normalizer = True
+            elif source_value.shape[-1:] == (45,) and target_value.shape[-1:] == (53,):
+                merged = target_value.clone()
+                merged[..., :33] = source_value[..., :33]
+                merged[..., 37:49] = source_value[..., 33:45]
+                target[key] = merged
+                transferred.append(f"{key}:45-to-53-segmented")
+                mapped_normalizer = True
+            continue
+        if not key.startswith("actor.") or key not in target:
+            continue
+        target_value = target[key]
+        source_value = source_value.to(dtype=target_value.dtype)
+        if (
+            key.startswith(actor_output_prefix)
+            and target[actor_input_key].shape[1] in (76, 140)
+            and isinstance(source.get(actor_input_key), torch.Tensor)
+            and source[actor_input_key].shape[1] == 53
+            and source_value.shape == target_value.shape
+            and source_value.shape[0] == 16
+        ):
+            target[key] = transplant_accepted_b2w_output(source_value)
+            transferred.append(f"{key}:accepted-b2w-to-himloco-source-output")
+            mapped_output = True
+            continue
+        if source_value.shape == target_value.shape:
+            target[key] = source_value
+            transferred.append(f"{key}:exact")
+            # Exact same-dimensional continuation is a valid observation
+            # contract too (for example a learned 243-D perceptive Skill).
+            if key == actor_input_key:
+                mapped_observation = True
+            if key == actor_output_key and target_value.shape[0] in (12, 16):
+                mapped_output = True
+            continue
+
+        if (
+            key == actor_input_key
+            and source_value.ndim == 2
+            and source_value.shape[1] == 53
+            and target_value.shape[1] == 140
+            and source_value.shape[0] == target_value.shape[0]
+        ):
+            him_target = target_value[:, :76].clone()
+            him_weight = transplant_accepted_b2w_input_weight(
+                source_value, him_target
+            )
+            merged = target_value.clone()
+            merged[:, :76] = him_weight
+            merged[:, 76:].zero_()
+            target[key] = merged
+            transferred.append(
+                f"{key}:53-to-140-him-perception-neutral"
+            )
+            mapped_observation = True
+            continue
+
+        if (
+            key == actor_input_key
+            and source_value.ndim == 2
+            and source_value.shape[1] == 76
+            and target_value.shape[1] == 140
+            and source_value.shape[0] == target_value.shape[0]
+        ):
+            merged = target_value.clone()
+            merged[:, :76] = source_value
+            merged[:, 76:].zero_()
+            target[key] = merged
+            transferred.append(
+                f"{key}:76-to-140-perception-neutral"
+            )
+            mapped_observation = True
+            continue
+
+        if (
+            key == actor_input_key
+            and source_value.ndim == 2
+            and source_value.shape[1] == 53
+            and target_value.shape[1] == 76
+            and source_value.shape[0] == target_value.shape[0]
+        ):
+            target[key] = transplant_accepted_b2w_input_weight(
+                source_value, target_value
+            )
+            transferred.append(f"{key}:53-to-76-him-estimator-neutral")
+            mapped_observation = True
+            continue
+
+        if (
+            key == actor_input_key
+            and source_value.ndim == 2
+            and source_value.shape[1] == 53
+            and target_value.shape[1] == 342
+            and source_value.shape[0] == target_value.shape[0]
+        ):
+            merged = target_value.clone()
+            merged.zero_()
+            # Isaac Lab history is flattened oldest-to-newest.  Initialize
+            # only the newest 57-D HIMLoco frame so inference exactly matches
+            # the accepted 53-D flat actor before temporal features learn.
+            offset = 5 * 57
+            merged[:, offset : offset + 9] = source_value[:, :9]
+            merged[:, offset + 9 : offset + 21] = source_value[:, 9:21]
+            # offset+21:offset+25 are wheel joint-position errors, which the
+            # HIMLoco contract defines as zero.
+            merged[:, offset + 25 : offset + 37] = source_value[:, 21:33]
+            merged[:, offset + 37 : offset + 41] = source_value[:, 33:37]
+            merged[:, offset + 41 : offset + 57] = source_value[:, 37:53]
+            target[key] = merged
+            transferred.append(f"{key}:53-to-342-himloco-latest-frame")
+            mapped_observation = True
+            continue
+
+        if (
+            key == actor_input_key
+            and source_value.ndim == 2
+            and source_value.shape[1] == 53
+            and target_value.shape[1] == 243
+            and source_value.shape[0] == target_value.shape[0]
+        ):
+            merged = target_value.clone()
+            merged[:, :53] = source_value
+            merged[:, 53:243].zero_()
+            target[key] = merged
+            transferred.append(f"{key}:53-to-243-feedback-fullterrain-zero")
+            mapped_observation = True
+            continue
+
+        if (
+            key == actor_input_key
+            and source_value.ndim == 2
+            and source_value.shape[1] == 53
+            and target_value.shape[1] == 88
+            and source_value.shape[0] == target_value.shape[0]
+        ):
+            merged = target_value.clone()
+            # The deployable 88-D contract is the canonical public 53-D B2-W
+            # state followed by measured body velocity and a 32-D height scan.
+            # Zeroing all appended columns preserves the accepted actor exactly
+            # at transfer time while allowing PPO to learn terrain feedback.
+            merged[:, :53] = source_value
+            merged[:, 53:88].zero_()
+            target[key] = merged
+            transferred.append(f"{key}:53-to-88-feedback-terrain-zero")
+            mapped_observation = True
+            continue
+
+        if (
+            key == actor_input_key
+            and source_value.ndim == 2
+            and source_value.shape[1] == 53
+            and target_value.shape[1] == 56
+            and source_value.shape[0] == target_value.shape[0]
+        ):
+            merged = target_value.clone()
+            merged[:, :53] = source_value
+            merged[:, 53:56].zero_()
+            target[key] = merged
+            transferred.append(f"{key}:53-to-56-feedback-zero")
+            mapped_observation = True
+            continue
+
+        if (
+            source_value.ndim == 2
+            and source_value.shape[1] == 45
+            and target_value.shape[1] == 53
+            and source_value.shape[0] == target_value.shape[0]
+        ):
+            merged = target_value.clone()
+            merged[:, :33] = source_value[:, :33]
+            merged[:, 33:37].normal_(mean=0.0, std=0.01)
+            merged[:, 37:49] = source_value[:, 33:45]
+            merged[:, 49:53].normal_(mean=0.0, std=0.01)
+            target[key] = merged
+            transferred.append(f"{key}:45-to-53-segmented")
+            mapped_observation = True
+            continue
+
+        if (
+            source_value.ndim == 2
+            and source_value.shape[1] == 53
+            and target_value.shape[1] == 45
+            and source_value.shape[0] == target_value.shape[0]
+        ):
+            merged = target_value.clone()
+            merged[:, :33] = source_value[:, :33]
+            merged[:, 33:45] = source_value[:, 37:49]
+            target[key] = merged
+            transferred.append(f"{key}:53-to-45-segmented")
+            mapped_observation = True
+            continue
+
+        if (
+            source_value.ndim == 2
+            and source_value.shape[0] == 12
+            and target_value.shape[0] == 16
+            and source_value.shape[1] == target_value.shape[1]
+        ):
+            merged = target_value.clone()
+            merged[:12] = source_value
+            merged[12:16].normal_(mean=0.0, std=0.01)
+            target[key] = merged
+            transferred.append(f"{key}:12-to-16-rows")
+            mapped_output = True
+            continue
+
+        if (
+            source_value.ndim == 2
+            and source_value.shape[0] == 16
+            and target_value.shape[0] == 12
+            and source_value.shape[1] == target_value.shape[1]
+        ):
+            target[key] = source_value[:12].clone()
+            transferred.append(f"{key}:16-to-12-rows")
+            mapped_output = True
+            continue
+
+        if (
+            source_value.ndim == 1
+            and source_value.shape[0] == 12
+            and target_value.shape[0] == 16
+        ):
+            merged = target_value.clone()
+            merged[:12] = source_value
+            merged[12:16].zero_()
+            target[key] = merged
+            transferred.append(f"{key}:12-to-16-bias")
+            mapped_output = True
+            continue
+
+        if (
+            source_value.ndim == 1
+            and source_value.shape[0] == 16
+            and target_value.shape[0] == 12
+        ):
+            target[key] = source_value[:12].clone()
+            transferred.append(f"{key}:16-to-12-bias")
+            mapped_output = True
+
+    estimator_transferred = []
+    for key, source_value in source.items():
+        if not key.startswith("estimator.") or key not in target:
+            continue
+        target_value = target[key]
+        if source_value.shape != target_value.shape:
+            raise RuntimeError(
+                f"HIM estimator transfer shape mismatch for {key}: "
+                f"{source_value.shape} -> {target_value.shape}"
+            )
+        target[key] = source_value.to(dtype=target_value.dtype)
+        estimator_transferred.append(key)
+
+    for key, source_value in source.items():
+        if not key.startswith("critic.") or key not in target:
+            continue
+        target_value = target[key]
+        source_value = source_value.to(dtype=target_value.dtype)
+        if source_value.shape == target_value.shape:
+            target[key] = source_value
+            critic_transferred.append(f"{key}:exact")
+        elif (
+            key == "critic.0.weight"
+            and source_value.ndim == 2
+            and source_value.shape[0] == target_value.shape[0]
+            and source_value.shape[1] == 53
+            and target_value.shape[1] == 243
+        ):
+            merged = target_value.clone()
+            merged[:, :53] = source_value
+            merged[:, 53:].zero_()
+            target[key] = merged
+            critic_transferred.append(
+                f"{key}:53-to-243-feedback-fullterrain-zero"
+            )
+        elif (
+            key == "critic.0.weight"
+            and source_value.ndim == 2
+            and source_value.shape[0] == target_value.shape[0]
+            and source_value.shape[1] == 53
+            and target_value.shape[1] == 88
+        ):
+            merged = target_value.clone()
+            merged[:, :53] = source_value
+            merged[:, 53:].zero_()
+            target[key] = merged
+            critic_transferred.append(f"{key}:53-to-88-feedback-terrain-zero")
+        elif (
+            key == "critic.0.weight"
+            and source_value.ndim == 2
+            and source_value.shape[0] == target_value.shape[0]
+            and source_value.shape[1] == 57
+            and target_value.shape[1] == 88
+        ):
+            merged = target_value.clone()
+            merged[:, :56] = source_value[:, :56]
+            merged[:, 56:].zero_()
+            target[key] = merged
+            critic_transferred.append(f"{key}:57-to-88-terrain-zero")
+
+    if not mapped_observation or not mapped_output or not mapped_normalizer:
+        raise RuntimeError(
+            "ATEC actor transfer contract mismatch; "
+            f"mapped_observation={mapped_observation}, "
+            f"mapped_output={mapped_output}, "
+            f"mapped_normalizer={mapped_normalizer}, "
+            f"transferred={transferred}"
+        )
+    policy.load_state_dict(target, strict=True)
+    print(f"[INFO] ATEC actor-only transfer from: {checkpoint_path}")
+    print(f"[INFO] ATEC transferred tensors: {transferred}")
+    print(f"[INFO] ATEC critic warm-start tensors: {critic_transferred}")
+    print(f"[INFO] HIM estimator warm-start tensors: {estimator_transferred}")
+
+
+def load_wheel_teacher_actor(runner: OnPolicyRunner, checkpoint_path: str) -> None:
+    """Transfer a learned 4-D wheel actor into the final 16-D Skill actor."""
+
+    payload = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    source = payload.get("model_state_dict", payload)
+    policy = runner.alg.policy
+    target = policy.state_dict()
+    transferred = []
+    actor_normalizer_state = {}
+
+    for key, source_value in source.items():
+        if key.startswith("actor_obs_normalizer."):
+            actor_normalizer_state[key.removeprefix("actor_obs_normalizer.")] = (
+                source_value
+            )
+            continue
+        if not key.startswith("actor.") or key not in target:
+            continue
+        target_value = target[key]
+        source_value = source_value.to(dtype=target_value.dtype)
+        if source_value.shape == target_value.shape:
+            target[key] = source_value
+            transferred.append(f"{key}:exact")
+            continue
+        if (
+            source_value.ndim == 2
+            and source_value.shape[0] == 4
+            and target_value.shape[0] == 16
+            and source_value.shape[1] == target_value.shape[1]
+        ):
+            merged = target_value.clone()
+            merged[:12].zero_()
+            merged[12:16] = source_value
+            target[key] = merged
+            transferred.append(f"{key}:wheel-rows-12-16")
+            continue
+        if (
+            source_value.ndim == 1
+            and source_value.shape[0] == 4
+            and target_value.shape[0] == 16
+        ):
+            merged = target_value.clone()
+            merged[:12].zero_()
+            merged[12:16] = source_value
+            target[key] = merged
+            transferred.append(f"{key}:wheel-bias-12-16")
+
+    required = {
+        "actor.0.weight:exact",
+        "actor.4.weight:wheel-rows-12-16",
+        "actor.4.bias:wheel-bias-12-16",
+    }
+    missing = required.difference(transferred)
+    if missing or not actor_normalizer_state:
+        raise RuntimeError(
+            "Wheel teacher actor transfer contract mismatch; missing "
+            + ", ".join(sorted(missing))
+            + f"; actor normalizer keys={sorted(actor_normalizer_state)}"
+        )
+    policy.load_state_dict(target, strict=True)
+    actor_normalizer = getattr(policy, "actor_obs_normalizer", None)
+    if actor_normalizer is None:
+        raise RuntimeError("Target policy has no actor observation normalizer")
+    actor_normalizer.load_state_dict(actor_normalizer_state, strict=True)
+    transferred.extend(
+        f"actor_obs_normalizer.{key}:exact" for key in actor_normalizer_state
+    )
+    print(f"[INFO] Wheel teacher actor transfer from: {checkpoint_path}")
+    print(f"[INFO] Wheel teacher transferred tensors: {transferred}")
 
 
 def freeze_transferred_actor(runner: OnPolicyRunner, physical_action_dim: int) -> None:
@@ -440,6 +1555,132 @@ def freeze_transferred_actor(runner: OnPolicyRunner, physical_action_dim: int) -
         f"[INFO] Transfer freeze active: hidden actor and first {protected} action rows are fixed; "
         f"{output_layer.out_features - protected} upper-layer rows remain trainable."
     )
+
+
+def protect_transferred_action_rows_only(
+    runner: OnPolicyRunner, physical_action_dim: int
+) -> None:
+    """Keep zero leg-output rows fixed while adapting shared yaw features."""
+
+    policy = runner.alg.policy
+    linear_layers = [
+        module for module in policy.actor.modules() if isinstance(module, torch.nn.Linear)
+    ]
+    if not linear_layers:
+        raise RuntimeError("Actor has no linear output layer to protect.")
+    output_layer = linear_layers[-1]
+    protected = int(max(0, min(physical_action_dim, output_layer.out_features)))
+    output_layer.weight.register_hook(
+        lambda grad: torch.cat(
+            [torch.zeros_like(grad[:protected]), grad[protected:]], dim=0
+        )
+    )
+    if output_layer.bias is not None:
+        output_layer.bias.register_hook(
+            lambda grad: torch.cat(
+                [torch.zeros_like(grad[:protected]), grad[protected:]], dim=0
+            )
+        )
+    noise_parameter = getattr(policy, "std", getattr(policy, "log_std", None))
+    if noise_parameter is not None:
+        noise_parameter.register_hook(
+            lambda grad: torch.cat(
+                [torch.zeros_like(grad[:protected]), grad[protected:]], dim=0
+            )
+        )
+    print(
+        f"[INFO] Output-row protection active: first {protected} rows fixed; "
+        "shared actor features and observation normalization remain trainable."
+    )
+
+
+def train_feedback_input_only(
+    runner: OnPolicyRunner, transferred_observation_dim: int | None = None
+) -> None:
+    """Protect a transferred actor and learn only appended feedback columns."""
+
+    policy = runner.alg.policy
+    linear_layers = [
+        module for module in policy.actor.modules()
+        if isinstance(module, torch.nn.Linear)
+    ]
+    if not linear_layers:
+        raise RuntimeError("Actor has no linear input layer to adapt")
+    input_layer = linear_layers[0]
+    if transferred_observation_dim is None:
+        transferred_observation_dim = {
+            47: 45,
+            56: 53,
+            88: 53,
+            243: 53,
+        }.get(input_layer.in_features)
+    if transferred_observation_dim is None:
+        raise RuntimeError(
+            "Cannot infer the transferred observation prefix for "
+            f"{input_layer.in_features} actor inputs"
+        )
+    if input_layer.in_features <= transferred_observation_dim:
+        raise RuntimeError(
+            "Feedback-only adaptation requires appended observation columns; "
+            f"got {input_layer.in_features} <= {transferred_observation_dim}"
+        )
+    for parameter in policy.actor.parameters():
+        parameter.requires_grad_(False)
+    input_layer.weight.requires_grad_(True)
+    input_layer.weight.register_hook(
+        lambda grad: torch.cat(
+            (
+                torch.zeros_like(grad[:, :transferred_observation_dim]),
+                grad[:, transferred_observation_dim:],
+            ),
+            dim=1,
+        )
+    )
+    print(
+        "[INFO] Feedback-input-only adaptation active: actor columns "
+        f"0:{transferred_observation_dim} and all downstream actor layers "
+        f"are fixed; columns {transferred_observation_dim}:"
+        f"{input_layer.in_features} are trainable."
+    )
+
+
+def zero_actor_output(runner: OnPolicyRunner) -> None:
+    """Start a residual policy exactly at its validated zero-residual anchor."""
+
+    policy = runner.alg.policy
+    linear_layers = [
+        module for module in policy.actor.modules() if isinstance(module, torch.nn.Linear)
+    ]
+    if not linear_layers:
+        raise RuntimeError("Actor has no linear output layer to zero.")
+    output_layer = linear_layers[-1]
+    with torch.no_grad():
+        output_layer.weight.zero_()
+        if output_layer.bias is not None:
+            output_layer.bias.zero_()
+    print(
+        f"[INFO] Actor output initialized to exact zero for {output_layer.out_features} residual actions."
+    )
+
+
+def scale_actor_output(runner: OnPolicyRunner, value: float) -> None:
+    """Preserve an initialized action pattern while bringing its logits in range."""
+
+    if not 0.0 < value <= 1.0:
+        raise ValueError("--actor_output_scale must be in (0, 1]")
+    linear_layers = [
+        module
+        for module in runner.alg.policy.actor.modules()
+        if isinstance(module, torch.nn.Linear)
+    ]
+    if not linear_layers:
+        raise RuntimeError("Actor has no linear output layer to scale.")
+    output_layer = linear_layers[-1]
+    with torch.no_grad():
+        output_layer.weight.mul_(value)
+        if output_layer.bias is not None:
+            output_layer.bias.mul_(value)
+    print(f"[INFO] Actor output layer scaled by {value:.6f} after initialization.")
 
 
 def override_action_std(runner: OnPolicyRunner, value: float) -> None:
@@ -1031,6 +2272,105 @@ def reset_physical_conditioner(runner: OnPolicyRunner) -> None:
     print("[INFO] Physical FiLM and option residual outputs reset to zero.")
 
 
+def copy_hybrid_skill_row(runner: OnPolicyRunner, source: int, target: int) -> None:
+    """Give a newly unmasked Skill a neutral learned-feature initialization."""
+
+    head = getattr(runner.alg.policy, "skill_head", None)
+    if head is None or not hasattr(head, "weight") or not hasattr(head, "bias"):
+        raise RuntimeError("Skill-row initialization requires TANDEMHybridActorCritic")
+    rows = int(head.weight.shape[0])
+    if source < 0 or source >= rows or target < 0 or target >= rows:
+        raise ValueError(f"Skill rows must be in [0, {rows - 1}]")
+    if source == target:
+        raise ValueError("Source and destination Skill rows must differ")
+    with torch.no_grad():
+        head.weight[target].copy_(head.weight[source])
+        head.bias[target].copy_(head.bias[source])
+    print(f"[INFO] Initialized hybrid Skill row {target} from row {source}.")
+
+
+def copy_hybrid_task_row(runner: OnPolicyRunner, source: int, target: int) -> None:
+    """Give a newly enabled Task a neutral learned-feature initialization."""
+
+    head = getattr(runner.alg.policy, "task_decision_head", None)
+    if head is None:
+        head = getattr(runner.alg.policy, "task_head", None)
+    if head is None or not hasattr(head, "weight") or not hasattr(head, "bias"):
+        raise RuntimeError("Task-row initialization requires TANDEMHybridActorCritic")
+    rows = int(head.weight.shape[0])
+    if source < 0 or source >= rows or target < 0 or target >= rows:
+        raise ValueError(f"Task rows must be in [0, {rows - 1}]")
+    if source == target:
+        raise ValueError("Source and destination Task rows must differ")
+    with torch.no_grad():
+        head.weight[target].copy_(head.weight[source])
+        head.bias[target].copy_(head.bias[source])
+    print(f"[INFO] Initialized hybrid Task row {target} from row {source}.")
+
+
+def initialize_task_a_alignment_rows(runner: OnPolicyRunner) -> None:
+    """Open the learned route-alignment options without a -4 logit barrier."""
+
+    policy = runner.alg.policy
+    task_head = getattr(policy, "task_head", None)
+    skill_head = getattr(policy, "skill_head", None)
+    if task_head is None or skill_head is None:
+        raise RuntimeError("Task-A alignment initialization requires TANDEMHybridActorCritic")
+    with torch.no_grad():
+        task_head.weight[2].copy_(task_head.weight[0])
+        task_head.bias[2].copy_(task_head.bias[0])
+        for target in (3, 4):
+            skill_head.weight[target].copy_(skill_head.weight[1])
+            skill_head.bias[target].copy_(skill_head.bias[1])
+    print("[INFO] Initialized Task 2 from Task 0 and Skills 3/4 from Skill 1.")
+
+
+def initialize_task_a_drive_rows(runner: OnPolicyRunner) -> None:
+    """Open drive options when expanding a learned left/right curriculum."""
+
+    policy = runner.alg.policy
+    task_head = getattr(policy, "task_head", None)
+    skill_head = getattr(policy, "skill_head", None)
+    if task_head is None or skill_head is None:
+        raise RuntimeError(
+            "Task-A drive initialization requires TANDEMHybridActorCritic"
+        )
+    with torch.no_grad():
+        task_head.weight[0].copy_(task_head.weight[2])
+        task_head.bias[0].copy_(task_head.bias[2])
+        skill_head.weight[1].copy_(
+            0.5 * (skill_head.weight[3] + skill_head.weight[4])
+        )
+        skill_head.bias[1].copy_(
+            0.5 * (skill_head.bias[3] + skill_head.bias[4])
+        )
+    print(
+        "[INFO] Initialized Task 0 from Task 2 and Skill 1 from the "
+        "mean of Skills 3/4."
+    )
+
+
+def initialize_task_a_traversal_rows(runner: OnPolicyRunner) -> None:
+    """Open terrain traversal rows when expanding drive/turn to full Task A."""
+
+    policy = runner.alg.policy
+    task_head = getattr(policy, "task_head", None)
+    skill_head = getattr(policy, "skill_head", None)
+    if task_head is None or skill_head is None:
+        raise RuntimeError(
+            "Task-A traversal initialization requires TANDEMHybridActorCritic"
+        )
+    with torch.no_grad():
+        task_head.weight[1].copy_(task_head.weight[0])
+        task_head.bias[1].copy_(task_head.bias[0])
+        for target in (2, 5):
+            skill_head.weight[target].copy_(skill_head.weight[1])
+            skill_head.bias[target].copy_(skill_head.bias[1])
+    print(
+        "[INFO] Initialized Task 1 from Task 0 and Skills 2/5 from Skill 1."
+    )
+
+
 def reset_tactic_successor(runner: OnPolicyRunner) -> None:
     """Restart transition grounding without discarding the learned hierarchy."""
 
@@ -1080,6 +2420,10 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     # override configurations with non-hydra CLI arguments
     agent_cfg = cli_args.update_rsl_rl_cfg(agent_cfg, args_cli)
     env_cfg.scene.num_envs = args_cli.num_envs if args_cli.num_envs is not None else env_cfg.scene.num_envs
+    if args_cli.max_init_terrain_level is not None:
+        if not hasattr(env_cfg.scene, "terrain"):
+            raise ValueError("--max_init_terrain_level requires a terrain scene")
+        env_cfg.scene.terrain.max_init_terrain_level = int(args_cli.max_init_terrain_level)
     agent_cfg.max_iterations = (
         args_cli.max_iterations if args_cli.max_iterations is not None else agent_cfg.max_iterations
     )
@@ -1296,7 +2640,17 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     start_time = time.time()
 
     # wrap around environment for rsl-rl
-    env = RslRlVecEnvWrapper(env, clip_actions=agent_cfg.clip_actions)
+    if getattr(env_cfg, "tandem_mjlab_b2w_action_order", False):
+        vec_env_cls = MJLabB2WActionOrderVecEnvWrapper
+    elif getattr(env_cfg, "tandem_only_positive_rewards", False):
+        vec_env_cls = HIMLocoPositiveRewardVecEnvWrapper
+    else:
+        vec_env_cls = RslRlVecEnvWrapper
+    env = vec_env_cls(env, clip_actions=agent_cfg.clip_actions)
+    if vec_env_cls is HIMLocoPositiveRewardVecEnvWrapper:
+        print("[INFO] HIMLoco only_positive_rewards=True is active.")
+    elif vec_env_cls is MJLabB2WActionOrderVecEnvWrapper:
+        print("[INFO] Source-exact mjlab B2-W action ordering is active.")
     if args_cli.multi_teacher:
         from quadruped_arm.tasks.manager_based.maniploco.mdp.multi_teacher import (
             MultiTeacherVecEnv,
@@ -1325,6 +2679,56 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     runner.add_git_repo_to_log(__file__)
     if args_cli.partial_init_checkpoint:
         load_partial_policy(runner, args_cli.partial_init_checkpoint)
+    if args_cli.task_a_heading_expert_checkpoint:
+        load_task_a_heading_expert(
+            runner, args_cli.task_a_heading_expert_checkpoint
+        )
+    if args_cli.atec_actor_checkpoint:
+        if args_cli.partial_init_checkpoint:
+            raise ValueError(
+                "--atec_actor_checkpoint and --partial_init_checkpoint are mutually exclusive"
+            )
+        load_atec_actor_only(runner, args_cli.atec_actor_checkpoint)
+    if args_cli.mjlab_b2w_actor_checkpoint:
+        if args_cli.partial_init_checkpoint or args_cli.atec_actor_checkpoint:
+            raise ValueError(
+                "--mjlab_b2w_actor_checkpoint is mutually exclusive with "
+                "other actor initialization loaders"
+            )
+        load_mjlab_b2w_actor(runner, args_cli.mjlab_b2w_actor_checkpoint)
+    if args_cli.wheel_teacher_actor_checkpoint:
+        if (
+            args_cli.partial_init_checkpoint
+            or args_cli.atec_actor_checkpoint
+            or args_cli.mjlab_b2w_actor_checkpoint
+        ):
+            raise ValueError(
+                "--wheel_teacher_actor_checkpoint is mutually exclusive with other partial loaders"
+            )
+        load_wheel_teacher_actor(runner, args_cli.wheel_teacher_actor_checkpoint)
+    if args_cli.zero_actor_output:
+        if (
+            args_cli.atec_actor_checkpoint
+            or args_cli.mjlab_b2w_actor_checkpoint
+            or args_cli.wheel_teacher_actor_checkpoint
+            or args_cli.resume_checkpoint
+            or agent_cfg.resume
+        ):
+            raise ValueError(
+                "--zero_actor_output supports fresh or partial-init runs, but not "
+                "actor-only loaders or resume"
+            )
+        zero_actor_output(runner)
+    if args_cli.actor_output_scale is not None:
+        if args_cli.zero_actor_output:
+            raise ValueError(
+                "--actor_output_scale and --zero_actor_output are mutually exclusive"
+            )
+        if not args_cli.partial_init_checkpoint:
+            raise ValueError(
+                "--actor_output_scale currently requires --partial_init_checkpoint"
+            )
+        scale_actor_output(runner, args_cli.actor_output_scale)
     if args_cli.tactic_init_checkpoint:
         if not isinstance(runner.alg.policy, TACTICActorCritic):
             raise RuntimeError(
@@ -1340,8 +2744,17 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         print(f"[INFO] Verified migrated tensors: {copied}")
     if args_cli.flat_skill_checkpoint:
         load_flat_skills_into_hierarchy(runner, args_cli.flat_skill_checkpoint)
+    if args_cli.freeze_transferred_actor and args_cli.protect_transferred_action_rows_only:
+        raise ValueError(
+            "--freeze_transferred_actor and --protect_transferred_action_rows_only "
+            "are mutually exclusive"
+        )
     if args_cli.freeze_transferred_actor:
         freeze_transferred_actor(runner, args_cli.physical_action_dim)
+    if args_cli.protect_transferred_action_rows_only:
+        protect_transferred_action_rows_only(runner, args_cli.physical_action_dim)
+    if args_cli.feedback_input_only:
+        train_feedback_input_only(runner)
     # load the checkpoint
     if args_cli.resume_checkpoint or agent_cfg.resume or agent_cfg.algorithm.class_name == "Distillation":
         print(f"[INFO]: Loading model checkpoint from: {resume_path}")
@@ -1355,6 +2768,35 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
                 raise ValueError("--resume_iteration_override must be non-negative")
             runner.current_learning_iteration = args_cli.resume_iteration_override
             print(f"[INFO] Resume iteration overridden to: {runner.current_learning_iteration}")
+    if isinstance(runner.alg, TANDEMAnchoredPPO):
+        if not args_cli.resume_checkpoint:
+            raise ValueError(
+                "TANDEMAnchoredPPO requires --resume_checkpoint so its frozen "
+                "source-policy anchor is explicit."
+            )
+        runner.alg.set_anchor_from_current_policy()
+    copy_source = args_cli.copy_hybrid_skill_row_from
+    copy_target = args_cli.copy_hybrid_skill_row_to
+    if (copy_source is None) != (copy_target is None):
+        raise ValueError(
+            "--copy_hybrid_skill_row_from and --copy_hybrid_skill_row_to must be used together"
+        )
+    if copy_source is not None:
+        copy_hybrid_skill_row(runner, copy_source, copy_target)
+    task_copy_source = args_cli.copy_hybrid_task_row_from
+    task_copy_target = args_cli.copy_hybrid_task_row_to
+    if (task_copy_source is None) != (task_copy_target is None):
+        raise ValueError(
+            "--copy_hybrid_task_row_from and --copy_hybrid_task_row_to must be used together"
+        )
+    if task_copy_source is not None:
+        copy_hybrid_task_row(runner, task_copy_source, task_copy_target)
+    if args_cli.initialize_task_a_alignment_rows:
+        initialize_task_a_alignment_rows(runner)
+    if args_cli.initialize_task_a_drive_rows:
+        initialize_task_a_drive_rows(runner)
+    if args_cli.initialize_task_a_traversal_rows:
+        initialize_task_a_traversal_rows(runner)
     if args_cli.reset_physical_conditioner:
         reset_physical_conditioner(runner)
     if args_cli.reset_tactic_successor:
@@ -1375,6 +2817,40 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         )
     else:
         configure_structured_training_stage(runner, args_cli.training_stage)
+    if args_cli.freeze_task_a_expert_trunks and args_cli.freeze_task_a_experts:
+        raise ValueError(
+            "--freeze_task_a_expert_trunks and --freeze_task_a_experts are mutually exclusive"
+        )
+    if args_cli.freeze_task_a_expert_trunks:
+        freeze_task_a_expert_trunks(runner)
+    if args_cli.freeze_task_a_experts:
+        freeze_task_a_experts(runner)
+    if args_cli.freeze_hybrid_task_family:
+        freeze_hybrid_task_family(runner)
+    if args_cli.hybrid_terrain_task_head_only:
+        train_hybrid_terrain_task_head_only(runner)
+    if (
+        args_cli.hybrid_termination_only
+        and args_cli.hybrid_joint_option_termination_heads
+    ):
+        raise ValueError(
+            "--hybrid_termination_only and "
+            "--hybrid_joint_option_termination_heads are mutually exclusive"
+        )
+    if args_cli.hybrid_termination_only:
+        train_hybrid_termination_only(runner)
+    if args_cli.hybrid_joint_option_termination_heads:
+        train_hybrid_joint_option_termination_heads(runner)
+    if args_cli.reset_hybrid_terrain_task_normalizer:
+        policy = runner.alg.policy
+        reset = getattr(policy, "reset_terrain_task_normalizer", None)
+        if reset is None:
+            raise RuntimeError(
+                "--reset_hybrid_terrain_task_normalizer requires a hybrid "
+                "policy with a separate terrain Task normalizer"
+            )
+        reset()
+        print("[INFO] Hybrid terrain Task normalizer reset for a fresh stage.")
     if args_cli.action_std_override is not None:
         override_action_std(runner, args_cli.action_std_override)
     if args_cli.leg_action_std_override is not None:
@@ -1387,8 +2863,9 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     dump_yaml(os.path.join(log_dir, "params", "agent.yaml"), agent_cfg)
 
     # run training
-    randomize_initial_episode_age = not isinstance(
-        runner.alg.policy, TACTICActorCritic
+    randomize_initial_episode_age = (
+        not isinstance(runner.alg.policy, TACTICActorCritic)
+        and not getattr(env_cfg, "tandem_disable_random_episode_age", False)
     )
     runner.learn(
         num_learning_iterations=agent_cfg.max_iterations,

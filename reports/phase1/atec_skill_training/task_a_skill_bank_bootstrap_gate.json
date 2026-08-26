@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "gate_id": "task_a_fixed_seed_bootstrap_20260822",
+  "production_qualified": false,
+  "scope": "simulation_fixed_seed_upper_ppo_bootstrap_only",
+  "reason": "User-authorized temporary relaxation to integrate and learn the complete Task A before final robustness work.",
+  "evidence": {
+    "hold_public_task_a_actor_seed0": "64/64; max 2 s displacement 0.098 m, max tilt 0.068 rad, max wheel speed 5.98 rad/s",
+    "public_unified_locomotion_sequence_seed0_seed42": "32/32 original strict sequence gate; forward-turn-forward-hold through the 16-D hierarchy interface",
+    "slope_bidirectional_seed42_seed17": "249/256",
+    "align_left_multiseed": "191/192 strict hard-12-rad/s; 192/192 functional tracking across seeds 0,42,123",
+    "align_right_multiseed": "192/192 strict across seeds 0,42,123",
+    "stairs_up_split_seed42": "32/32 across Task-A levels 10 and 12 through Skill 5 and the 17-D hierarchy interface",
+    "stairs_down_split_seed42": "32/32 across Task-A levels 11 and 13 through Skill 6 and the 17-D hierarchy interface",
+    "upper_ppo_17d_smoke": "one completed PPO update, 16 environments and 384 timesteps"
+  },
+  "known_failures": [
+    "Split stair Skills have only seed-42 evidence and remain below the final multi-seed robustness gate.",
+    "Left alignment has one isolated 12.73 rad/s contact-dynamics spike; all 192 trials passed yaw tracking, direction, drift, and tilt gates.",
+    "Integrated Skill Bank sequence passed seeds 0 and 42, but additional seeds and Task-A terrain-route regression remain required.",
+    "The unified public actor sequence still has contact-dynamics wheel peaks: seed 0 has 7/16 environments <=14 rad/s and maximum 19.35 rad/s; seed 42 has 12/16 <=14 rad/s and maximum 16.46 rad/s over 400 control steps.",
+    "StairsUp has instantaneous contact peaks up to 32.27 rad/s despite maximum environment-level p99 of 12.95 rad/s; StairsDown peaks at 16.96 rad/s with p99 at 9.82 rad/s.",
+    "The 50 rad/s stair evaluator ceiling is a public simulation actuator ceiling, not a real B2-W safety limit."
+  ]
+}

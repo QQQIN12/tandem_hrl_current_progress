@@ -1,0 +1,511 @@
+{
+  "schema": "tandem.task_a.wheeloutputonly_densesafe_checkpoint_screen.v1",
+  "pid": 1583558,
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/eval/20260825_wheeloutputonly_densesafe_full15_checkpoint_screen_seed42.exit",
+  "exit_code": 0,
+  "reports": [
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/wheeloutputonly_densesafe_model0_full15_segments_seed42_env300_steps600.json",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/wheeloutputonly_densesafe_model2_full15_segments_seed42_env300_steps600.json",
+    "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/wheeloutputonly_densesafe_model4_full15_segments_seed42_env300_steps600.json"
+  ],
+  "all_executed": true,
+  "results": [
+    {
+      "iteration": 0,
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_wheeloutputonly_densesafe/2026-08-25_03-17-55_20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42/model_0.pt",
+      "summary": {
+        "checkpoint": "model_0.pt",
+        "seed": 42,
+        "command_wz_radps": 0.0,
+        "observed_initial_command_wz_min_radps": 0.0,
+        "observed_initial_command_wz_max_radps": 0.0,
+        "command_contract_max_error": 0.0,
+        "steps": 600,
+        "levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "keep_reset_perturbations": false,
+        "fixed_yaw": null,
+        "fixed_lateral": null,
+        "pass": 220,
+        "total": 300,
+        "failures": 0,
+        "max_lateral_m": 4.034987926483154,
+        "max_yaw_rad": 1.077883005142212,
+        "max_tilt_rad": 0.6720120906829834,
+        "wheel_p99_max_radps": 15.88247299194336,
+        "wheel_peak_radps": 37.424415588378906,
+        "per_level": {
+          "0": {
+            "family": "flat",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 6.472015380859375
+          },
+          "1": {
+            "family": "flat",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 6.4023284912109375
+          },
+          "2": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.8130111694335938
+          },
+          "3": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.519020080566406
+          },
+          "4": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.5928497314453125
+          },
+          "5": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.8865013122558594
+          },
+          "6": {
+            "family": "slope_regular",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 7.66947078704834
+          },
+          "7": {
+            "family": "slope_inverted",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.19114351272583
+          },
+          "8": {
+            "family": "slope_regular",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 7.739654541015625
+          },
+          "9": {
+            "family": "slope_inverted",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.5412445068359375
+          },
+          "10": {
+            "family": "stairs_regular",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.4998245239257812
+          },
+          "11": {
+            "family": "stairs_inverted",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.0934829711914062
+          },
+          "12": {
+            "family": "stairs_regular",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.8999786376953125
+          },
+          "13": {
+            "family": "stairs_inverted",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 0.3234100341796875
+          },
+          "14": {
+            "family": "flat",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 5.9905242919921875
+          }
+        },
+        "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/wheeloutputonly_densesafe_model0_full15_segments_seed42_env300_steps600.csv"
+      },
+      "passed_execution": true
+    },
+    {
+      "iteration": 2,
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_wheeloutputonly_densesafe/2026-08-25_03-17-55_20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42/model_2.pt",
+      "summary": {
+        "checkpoint": "model_2.pt",
+        "seed": 42,
+        "command_wz_radps": 0.0,
+        "observed_initial_command_wz_min_radps": 0.0,
+        "observed_initial_command_wz_max_radps": 0.0,
+        "command_contract_max_error": 0.0,
+        "steps": 600,
+        "levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "keep_reset_perturbations": false,
+        "fixed_yaw": null,
+        "fixed_lateral": null,
+        "pass": 220,
+        "total": 300,
+        "failures": 40,
+        "max_lateral_m": 1.0862053632736206,
+        "max_yaw_rad": 0.6940904855728149,
+        "max_tilt_rad": 0.5808260440826416,
+        "wheel_p99_max_radps": 18.459409713745117,
+        "wheel_peak_radps": 37.9101676940918,
+        "per_level": {
+          "0": {
+            "family": "flat",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 6.3480224609375
+          },
+          "1": {
+            "family": "flat",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 6.49151611328125
+          },
+          "2": {
+            "family": "rough",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.2690582275390625
+          },
+          "3": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.874641418457031
+          },
+          "4": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.625164031982422
+          },
+          "5": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.23516845703125
+          },
+          "6": {
+            "family": "slope_regular",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 7.676754951477051
+          },
+          "7": {
+            "family": "slope_inverted",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.833739757537842
+          },
+          "8": {
+            "family": "slope_regular",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 7.701488494873047
+          },
+          "9": {
+            "family": "slope_inverted",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.0415077209472656
+          },
+          "10": {
+            "family": "stairs_regular",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.07025146484375
+          },
+          "11": {
+            "family": "stairs_inverted",
+            "pass": 0,
+            "total": 20,
+            "failures": 20,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 1.17303466796875
+          },
+          "12": {
+            "family": "stairs_regular",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.4912338256835938
+          },
+          "13": {
+            "family": "stairs_inverted",
+            "pass": 0,
+            "total": 20,
+            "failures": 20,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 0.41591644287109375
+          },
+          "14": {
+            "family": "flat",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 5.9961395263671875
+          }
+        },
+        "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/wheeloutputonly_densesafe_model2_full15_segments_seed42_env300_steps600.csv"
+      },
+      "passed_execution": true
+    },
+    {
+      "iteration": 4,
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_wheeloutputonly_densesafe/2026-08-25_03-17-55_20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42/model_4.pt",
+      "summary": {
+        "checkpoint": "model_4.pt",
+        "seed": 42,
+        "command_wz_radps": 0.0,
+        "observed_initial_command_wz_min_radps": 0.0,
+        "observed_initial_command_wz_max_radps": 0.0,
+        "command_contract_max_error": 0.0,
+        "steps": 600,
+        "levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "keep_reset_perturbations": false,
+        "fixed_yaw": null,
+        "fixed_lateral": null,
+        "pass": 140,
+        "total": 300,
+        "failures": 0,
+        "max_lateral_m": 2.8108959197998047,
+        "max_yaw_rad": 0.6482329964637756,
+        "max_tilt_rad": 0.6631386280059814,
+        "wheel_p99_max_radps": 17.47017478942871,
+        "wheel_peak_radps": 41.90489196777344,
+        "per_level": {
+          "0": {
+            "family": "flat",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 6.5853118896484375
+          },
+          "1": {
+            "family": "flat",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 6.650764465332031
+          },
+          "2": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.697723388671875
+          },
+          "3": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.544181823730469
+          },
+          "4": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.609600067138672
+          },
+          "5": {
+            "family": "rough",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 4.875743865966797
+          },
+          "6": {
+            "family": "slope_regular",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 7.780648231506348
+          },
+          "7": {
+            "family": "slope_inverted",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.533905029296875
+          },
+          "8": {
+            "family": "slope_regular",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 7.802070617675781
+          },
+          "9": {
+            "family": "slope_inverted",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.416126251220703
+          },
+          "10": {
+            "family": "stairs_regular",
+            "pass": 20,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.54583740234375
+          },
+          "11": {
+            "family": "stairs_inverted",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 2.7943496704101562
+          },
+          "12": {
+            "family": "stairs_regular",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 3.3269805908203125
+          },
+          "13": {
+            "family": "stairs_inverted",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 0.29361724853515625
+          },
+          "14": {
+            "family": "flat",
+            "pass": 0,
+            "total": 20,
+            "failures": 0,
+            "unique_initial_signatures": 1,
+            "progress_median_m": 5.9937591552734375
+          }
+        },
+        "out_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/wheeloutputonly_densesafe_model4_full15_segments_seed42_env300_steps600.csv"
+      },
+      "passed_execution": true
+    }
+  ],
+  "qualification_rule": "Only all-11 behavior and all-11 wheel-p99 <=12 checkpoints enter paired signed-command evaluation.",
+  "interpretation_limit": "Fixed seed screen only; no Skill acceptance claim."
+}

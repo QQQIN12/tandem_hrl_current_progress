@@ -1,0 +1,69 @@
+{
+  "schema": "tandem.task_a.canonical_leganchored_wheelsafe_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceCanonicalLegAnchoredWheelSafeSkill-v0",
+  "passed": true,
+  "policy_shape": [
+    256,
+    246
+  ],
+  "critic_shape": [
+    256,
+    243
+  ],
+  "action_shape": [
+    256,
+    16
+  ],
+  "command_partition": {
+    "straight_count": 128,
+    "positive_arc_count": 64,
+    "negative_arc_count": 64,
+    "partition_error_count": 0
+  },
+  "algorithm": {
+    "class": "TANDEMAnchoredPPO",
+    "anchor_kl_coef": 2.5,
+    "anchor_action_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "unanchored_wheel_action_indices": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "anchor_env_remainders": [
+      0,
+      1
+    ],
+    "ppo_env_remainders": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "wheel_command_barrier": {
+    "function": "wheel_command_excess_normalized_l2",
+    "weight": -2.0,
+    "raw_action_limit": 2.0,
+    "official_scale": 5.0,
+    "processed_command_soft_limit_radps": 10.0
+  },
+  "asset_or_physics_changed": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "route_adapter": false,
+  "interpretation_limit": "Live contract only; no optimizer, behavior, or Skill claim."
+}

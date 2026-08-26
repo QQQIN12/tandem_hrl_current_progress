@@ -1,0 +1,188 @@
+{
+  "status": "complete",
+  "test_kind": "validated_c0_handoff_grasp_reset_with_open_negative_control",
+  "counts_as_learned_policy_evaluation": false,
+  "counts_as_placement_success": false,
+  "curriculum_reset_assistance": true,
+  "object_pose_writes_after_reset_initialization": 1,
+  "object_pose_writes_during_hold_or_open": 0,
+  "hidden_attachment_or_constraint": false,
+  "physics_parameter_sweep": false,
+  "snapshot_source": "reports/phase2/static_place_handoff_snapshot_single_seed80_retry1/summary.json",
+  "snapshot_source_was_true_secure_lift_handoff": true,
+  "reconstruction_frame": "robot_root_relative",
+  "seed": 81,
+  "num_envs": 8,
+  "hold_steps": 90,
+  "open_steps": 60,
+  "pass_criteria": {
+    "hold_bilateral_seen": true,
+    "hold_secure_seen": true,
+    "hold_end_bilateral_and_secure": true,
+    "minimum_bilateral_streak_steps": 8,
+    "final_bilateral_and_secure_after_open": false,
+    "minimum_object_descent_after_open_m": 0.02,
+    "termination_rows": 0
+  },
+  "passed_envs": 0,
+  "pass_rate": 0.0,
+  "per_env_pass": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "hold_bilateral_memory": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "hold_secure_memory": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "hold_end_bilateral": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "hold_end_secure": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "max_bilateral_streak": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "max_hold_slip_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "final_bilateral_after_open": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "final_secure_after_open": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "object_descent_after_open_m": [
+    0.005478799343109131,
+    0.0054146647453308105,
+    0.005431234836578369,
+    0.0055863261222839355,
+    0.005464673042297363,
+    0.005504906177520752,
+    0.005241811275482178,
+    0.005437195301055908
+  ],
+  "final_open_finger_target_error_m": [
+    0.002570290816947818,
+    0.0025724254082888365,
+    0.002570207230746746,
+    0.002570285927504301,
+    0.0025684500578790903,
+    0.0025710526388138533,
+    0.002568972995504737,
+    0.0025716484524309635
+  ],
+  "hold_termination_rows": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "open_termination_rows": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "max_base_tilt_rad": [
+    0.09148380905389786,
+    0.09114468097686768,
+    0.08955619484186172,
+    0.09027845412492752,
+    0.08973637223243713,
+    0.08832066506147385,
+    0.08308768272399902,
+    0.0893852710723877
+  ],
+  "root_relative_object_position": [
+    -0.3962738513946533,
+    0.008324467577040195,
+    0.3549906015396118
+  ],
+  "root_relative_object_quaternion": [
+    0.880313515663147,
+    -0.46793386340141296,
+    0.004433274269104004,
+    -0.07788792997598648
+  ],
+  "arm_action": [
+    -0.5272933840751648,
+    -0.60885089635849,
+    0.392632395029068,
+    -0.1286776214838028,
+    0.5978578329086304,
+    -0.04071570932865143
+  ]
+}

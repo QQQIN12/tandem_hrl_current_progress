@@ -1,0 +1,29 @@
+{
+  "schema": "tandem.task_a.turn_hold_branch_decision.v1",
+  "source_turn_candidate": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-33-46_unified_turn_canonical243_driftl1_wheelexcess_final_from_contm14_15_env2048_seed42/model_14.pt",
+  "turn_hold_candidate": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_hold/2026-08-24_19-44-38_unified_turnhold243_from_driftfinal14_mixedcmd20_env2048_seed42/model_19.pt",
+  "training_run": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_hold/2026-08-24_19-44-38_unified_turnhold243_from_driftfinal14_mixedcmd20_env2048_seed42",
+  "frozen_gates": {
+    "nominal_continuous_turn": {
+      "success": 32,
+      "envs": 32,
+      "summary": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turnhold243_model19_nominal_turnbidir_wz040_seed42_env32_steps300/turn_bidir_seed42_summary.json"
+    },
+    "nominal_turn_then_stop": {
+      "success": 7,
+      "envs": 32,
+      "positive_yaw_success": 3,
+      "negative_yaw_success": 4,
+      "all_non_stop_yaw_components_pass": true,
+      "stop_final_abs_wz_pass": 7,
+      "summary": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turnhold243_ckptscreen_turnthenstop_seed42_env32_steps300_model19/turn_then_stop_bidir_seed42_summary.json"
+    }
+  },
+  "decision": {
+    "accepted_as_turn_hold_skill": false,
+    "accepted_as_turn_skill_replacement": false,
+    "continue_same_mixed_command_training": false,
+    "reason": "The branch preserves nominal Turn but improves turn-to-stop only from 5/32 to 7/32; residual yaw remains the sole failed component.",
+    "next_direction": "Train a separate learned 243-to-16 Hold Skill and validate an explicit frozen Turn-policy to Hold-policy switch."
+  }
+}

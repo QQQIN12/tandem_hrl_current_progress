@@ -1,0 +1,231 @@
+{
+  "schema": "tandem.task_a.route246_actor_column_audit.v1",
+  "route_columns": [
+    "normalized_local_lateral_offset",
+    "sin_route_yaw_error",
+    "cos_route_yaw_error_minus_one"
+  ],
+  "results": [
+    {
+      "name": "source_symmetry5",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_5.pt",
+      "route_column_l2": [
+        0.004176070913672447,
+        0.005990980658680201,
+        0.004090551752597094
+      ],
+      "route_column_max_abs": [
+        0.0005283603095449507,
+        0.0007761569577269256,
+        0.0005905917496420443
+      ],
+      "route_columns_frobenius": 0.008370424620807171,
+      "mean_base_column_l2": 1.0020478963851929,
+      "route_to_mean_base_column_l2_ratio": 0.004742821169659664,
+      "synthetic_action_sensitivity": {
+        "center": {
+          "mean_abs_action_delta": 0.0,
+          "p99_abs_action_delta": 0.0,
+          "max_abs_action_delta": 0.0
+        },
+        "positive_lateral_positive_yaw": {
+          "mean_abs_action_delta": 0.0007422333583235741,
+          "p99_abs_action_delta": 0.0037754829972982407,
+          "max_abs_action_delta": 0.007171630859375
+        },
+        "negative_lateral_negative_yaw": {
+          "mean_abs_action_delta": 0.000737072725314647,
+          "p99_abs_action_delta": 0.003787640482187271,
+          "max_abs_action_delta": 0.007055044174194336
+        },
+        "positive_lateral_zero_yaw": {
+          "mean_abs_action_delta": 0.0006480006268247962,
+          "p99_abs_action_delta": 0.0031917383894324303,
+          "max_abs_action_delta": 0.0057218074798583984
+        },
+        "negative_lateral_zero_yaw": {
+          "mean_abs_action_delta": 0.0006480719894170761,
+          "p99_abs_action_delta": 0.003187811002135277,
+          "max_abs_action_delta": 0.00571441650390625
+        }
+      }
+    },
+    {
+      "name": "recovery0",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_recovery/2026-08-25_01-37-45_20260825_route246_recovery_rows0to9_from_symmetry5_15_env2048_seed42/model_0.pt",
+      "route_column_l2": [
+        0.005135247018188238,
+        0.007155797444283962,
+        0.00437410781159997
+      ],
+      "route_column_max_abs": [
+        0.0006391465431079268,
+        0.0009705729316920042,
+        0.000661902769934386
+      ],
+      "route_columns_frobenius": 0.009834075346589088,
+      "mean_base_column_l2": 1.0020427703857422,
+      "route_to_mean_base_column_l2_ratio": 0.005543725888511475,
+      "synthetic_action_sensitivity": {
+        "center": {
+          "mean_abs_action_delta": 0.0,
+          "p99_abs_action_delta": 0.0,
+          "max_abs_action_delta": 0.0
+        },
+        "positive_lateral_positive_yaw": {
+          "mean_abs_action_delta": 0.0009884177707135677,
+          "p99_abs_action_delta": 0.005043484270572662,
+          "max_abs_action_delta": 0.009096860885620117
+        },
+        "negative_lateral_negative_yaw": {
+          "mean_abs_action_delta": 0.0009773744968697429,
+          "p99_abs_action_delta": 0.004928470589220524,
+          "max_abs_action_delta": 0.008977413177490234
+        },
+        "positive_lateral_zero_yaw": {
+          "mean_abs_action_delta": 0.0008662230684421957,
+          "p99_abs_action_delta": 0.00426957942545414,
+          "max_abs_action_delta": 0.007250547409057617
+        },
+        "negative_lateral_zero_yaw": {
+          "mean_abs_action_delta": 0.0008664117194712162,
+          "p99_abs_action_delta": 0.0042662303894758224,
+          "max_abs_action_delta": 0.007241964340209961
+        }
+      }
+    },
+    {
+      "name": "recovery5",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_recovery/2026-08-25_01-37-45_20260825_route246_recovery_rows0to9_from_symmetry5_15_env2048_seed42/model_5.pt",
+      "route_column_l2": [
+        0.007333539891988039,
+        0.010133471339941025,
+        0.004786146339029074
+      ],
+      "route_column_max_abs": [
+        0.0009722930262796581,
+        0.0012456795666366816,
+        0.0006135718431323767
+      ],
+      "route_columns_frobenius": 0.013393107801675797,
+      "mean_base_column_l2": 1.0020371675491333,
+      "route_to_mean_base_column_l2_ratio": 0.007402638929734203,
+      "synthetic_action_sensitivity": {
+        "center": {
+          "mean_abs_action_delta": 0.0,
+          "p99_abs_action_delta": 0.0,
+          "max_abs_action_delta": 0.0
+        },
+        "positive_lateral_positive_yaw": {
+          "mean_abs_action_delta": 0.0017065376741811633,
+          "p99_abs_action_delta": 0.008307483047246933,
+          "max_abs_action_delta": 0.013974905014038086
+        },
+        "negative_lateral_negative_yaw": {
+          "mean_abs_action_delta": 0.0017186484765261412,
+          "p99_abs_action_delta": 0.008380021899938583,
+          "max_abs_action_delta": 0.013953208923339844
+        },
+        "positive_lateral_zero_yaw": {
+          "mean_abs_action_delta": 0.0014312046114355326,
+          "p99_abs_action_delta": 0.007219045422971249,
+          "max_abs_action_delta": 0.011316537857055664
+        },
+        "negative_lateral_zero_yaw": {
+          "mean_abs_action_delta": 0.001431900542229414,
+          "p99_abs_action_delta": 0.007222423329949379,
+          "max_abs_action_delta": 0.011303424835205078
+        }
+      }
+    },
+    {
+      "name": "recovery10",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_recovery/2026-08-25_01-37-45_20260825_route246_recovery_rows0to9_from_symmetry5_15_env2048_seed42/model_10.pt",
+      "route_column_l2": [
+        0.008617079816758633,
+        0.01072157546877861,
+        0.00653248792514205
+      ],
+      "route_column_max_abs": [
+        0.0012093189870938659,
+        0.0014551180647686124,
+        0.0008520554983988404
+      ],
+      "route_columns_frobenius": 0.015227586030960083,
+      "mean_base_column_l2": 1.0020172595977783,
+      "route_to_mean_base_column_l2_ratio": 0.008606353309963798,
+      "synthetic_action_sensitivity": {
+        "center": {
+          "mean_abs_action_delta": 0.0,
+          "p99_abs_action_delta": 0.0,
+          "max_abs_action_delta": 0.0
+        },
+        "positive_lateral_positive_yaw": {
+          "mean_abs_action_delta": 0.001758353435434401,
+          "p99_abs_action_delta": 0.008399313315749168,
+          "max_abs_action_delta": 0.015270709991455078
+        },
+        "negative_lateral_negative_yaw": {
+          "mean_abs_action_delta": 0.0017823711968958378,
+          "p99_abs_action_delta": 0.00852837972342968,
+          "max_abs_action_delta": 0.015248775482177734
+        },
+        "positive_lateral_zero_yaw": {
+          "mean_abs_action_delta": 0.0014737138990312815,
+          "p99_abs_action_delta": 0.00745686050504446,
+          "max_abs_action_delta": 0.013316631317138672
+        },
+        "negative_lateral_zero_yaw": {
+          "mean_abs_action_delta": 0.0014743658248335123,
+          "p99_abs_action_delta": 0.007475259713828564,
+          "max_abs_action_delta": 0.013310432434082031
+        }
+      }
+    },
+    {
+      "name": "recovery14",
+      "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_recovery/2026-08-25_01-37-45_20260825_route246_recovery_rows0to9_from_symmetry5_15_env2048_seed42/model_14.pt",
+      "route_column_l2": [
+        0.00824844092130661,
+        0.011189370416104794,
+        0.007814250886440277
+      ],
+      "route_column_max_abs": [
+        0.0011522505665197968,
+        0.0013884763466194272,
+        0.0010060392087325454
+      ],
+      "route_columns_frobenius": 0.015946831554174423,
+      "mean_base_column_l2": 1.0020278692245483,
+      "route_to_mean_base_column_l2_ratio": 0.009065636815385043,
+      "synthetic_action_sensitivity": {
+        "center": {
+          "mean_abs_action_delta": 0.0,
+          "p99_abs_action_delta": 0.0,
+          "max_abs_action_delta": 0.0
+        },
+        "positive_lateral_positive_yaw": {
+          "mean_abs_action_delta": 0.0018358759116381407,
+          "p99_abs_action_delta": 0.008778753690421581,
+          "max_abs_action_delta": 0.017916440963745117
+        },
+        "negative_lateral_negative_yaw": {
+          "mean_abs_action_delta": 0.0018526340136304498,
+          "p99_abs_action_delta": 0.008851788006722927,
+          "max_abs_action_delta": 0.018035411834716797
+        },
+        "positive_lateral_zero_yaw": {
+          "mean_abs_action_delta": 0.0014916581567376852,
+          "p99_abs_action_delta": 0.007228882983326912,
+          "max_abs_action_delta": 0.013803958892822266
+        },
+        "negative_lateral_zero_yaw": {
+          "mean_abs_action_delta": 0.0014924039132893085,
+          "p99_abs_action_delta": 0.007222678512334824,
+          "max_abs_action_delta": 0.013789176940917969
+        }
+      }
+    }
+  ],
+  "interpretation_limit": "Weight norms and synthetic perturbations show whether the actor uses route inputs, not whether the resulting closed-loop behavior is correct or accepted."
+}

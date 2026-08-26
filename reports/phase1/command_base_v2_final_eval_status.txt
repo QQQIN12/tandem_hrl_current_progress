@@ -1,0 +1,16 @@
+test=BASE_V2-final-current-contract-motion-replay
+date=2026-08-19
+timezone=Asia/Shanghai
+task=ZYB-PhysicalSafeCommandBaseV2StudentLower-v0
+checkpoint=logs/rsl_rl/maniploco/2026-08-19_04-03-28_command_base_v2_resume100/model_99.pt
+num_envs=4
+num_steps=300
+command_bank=vx{-0.25,+0.25},wz{-0.10,+0.10}
+trace_all_envs=true
+timeout_s=300
+remote_status=124
+log_started=2026-08-19T04:25:49+08:00
+log_mtime=2026-08-19T04:30:43.646046160+08:00
+control_csv=absent
+interpretation=runtime-invalid-kit-initialization-timeout; no control conclusion
+decision=park-runtime-blocker; retain-valid-pre-guard-nonzero-reference; do-not-repeat-same-run

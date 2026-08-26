@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "method": "trajectory_split_behavior_cloning",
+  "seed": 45,
+  "dataset_paths": [
+    "reports/phase2/stationary_grasp_teacher_dataset_seed45_20260819_1/teacher_dataset.pt"
+  ],
+  "total_trajectories": 16,
+  "successful_teacher_trajectories": 16,
+  "training_trajectories": 13,
+  "validation_trajectories": 3,
+  "training_samples": 7280,
+  "validation_samples": 1680,
+  "observation_dim": 43,
+  "action_dim": 7,
+  "best_validation_mse": 0.00015607968089170754,
+  "best_validation_mae": 0.007891403511166573,
+  "per_action_validation_mae": [
+    0.007541189435869455,
+    0.00779159739613533,
+    0.0067049493081867695,
+    0.009001857601106167,
+    0.006600134540349245,
+    0.00619212631136179,
+    0.011407970450818539
+  ],
+  "counts_as_closed_loop_policy_evaluation": false
+}

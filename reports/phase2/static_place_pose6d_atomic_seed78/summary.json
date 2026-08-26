@@ -1,0 +1,168 @@
+{
+  "status": "complete",
+  "test_kind": "scripted_natural_grasp_to_physical_static_place_feasibility",
+  "counts_as_learned_policy_evaluation": false,
+  "object_pose_writes_after_reset": false,
+  "physics_parameter_sweep": false,
+  "seed": 78,
+  "num_envs": 8,
+  "steps": 760,
+  "local_target_position": [
+    -0.4,
+    0.24,
+    0.7
+  ],
+  "release_mode": "atomic",
+  "pose_mode": "pose6d",
+  "far_mainline_target_unchanged_in_source": [
+    0.65,
+    0.45,
+    0.82
+  ],
+  "place_started_count": 8,
+  "max_place_step": 498,
+  "release_triggered_count": 8,
+  "event_counts": {
+    "bilateral": 8,
+    "secure": 8,
+    "lift": 8,
+    "target_support": 0,
+    "release": 0,
+    "settled": 0,
+    "placement": 0,
+    "drop": 8
+  },
+  "event_per_env": {
+    "bilateral": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "secure": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "lift": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "target_support": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "release": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "settled": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "placement": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "drop": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "final_xy_error_m": [
+    0.13938795030117035,
+    0.1465735286474228,
+    0.14207537472248077,
+    0.144723579287529,
+    0.14213506877422333,
+    0.14709176123142242,
+    0.14283566176891327,
+    0.1420712023973465
+  ],
+  "final_object_z_m": [
+    0.7361712455749512,
+    0.7358157634735107,
+    0.7286126613616943,
+    0.7343219518661499,
+    0.7299361824989319,
+    0.7305882573127747,
+    0.7310150861740112,
+    0.7298498153686523
+  ],
+  "final_object_linear_speed_mps": [
+    0.3928215205669403,
+    0.3491853177547455,
+    0.005530457478016615,
+    0.08834807574748993,
+    0.3673214316368103,
+    0.4058569371700287,
+    0.02084660343825817,
+    0.3690916895866394
+  ],
+  "final_object_angular_speed_rps": [
+    10.549352645874023,
+    11.875083923339844,
+    3.890526533126831,
+    1.4762908220291138,
+    10.218300819396973,
+    15.145401954650879,
+    0.5656723380088806,
+    9.546154022216797
+  ],
+  "finger_platform_collision_steps": [
+    35,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    0
+  ],
+  "termination_rows": 0
+}

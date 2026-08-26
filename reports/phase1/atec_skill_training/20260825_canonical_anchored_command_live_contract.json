@@ -1,0 +1,45 @@
+{
+  "schema": "tandem.task_a.canonical_anchored_command_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceCanonicalAnchoredCommandSkill-v0",
+  "passed": true,
+  "policy_shape": [
+    256,
+    246
+  ],
+  "critic_shape": [
+    256,
+    243
+  ],
+  "action_shape": [
+    256,
+    16
+  ],
+  "commands": {
+    "straight_count": 128,
+    "positive_arc_count": 64,
+    "negative_arc_count": 64,
+    "partition_error_count": 0,
+    "active_abs_wz_min_radps": 0.05000000074505806,
+    "active_abs_wz_max_radps": 0.11966138333082199
+  },
+  "algorithm": {
+    "class": "TANDEMAnchoredPPO",
+    "anchor_kl_coef": 2.5,
+    "partition_modulus": 4,
+    "ppo_remainders": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "anchor_remainders": [
+      0,
+      1
+    ],
+    "anchor_semantics": "frozen loaded source policy on straight envs only"
+  },
+  "route_adapter": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "interpretation_limit": "Live contract only; no optimizer or behavior claim."
+}

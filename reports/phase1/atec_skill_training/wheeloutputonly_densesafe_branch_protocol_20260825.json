@@ -1,0 +1,45 @@
+{
+  "schema": "tandem.task_a.wheeloutputonly_densesafe_protocol.v1",
+  "date": "2026-08-25",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_anchored_command/2026-08-25_02-38-56_20260825_canonical_anchored_command_rows0to9_from_symmetry5_10_env2048_seed42/model_0.pt",
+  "source_status": "rejected as a Skill for wheel safety; used only as 11-of-11 behavior initialization",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceWheelOutputOnlyDenseSafeSkill-v0",
+  "hypothesis": "Exact freezing of the actor trunk, 12 leg output rows and leg noise parameters prevents locomotion-function drift while PPO updates only four wheel output rows under a dense wheel-coordinate cost.",
+  "contract": {
+    "actor_observation_dim": 246,
+    "critic_observation_dim": 243,
+    "action_dim": 16,
+    "control_hz": 50,
+    "actor_trainable_action_indices": [12, 13, 14, 15],
+    "actor_frozen_action_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "critic_trainable": true,
+    "wheel_coordinate_dense_weight": -0.01,
+    "canonical_command_abi": true,
+    "official_wheel_scale": 5.0,
+    "asset_or_physics_changed": false,
+    "terrain_label": false,
+    "scripted_fsm": false,
+    "route_adapter": false
+  },
+  "training_budget": {
+    "seed": 42,
+    "num_envs": 2048,
+    "terrain_rows": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "max_iterations": 5,
+    "checkpoints": [0, 2, 4]
+  },
+  "ordered_gates": [
+    "live synthetic-gradient contract must show exactly zero leg/trunk gradient and nonzero wheel-row gradient",
+    "one-update smoke must save model_0 and log wheel-coordinate reward plus output-row restriction marker",
+    "source-to-smoke checkpoint audit must show bit-exact actor trunk, leg head and leg noise, with nonzero wheel-head change",
+    "fixed zero-yaw full15 requires all forward rows 0-9 and 14 to pass behavior and wheel-p99 <= 12 rad/s",
+    "only fixed-gate eligible checkpoints enter paired command_wz +/-0.1 evaluation"
+  ],
+  "stop_rules": [
+    "if parameter audit detects any frozen actor change, stop before main training",
+    "if no main checkpoint passes fixed behavior plus wheel safety, reject without paired command evaluation",
+    "do not change dense-cost weight, extend iterations, clip execution actions, change wheel scale or physical damping after failure",
+    "a parameter audit or lower wheel command alone cannot qualify a Skill"
+  ],
+  "interpretation_limit": "Even a fixed-seed pass remains provisional pending bilateral tracking, braking, perturbation, route and multi-seed gates."
+}

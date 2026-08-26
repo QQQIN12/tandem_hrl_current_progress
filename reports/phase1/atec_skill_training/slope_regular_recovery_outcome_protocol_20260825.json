@@ -1,0 +1,81 @@
+{
+  "schema": "tandem.task_a.slope_regular.recovery_outcome_protocol.v1",
+  "date": "2026-08-25",
+  "objective": "train a new independent learned Recovery option and evaluate recovery plus handoff, without requiring Recovery to traverse the full segment alone",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "ineligible_prior_checkpoints": "all temporal-impact and attitude-reset recovery checkpoints remain rejected and cannot be promoted by this protocol",
+  "contract": {
+    "actor_observation_dim": 243,
+    "critic_observation_dim": 243,
+    "action_dim": 16,
+    "control_hz": 50,
+    "policy": "frozen source-exact actor plus bounded GRU64 residual",
+    "residual_scale": 0.25,
+    "terrain_label_observation": false,
+    "scripted_fsm": false,
+    "fixed_recovery_duration": false,
+    "asset_or_physics_change": false
+  },
+  "training_distribution": {
+    "terrain": "unchanged regular-slope family",
+    "reset": "the validated symmetric attitude-reset distribution from the rejected base-reward branch",
+    "reward_change": "add only potential decrease toward a recoverable handoff state",
+    "potential": {
+      "tilt_scale_rad": 0.35,
+      "angular_speed_scale_radps": 0.80,
+      "lateral_scale_m": 0.50,
+      "yaw_scale_rad": 0.35,
+      "angular_weight": 0.25,
+      "lateral_weight": 0.15,
+      "yaw_weight": 0.15,
+      "maximum_rate": 3.0,
+      "reward_weight": 5.0,
+      "first_transition_forced_zero": true
+    }
+  },
+  "runner": {
+    "num_envs": 2048,
+    "num_steps_per_env": 64,
+    "max_iterations": 8,
+    "save_interval": 2,
+    "seed": 42,
+    "learning_rate": 0.0001,
+    "resume_iteration_override": 0,
+    "screen_checkpoints": [2, 4, 6, 7]
+  },
+  "recovery_outcome_gate": {
+    "terrain_reset_pairs": [[5, 42], [6, 43], [7, 44]],
+    "envs_per_pair": 256,
+    "horizon_steps": 100,
+    "sustained_steps": 20,
+    "condition": {
+      "tilt_rad_max": 0.15,
+      "root_roll_pitch_angular_speed_radps_max": 0.30,
+      "route_lateral_abs_m_max": 0.50,
+      "route_yaw_abs_rad_max": 0.35,
+      "forward_body_speed_mps_min": 0.08,
+      "termination": false
+    },
+    "candidate_screen_requirement": "strictly exceed the source aggregate recovered count, do not regress any seed pair, zero terminations, and wheel p99 at or below 12 rad/s",
+    "skill_acceptance_requirement": "768/768 sustained recoveries, zero terminations, and wheel p99 at or below 12 rad/s"
+  },
+  "recovery_to_traverse_transition_gate": {
+    "handoff": "diagnostic state-criterion handoff from the candidate Recovery policy to the frozen temporal-peak source Traverse policy",
+    "handoff_is_final_hrl": false,
+    "scope": "132 original mild-reset regular-slope rows across pairs 5/42, 6/43, 7/44",
+    "requirement": "132/132 safe segment completions, zero terminations, wheel p99 at or below 12 rad/s, and no hidden-state or action discontinuity contract violation",
+    "final_requirement": "the eventual upper PPO must learn Recovery selection and termination; the diagnostic handoff cannot count as final HRL"
+  },
+  "pretraining_gates": [
+    "live config, reward, reset, runner, observation, action, and checkpoint contract",
+    "source recovery-outcome baseline on all three registered pairs",
+    "64-environment one-update smoke and frozen-parameter audit"
+  ],
+  "stop_rules": [
+    "do not extend or retune if no checkpoint strictly improves source recovery while satisfying wheel and termination gates",
+    "do not evaluate transition for a checkpoint that fails the recovery screen",
+    "do not relax outcome, transition, wheel, or termination gates",
+    "do not reuse previously rejected weights for promotion",
+    "do not claim final HRL from the diagnostic state-criterion handoff"
+  ]
+}

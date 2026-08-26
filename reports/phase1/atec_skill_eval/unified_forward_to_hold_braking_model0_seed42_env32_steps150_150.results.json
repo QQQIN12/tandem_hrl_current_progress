@@ -1,0 +1,38 @@
+{
+  "schema": "tandem.task_a.unified_forward_to_hold_eval.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedHoldLateralRecoverySkill-v0",
+  "forward_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_official_riser/2026-08-24_18-11-54_unified_traverse_dense13_postliftcrosstrack_from_stable19_init0to6_fixedlr1e5_15_env2048_seed42/model_14.pt",
+  "hold_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_forward_braking/2026-08-25_00-20-01_20260825_unified_hold_forward_braking_vx0p45to0p70_from_lateral14_15_env2048_seed42/model_0.pt",
+  "scope": {
+    "seed": 42,
+    "num_envs": 32,
+    "forward_steps": 150,
+    "hold_steps": 150,
+    "command_vx_mps": 0.4,
+    "domain_randomization": false
+  },
+  "gates": {
+    "forward_mean_vx_last25_min_mps": 0.25,
+    "forward_displacement_min_m": 0.8,
+    "stop_sustained_steps_below_0p05": 10,
+    "stop_latency_max_s": 1.0,
+    "final_planar_speed_max_mps": 0.05,
+    "hold_net_displacement_max_m": 0.3,
+    "hold_max_lateral_m": 0.2,
+    "hold_max_yaw_rad": 0.2,
+    "hold_max_tilt_rad": 0.35,
+    "hold_wheel_p99_max_radps": 12.0
+  },
+  "results": {
+    "pass": 27,
+    "fail": 5,
+    "failures": 0,
+    "total": 32,
+    "forward_entry_pass": 32,
+    "sustained_stop_found": 31,
+    "wheel_p99_pass": 32
+  },
+  "rows_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_forward_to_hold_braking_model0_seed42_env32_steps150_150.csv",
+  "accepted": false,
+  "interpretation_limit": "A fixed-seed nominal transition gate is necessary but not sufficient for Skill acceptance, learned upper termination, route success, robustness, or Task A completion."
+}

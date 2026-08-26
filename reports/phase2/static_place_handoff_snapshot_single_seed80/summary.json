@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "test_kind": "scripted_natural_grasp_to_physical_static_place_feasibility",
+  "counts_as_learned_policy_evaluation": false,
+  "object_pose_writes_after_reset": false,
+  "physics_parameter_sweep": false,
+  "seed": 80,
+  "num_envs": 1,
+  "steps": 340,
+  "local_target_position": [
+    -0.4,
+    0.24,
+    0.7
+  ],
+  "release_mode": "atomic",
+  "pose_mode": "position3d",
+  "far_mainline_target_unchanged_in_source": [
+    0.65,
+    0.45,
+    0.82
+  ],
+  "place_started_count": 0,
+  "max_place_step": 0,
+  "release_triggered_count": 0,
+  "handoff_snapshot": {
+    "robot_root_pos_quat_w": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "arm_joint_pos": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "finger_joint_pos": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "object_pos_w": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "object_quat_w": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "event_counts": {
+    "bilateral": 1,
+    "secure": 1,
+    "lift": 1,
+    "target_support": 0,
+    "release": 0,
+    "settled": 0,
+    "placement": 0,
+    "drop": 0
+  },
+  "event_per_env": {
+    "bilateral": [
+      true
+    ],
+    "secure": [
+      true
+    ],
+    "lift": [
+      true
+    ],
+    "target_support": [
+      false
+    ],
+    "release": [
+      false
+    ],
+    "settled": [
+      false
+    ],
+    "placement": [
+      false
+    ],
+    "drop": [
+      false
+    ]
+  },
+  "final_xy_error_m": [
+    0.2435532808303833
+  ],
+  "final_object_z_m": [
+    0.8286719918251038
+  ],
+  "final_object_linear_speed_mps": [
+    0.045410171151161194
+  ],
+  "final_object_angular_speed_rps": [
+    0.09670425206422806
+  ],
+  "finger_platform_collision_steps": [
+    0
+  ],
+  "termination_rows": 0
+}

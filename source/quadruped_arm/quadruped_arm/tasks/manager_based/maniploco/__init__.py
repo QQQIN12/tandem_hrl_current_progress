@@ -101,6 +101,156 @@ gym.register(
 )
 
 gym.register(
+    id="ZYB-PhysicalSafeCommandTeacherLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandTeacherLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandTeacherContactDiagLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandTeacherContactDiagLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandTeacherAssetGeometryLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandTeacherAssetGeometryLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandStudentLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandStudentLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandJointStudentLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandJointStudentLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandLegOnlyStudentLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandLegOnlyStudentLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandBaseV2StudentLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandBaseV2StudentLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandBaseV2CurvatureStudentLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandBaseV2CurvatureStudentLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandBaseV2ActualSpeedGuardLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandBaseV2ActualSpeedGuardLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandBaseV2ProjectedJointAdaptLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandBaseV2ProjectedJointAdaptLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandBaseV2TeacherWheelStudentLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandBaseV2TeacherWheelStudentLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandBaseV2TeacherWheelStudentV2Lower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandBaseV2TeacherWheelStudentV2LowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandLegOnlyRateLimitedStudentLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandLegOnlyRateLimitedStudentLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandLegOnlyCoordStudentLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandLegOnlyCoordStudentLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="ZYB-PhysicalSafeCommandProjectedJointStudentLower-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.physical_safe_lower_env_cfg:PhysicalSafeCommandProjectedJointStudentLowerEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:ManiPLocoPPORunnerCfg",
+    },
+)
+
+gym.register(
     id="ZYB-PhysicalSafeGain3Lower-v0",
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
     disable_env_checker=True,

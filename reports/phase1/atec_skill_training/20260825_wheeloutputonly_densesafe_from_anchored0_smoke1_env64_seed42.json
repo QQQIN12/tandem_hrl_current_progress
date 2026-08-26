@@ -1,0 +1,23 @@
+{
+  "schema": "tandem.task_a.wheeloutputonly_densesafe_smoke.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceWheelOutputOnlyDenseSafeSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_anchored_command/2026-08-25_02-38-56_20260825_canonical_anchored_command_rows0to9_from_symmetry5_10_env2048_seed42/model_0.pt",
+  "seed": 42,
+  "num_envs": 64,
+  "max_iterations": 1,
+  "pid": 1580827,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_wheeloutputonly_densesafe_from_anchored0_smoke1_env64_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_wheeloutputonly_densesafe_from_anchored0_smoke1_env64_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_wheeloutputonly_densesafe/2026-08-25_03-16-12_20260825_wheeloutputonly_densesafe_from_anchored0_smoke1_env64_seed42",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_wheeloutputonly_densesafe/2026-08-25_03-16-12_20260825_wheeloutputonly_densesafe_from_anchored0_smoke1_env64_seed42/model_0.pt",
+  "wheel_coordinate_dense_rewards": [
+    0.0
+  ],
+  "restriction_marker": true,
+  "parameter_audit": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260825_wheeloutputonly_densesafe_from_anchored0_smoke1_env64_seed42_parameter_audit.json",
+  "parameter_audit_passed": true,
+  "passed": true,
+  "policy_quality_evidence": false,
+  "interpretation_limit": "One-update optimizer and exact parameter-scope smoke only; no behavior or Skill claim."
+}

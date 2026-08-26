@@ -1,0 +1,24 @@
+{
+  "schema": "tandem.task_a.wheeloutputonly_checkpoint_audit.v1",
+  "source": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_canonical_anchored_command/2026-08-25_02-38-56_20260825_canonical_anchored_command_rows0to9_from_symmetry5_10_env2048_seed42/model_0.pt",
+  "candidate": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_wheeloutputonly_densesafe/2026-08-25_03-17-55_20260825_wheeloutputonly_densesafe_rows0to9_from_anchored0_5_env2048_seed42/model_0.pt",
+  "passed": true,
+  "head_weight_key": "actor.6.weight",
+  "head_bias_key": "actor.6.bias",
+  "noise_key": "std",
+  "max_abs_delta": {
+    "actor_trunk": 0.0,
+    "leg_head_weight": 0.0,
+    "wheel_head_weight": 0.0001917933113873005,
+    "leg_head_bias": 0.0,
+    "wheel_head_bias": 0.00015748990699648857,
+    "leg_noise": 0.0,
+    "wheel_noise": 0.00014226138591766357,
+    "critic": 0.00019909581169486046
+  },
+  "allowed_actor_changes": [
+    "wheel output rows 12-15",
+    "wheel noise rows 12-15"
+  ],
+  "interpretation_limit": "Parameter-scope proof only; no behavior or Skill claim."
+}

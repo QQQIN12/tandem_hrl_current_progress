@@ -1,0 +1,230 @@
+{
+  "schema": "tandem.task_a.rough_forward_perturbed_multiseed_decision.v1",
+  "candidate": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface/2026-08-24_22-23-37_20260824_unified_forward_surface_rows0to9_corridor_from_cross14_15_env2048_seed42/model_14.pt",
+  "scope": {
+    "seeds": [
+      17,
+      42,
+      123
+    ],
+    "terrain_levels": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "envs_per_level": 20,
+    "steps": 600,
+    "task_bounded_reset_perturbations": true,
+    "domain_randomization": false
+  },
+  "predeclared_row_gate": {
+    "behavior_pass": "20/20",
+    "wheel_p99_radps": "all <= 12.0",
+    "unique_initial_signatures": "> 1"
+  },
+  "results": [
+    {
+      "seed": 17,
+      "csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed17_env80_steps600.csv",
+      "levels": {
+        "2": {
+          "total": 20,
+          "behavior_pass": 17,
+          "wheel_p99_le_12": 19,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.535709381103516,
+          "progress_min_m": 4.054939270019531,
+          "lateral_max_m": 1.543033242225647,
+          "yaw_max_rad": 0.43266814947128296,
+          "tilt_max_rad": 0.2816865146160126,
+          "wheel_p99_max_radps": 12.001998901367188,
+          "qualified": false
+        },
+        "3": {
+          "total": 20,
+          "behavior_pass": 19,
+          "wheel_p99_le_12": 20,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.314037322998047,
+          "progress_min_m": 3.8392257690429688,
+          "lateral_max_m": 1.0304396152496338,
+          "yaw_max_rad": 0.4323124289512634,
+          "tilt_max_rad": 0.2564716935157776,
+          "wheel_p99_max_radps": 11.883350372314453,
+          "qualified": false
+        },
+        "4": {
+          "total": 20,
+          "behavior_pass": 16,
+          "wheel_p99_le_12": 19,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.507925033569336,
+          "progress_min_m": 3.72943115234375,
+          "lateral_max_m": 1.4989620447158813,
+          "yaw_max_rad": 0.4246305227279663,
+          "tilt_max_rad": 0.23503242433071136,
+          "wheel_p99_max_radps": 12.168525695800781,
+          "qualified": false
+        },
+        "5": {
+          "total": 20,
+          "behavior_pass": 13,
+          "wheel_p99_le_12": 19,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.230995178222656,
+          "progress_min_m": 3.5414352416992188,
+          "lateral_max_m": 1.4244294166564941,
+          "yaw_max_rad": 0.4733197093009949,
+          "tilt_max_rad": 0.25966978073120117,
+          "wheel_p99_max_radps": 12.205318450927734,
+          "qualified": false
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed42_env80_steps600.csv",
+      "levels": {
+        "2": {
+          "total": 20,
+          "behavior_pass": 17,
+          "wheel_p99_le_12": 20,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.5082855224609375,
+          "progress_min_m": 3.9912948608398438,
+          "lateral_max_m": 1.355527639389038,
+          "yaw_max_rad": 0.4773479104042053,
+          "tilt_max_rad": 0.3041881024837494,
+          "wheel_p99_max_radps": 11.654312133789062,
+          "qualified": false
+        },
+        "3": {
+          "total": 20,
+          "behavior_pass": 15,
+          "wheel_p99_le_12": 18,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.273464202880859,
+          "progress_min_m": 3.2857208251953125,
+          "lateral_max_m": 1.6112823486328125,
+          "yaw_max_rad": 0.3591673672199249,
+          "tilt_max_rad": 0.25647327303886414,
+          "wheel_p99_max_radps": 12.688377380371094,
+          "qualified": false
+        },
+        "4": {
+          "total": 20,
+          "behavior_pass": 18,
+          "wheel_p99_le_12": 19,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.320892333984375,
+          "progress_min_m": 3.5508155822753906,
+          "lateral_max_m": 1.8937803506851196,
+          "yaw_max_rad": 0.6762405633926392,
+          "tilt_max_rad": 0.2960837781429291,
+          "wheel_p99_max_radps": 12.111132621765137,
+          "qualified": false
+        },
+        "5": {
+          "total": 20,
+          "behavior_pass": 19,
+          "wheel_p99_le_12": 20,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.558250427246094,
+          "progress_min_m": 1.2697181701660156,
+          "lateral_max_m": 1.0258424282073975,
+          "yaw_max_rad": 0.42792725563049316,
+          "tilt_max_rad": 0.2577684819698334,
+          "wheel_p99_max_radps": 11.760600090026855,
+          "qualified": false
+        }
+      }
+    },
+    {
+      "seed": 123,
+      "csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/rough_forward_model14_rows2to5_perturbed_seed123_env80_steps600.csv",
+      "levels": {
+        "2": {
+          "total": 20,
+          "behavior_pass": 16,
+          "wheel_p99_le_12": 18,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.309963226318359,
+          "progress_min_m": 3.14190673828125,
+          "lateral_max_m": 1.7768423557281494,
+          "yaw_max_rad": 0.6048174500465393,
+          "tilt_max_rad": 0.3453408181667328,
+          "wheel_p99_max_radps": 13.044485092163086,
+          "qualified": false
+        },
+        "3": {
+          "total": 20,
+          "behavior_pass": 13,
+          "wheel_p99_le_12": 18,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.389823913574219,
+          "progress_min_m": 3.8524627685546875,
+          "lateral_max_m": 1.5546904802322388,
+          "yaw_max_rad": 0.47765830159187317,
+          "tilt_max_rad": 0.23843532800674438,
+          "wheel_p99_max_radps": 12.194375038146973,
+          "qualified": false
+        },
+        "4": {
+          "total": 20,
+          "behavior_pass": 16,
+          "wheel_p99_le_12": 20,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.378755569458008,
+          "progress_min_m": 3.8391876220703125,
+          "lateral_max_m": 1.4175630807876587,
+          "yaw_max_rad": 0.3673735558986664,
+          "tilt_max_rad": 0.266417920589447,
+          "wheel_p99_max_radps": 11.520918846130371,
+          "qualified": false
+        },
+        "5": {
+          "total": 20,
+          "behavior_pass": 18,
+          "wheel_p99_le_12": 20,
+          "failures": 0,
+          "unfinished": 0,
+          "unique_initial_signatures": 20,
+          "progress_median_m": 4.5263824462890625,
+          "progress_min_m": 3.8512649536132812,
+          "lateral_max_m": 1.2977471351623535,
+          "yaw_max_rad": 0.46661949157714844,
+          "tilt_max_rad": 0.2265368551015854,
+          "wheel_p99_max_radps": 11.951839447021484,
+          "qualified": false
+        }
+      }
+    }
+  ],
+  "all_seed_rows_qualified": false,
+  "decision": "reject_as_rough_forward_skill_candidate",
+  "skill_library_status": "rejected",
+  "interpretation_limit": "Passing is only a nominal multi-seed bounded-reset acquisition gate. It does not establish domain-randomized robustness, transitions, continuous command tracking, frozen lower policy, upper PPO, full route success, or Task-A completion."
+}

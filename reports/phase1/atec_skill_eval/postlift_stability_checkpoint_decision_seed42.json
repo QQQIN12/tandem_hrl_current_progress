@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-08-24T18:08:44.204415+08:00",
+  "selection_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/postlift_stability_checkpoint_selection_seed42.json",
+  "accepted_skill_checkpoint": null,
+  "pareto_candidates": {
+    "model10": "balanced 15.6-16.7cm completion; 157/44/59 dense13 and 45/18/17 fixed4",
+    "model15": "best fixed4 success; 155/50/55 dense13 and 49/12/19 fixed4",
+    "model19": "highest dense13 and lowest collision; 159/36/65 dense13 and 45/11/24 fixed4"
+  },
+  "next_training_source": "model19",
+  "source_reason": "model19 exposes the largest safe unfinished set and the broadest tail success, making it suitable for targeted crossing stabilization while retaining model10 and model15 as regression references",
+  "identified_design_issue": "absolute post-lift yaw target suppresses yaw but cannot steer a laterally displaced robot back to centerline",
+  "next_change": "replace yaw-zero cost only in a new task with bounded cross-track target yaw derived from local lateral offset",
+  "unchanged": [
+    "scanner geometry gate",
+    "lift reward",
+    "success gate",
+    "physics",
+    "243D observation",
+    "16D action",
+    "initial levels 0-6",
+    "fixed learning rate 1e-5"
+  ],
+  "prohibited_claims": [
+    "not accepted into Skill Library",
+    "not multi-seed evidence",
+    "not Task A completion"
+  ]
+}

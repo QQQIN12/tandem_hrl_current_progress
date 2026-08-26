@@ -1,0 +1,68 @@
+{
+  "schema": "tandem.task_a.forward_to_hold_braking_branch_decision.v1",
+  "scope": {
+    "seed": 42,
+    "num_envs": 32,
+    "forward_steps": 150,
+    "hold_steps": 150,
+    "command_vx_mps": 0.4,
+    "domain_randomization": false
+  },
+  "source": {
+    "forward_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_official_riser/2026-08-24_18-11-54_unified_traverse_dense13_postliftcrosstrack_from_stable19_init0to6_fixedlr1e5_15_env2048_seed42/model_14.pt",
+    "hold_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_lateral_recovery/2026-08-24_21-02-05_unified_hold_lateral_recovery_from_transition14_15_env2048_seed42/model_14.pt",
+    "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_forward_to_hold_cross14_hold14_seed42_env32_steps150_150.json",
+    "pass": 27,
+    "total": 32,
+    "sustained_stop_found": 31,
+    "wheel_p99_pass": 32,
+    "forward_entry_pass": 32,
+    "measured_forward_mean_vx_range_m_s": [0.5243, 0.6675]
+  },
+  "training": {
+    "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_unified_hold_forward_braking_vx0p45to0p70_from_lateral14_15_env2048_seed42.json",
+    "initial_forward_velocity_range_m_s": [0.45, 0.70],
+    "initial_lateral_velocity_range_m_s": [-0.10, 0.10],
+    "iterations": 15,
+    "num_envs": 2048,
+    "asset_or_physics_changed": false,
+    "success_gate_changed": false,
+    "scripted_fsm": false
+  },
+  "checkpoint_screen": {
+    "report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260825_unified_forward_to_hold_braking_checkpoint_screen_seed42.json",
+    "model0_pass": "27/32",
+    "model5_pass": "27/32",
+    "model10_pass": "27/32",
+    "model14_pass": "27/32",
+    "eligible_checkpoints": []
+  },
+  "model14_diagnostics": {
+    "sustained_stop_found": "32/32",
+    "wheel_p99_pass": "32/32",
+    "stop_latency_fail_envs": {
+      "7": 1.10,
+      "9": 1.02,
+      "24": 1.04,
+      "26": 1.08
+    },
+    "final_speed_fail_envs": {
+      "5": 0.05730889365077019
+    },
+    "hold_net_displacement_p90_m": 0.259,
+    "hold_net_displacement_max_m": 0.274,
+    "final_speed_p90_mps": 0.0198
+  },
+  "decision": {
+    "accepted_into_skill_library": false,
+    "next_training_source": null,
+    "do_not_repeat": [
+      "the same vx0p45to0p70 HoldForwardBraking 15-iteration continuation",
+      "additional identical iterations from model10 or model14",
+      "relaxing the 1.0-second stop-latency or 0.05-m/s final-speed gates"
+    ],
+    "park_hold_forward_braking_branch": true
+  },
+  "next_evidence_step": "Qualify the existing unified243 ForwardSurface model14 as a bounded RoughForward candidate across independent seeds and reset perturbations; do not call it accepted from the single deterministic rough 4/4 result.",
+  "interpretation_limit": "The learned transition is promising but fails the unchanged nominal fixed-seed gate. No Hold, upper termination, route, or Task-A acceptance follows."
+}

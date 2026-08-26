@@ -51,3 +51,21 @@ gym.register(
         "rsl_rl_cfg_entry_point": RUNNER,
     },
 )
+gym.register(
+    id="TACTIC-HRL-CommandTeacher-Diagnostic-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{ENV}:TACTICCommandTeacherEnvCfg",
+        "rsl_rl_cfg_entry_point": RUNNER,
+    },
+)
+gym.register(
+    id="TACTIC-HRL-WheelLocked-Diagnostic-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{ENV}:TACTICWheelLockedEnvCfg",
+        "rsl_rl_cfg_entry_point": RUNNER,
+    },
+)

@@ -1,0 +1,32 @@
+{
+  "schema": "tandem.task_a.slope_regular.attitude_recovery_source_probe.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243AttitudeRecoveryEval-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "num_envs": 256,
+  "steps": 64,
+  "seed": 42,
+  "initial_tilt_rad": {
+    "min": 0.0039599924348294735,
+    "median": 0.09802375733852386,
+    "max": 0.16711509227752686
+  },
+  "initial_root_ang_vel_b_radps": {
+    "roll_min": -0.4042811393737793,
+    "roll_max": 0.4158312976360321,
+    "pitch_min": -0.4075779616832733,
+    "pitch_max": 0.4195193946361542,
+    "yaw_min": -0.21669405698776245,
+    "yaw_max": 0.23071768879890442
+  },
+  "survived_all_steps": 256,
+  "terminated": 0,
+  "terminated_first_step": 0,
+  "max_tilt_over_0p60": 0,
+  "final_tilt_lower_than_initial": 163,
+  "final_tilt_rad": {
+    "median": 0.05912952870130539,
+    "max": 0.3017325699329376
+  },
+  "wheel_p99_max_radps": 14.639424324035645,
+  "interpretation_limit": "Source baseline and reset/runtime safety only; no trained recovery or Skill acceptance claim."
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-22",
+  "robot": "Unitree B2-W + Piper",
+  "policy_contract": "logic_tars_b2w_piper_signed_53d16d_frfl_rrrl_damping1_canonical_roles_v4",
+  "status_semantics": {
+    "candidate_strong": "repeatable in its own gate but not yet production-qualified in composition",
+    "candidate_partial": "some independent gates pass but important composition or coverage gates fail",
+    "immature": "known task-critical coverage gap",
+    "production_mature": "all independent, perturbation, transition, safety, and route gates pass"
+  },
+  "production_mature_skill_count": 0,
+  "skills": [
+    {
+      "id": 0,
+      "name": "hold",
+      "status": "candidate_partial",
+      "evidence": [
+        "fixed-condition independent gate 16/16",
+        "sequence final speed mean 0.0205 m/s and final absolute yaw rate mean 0.0044 rad/s across 48 environments"
+      ],
+      "open_failures": [
+        "forward-to-hold displacement mean 0.4604 m, range 0.3673 to 0.5542 m",
+        "no hardware-qualified wheel-speed safety gate"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "rough_forward",
+      "status": "candidate_strong",
+      "evidence": [
+        "two independent batches total 128/128",
+        "sequence first forward progress and post-turn heading progress both 48/48"
+      ],
+      "open_failures": [
+        "transition wheel-speed spikes",
+        "not yet qualified on the complete Task-A route"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "slope_traversal",
+      "status": "candidate_partial",
+      "evidence": [
+        "independent two-seed gate 249/256 (97.3 percent)"
+      ],
+      "open_failures": [
+        "integrated forced-Skill gate 52/64 (81.25 percent)",
+        "stairs actor scored 61/64 on slope, indicating capability-role overlap"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "align_left",
+      "status": "candidate_partial",
+      "evidence": [
+        "perturbed flat independent gate 22/24",
+        "sequence signed yaw gate 24/24 with range 0.7290 to 0.8068 rad"
+      ],
+      "open_failures": [
+        "two independent failures caused by translation drift",
+        "sequence turn displacement mean 0.5077 m and max 0.6858 m"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "align_right",
+      "status": "candidate_partial",
+      "evidence": [
+        "perturbed flat independent gate 24/24",
+        "sequence signed yaw gate 24/24 with range 0.7558 to 0.8156 rad"
+      ],
+      "open_failures": [
+        "sequence turn displacement mean 0.7295 m and max 0.8210 m"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "stairs_traversal",
+      "status": "immature",
+      "evidence": [
+        "best integrated candidate 39/64"
+      ],
+      "open_failures": [
+        "severe ascending-versus-descending direction imbalance",
+        "speed reduction improved safety but did not solve stalling"
+      ]
+    }
+  ],
+  "transition_gate": {
+    "sequence": [
+      "rough_forward",
+      "align_left_or_right",
+      "rough_forward",
+      "hold"
+    ],
+    "seeds": [17, 73, 101],
+    "environments": 48,
+    "no_physical_termination": "48/48",
+    "signed_yaw": "48/48",
+    "post_turn_forward_tracking": "48/48",
+    "strict_overall_gate": "0/48",
+    "strict_gate_failures": [
+      "turn translation drift",
+      "hold braking distance"
+    ],
+    "measured_wheel_speed_radps": {
+      "max": 37.3152,
+      "per_environment_max_mean": 22.0098,
+      "qualification": "rejected_pending_phase_localization_and_hardware_limit"
+    }
+  },
+  "framework_boundary": {
+    "observation_dim": 96,
+    "hierarchy_action_dim": 16,
+    "task_logits": 4,
+    "skill_logits": 6,
+    "task_subgoal_dim": 2,
+    "skill_parameter_dim": 2,
+    "learned_termination_dim": 2,
+    "control_frequency_hz": 50,
+    "final_selector": "PPO learned semi-Markov Task and Skill selection and termination",
+    "scripted_fsm_allowed_as_final_policy": false
+  },
+  "expansion_policy": [
+    "freeze the Skill ABI before further training",
+    "qualify the complete Task-A Skill set and immediately close Task A with learned HRL",
+    "add Task-D Skills only after Task A passes",
+    "add single-object transport Skills after Task D",
+    "reuse validated manipulation Skills for multi-object transport and add only missing sequencing or recovery Skills"
+  ]
+}

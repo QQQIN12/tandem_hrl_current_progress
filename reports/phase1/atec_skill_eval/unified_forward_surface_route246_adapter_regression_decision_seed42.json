@@ -1,0 +1,45 @@
+{
+  "schema": "tandem.task_a.forward_surface_route246_adapter_regression_decision.v1",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_traverse_official_riser/2026-08-24_18-11-54_unified_traverse_dense13_postliftcrosstrack_from_stable19_init0to6_fixedlr1e5_15_env2048_seed42/model_14.pt",
+  "adapted_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/checkpoint_adapters/unified_forward_surface_route246_from_cross14.pt",
+  "checkpoint_adapter_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_training/20260824_expand_unified243_actor_to_route246_from_cross14.json",
+  "training_smoke_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/20260824_unified_forward_surface_route246_from_cross14_smoke1_env64_seed42.json",
+  "source_eval_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_traverse_cross14_full15_segments_seed42_env300_steps600.csv",
+  "adapted_eval_report": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_forward_surface_route246_adapter_full15_seed42_env300_steps600.json",
+  "adapted_eval_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_forward_surface_route246_adapter_full15_seed42_env300_steps600.csv",
+  "scope": {
+    "seed": 42,
+    "terrain_rows": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+    "columns_per_row": 20,
+    "total_rows": 300,
+    "csv_lines_including_header": 301,
+    "steps": 600,
+    "command_vx_mps": 0.4,
+    "domain_randomization": false
+  },
+  "contract": {
+    "actor_observation_before": 243,
+    "actor_observation_after": 246,
+    "critic_observation_before": 243,
+    "critic_observation_after": 243,
+    "action_dim": 16,
+    "control_hz": 50,
+    "new_actor_columns_initialized_to_zero": 3,
+    "first_layer_regression_max_abs_error": 0.0,
+    "terrain_label_observation": false,
+    "scripted_control": false
+  },
+  "behavioral_regression": {
+    "source_csv_lines": 301,
+    "adapted_csv_lines": 301,
+    "differing_csv_lines": 0,
+    "byte_lengths_equal": true,
+    "exact_fixed_seed_behavior_preserved": true
+  },
+  "registration_resume_training_smoke_passed": true,
+  "short_route246_acquisition_unblocked": true,
+  "policy_quality_evidence": false,
+  "skill_accepted": false,
+  "decision": "allow_one_short_checkpointed_route246_acquisition_from_the_adapted_cross14_checkpoint",
+  "interpretation_limit": "The adapter and registration preserve source behavior exactly before learning. This does not show route-state improvement, robustness, route success, learned upper selection, or Task-A completion."
+}

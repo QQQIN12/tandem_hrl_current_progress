@@ -1,0 +1,271 @@
+{
+  "schema": "tandem.task_a.yaw_authority_summary.v1",
+  "report_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_driftl1_final_ckptscreen_seed42_env32_steps300_model10",
+  "source_csv": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified_turn_canonical243_driftl1_final_ckptscreen_seed42_env32_steps300_model10/turn_bidir_seed42_per_env.csv",
+  "scenario": "turn_bidir",
+  "seed": 42,
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-33-46_unified_turn_canonical243_driftl1_wheelexcess_final_from_contm14_15_env2048_seed42/model_10.pt",
+  "steps": 300,
+  "command_wz_values": [
+    -0.4000000059604645,
+    0.4000000059604645
+  ],
+  "overall": {
+    "envs": 32,
+    "success": 21,
+    "failure": 11,
+    "success_rate": 0.65625,
+    "mean_vx": {
+      "mean": 0.07857098674867302,
+      "min": 0.05787075683474541,
+      "max": 0.09746143221855164
+    },
+    "final_mean_vx": {
+      "mean": 0.07791691622696817,
+      "min": 0.06633700430393219,
+      "max": 0.08432827889919281
+    },
+    "mean_abs_vx_error": {
+      "mean": 0.08601320930756629,
+      "min": 0.06873047351837158,
+      "max": 0.0993245393037796
+    },
+    "mean_wz": {
+      "mean": -0.0015967655926942825,
+      "min": -0.3914450705051422,
+      "max": 0.38799208402633667
+    },
+    "final_mean_wz": {
+      "mean": -0.001635017804801464,
+      "min": -0.4039715528488159,
+      "max": 0.4001966714859009
+    },
+    "mean_abs_wz_error": {
+      "mean": 0.039749445393681526,
+      "min": 0.035730261355638504,
+      "max": 0.04388522729277611
+    },
+    "displacement": {
+      "mean": 0.38911518920212984,
+      "min": 0.3221265971660614,
+      "max": 0.4577133059501648
+    },
+    "max_tilt": {
+      "mean": 0.08124958910048008,
+      "min": 0.07126317173242569,
+      "max": 0.11221933364868164
+    },
+    "max_wheel_speed": {
+      "mean": 9.414612889289856,
+      "min": 7.988529205322266,
+      "max": 13.445344924926758
+    },
+    "mean_vy": {
+      "mean": -0.0020370269776321948,
+      "min": -0.04884548485279083,
+      "max": 0.04844178259372711
+    },
+    "displacement_world_x": {
+      "mean": 0.028932041488587856,
+      "min": -0.07611656188964844,
+      "max": 0.12533193826675415
+    },
+    "displacement_world_y": {
+      "mean": -0.003152228891849518,
+      "min": -0.4417743682861328,
+      "max": 0.45688438415527344
+    },
+    "termination_rows": 0,
+    "termination_time_out": 0,
+    "termination_terrain_out_of_bounds": 0,
+    "termination_logic_illegal_contact": 0,
+    "termination_terrain_first_riser_success": 0,
+    "turn_gate_component_pass_counts": {
+      "no_termination": 32,
+      "tilt_lt_0p35": 32,
+      "wheel_speed_le_12": 30,
+      "mean_yaw_tracking_ge_0p80": 32,
+      "final_yaw_tracking_ge_0p70": 32,
+      "mean_yaw_sign_correct": 32,
+      "final_yaw_sign_correct": 32,
+      "mean_abs_yaw_error_lt_gate": 32,
+      "displacement_lt_0p40": 22
+    }
+  },
+  "by_command_sign": {
+    "positive": {
+      "envs": 16,
+      "success": 10,
+      "failure": 6,
+      "success_rate": 0.625,
+      "mean_vx": {
+        "mean": 0.07735766982659698,
+        "min": 0.06717531383037567,
+        "max": 0.08438379317522049
+      },
+      "final_mean_vx": {
+        "mean": 0.07809701189398766,
+        "min": 0.06735190004110336,
+        "max": 0.0842401459813118
+      },
+      "mean_abs_vx_error": {
+        "mean": 0.08479845896363258,
+        "min": 0.06873047351837158,
+        "max": 0.09293261170387268
+      },
+      "mean_wz": {
+        "mean": 0.3848706092685461,
+        "min": 0.38050320744514465,
+        "max": 0.38799208402633667
+      },
+      "final_mean_wz": {
+        "mean": 0.3975545968860388,
+        "min": 0.39016836881637573,
+        "max": 0.4001966714859009
+      },
+      "mean_abs_wz_error": {
+        "mean": 0.03909297659993172,
+        "min": 0.035730261355638504,
+        "max": 0.04388522729277611
+      },
+      "displacement": {
+        "mean": 0.3854957539588213,
+        "min": 0.3221265971660614,
+        "max": 0.4577133059501648
+      },
+      "max_tilt": {
+        "mean": 0.08004254521802068,
+        "min": 0.07126317173242569,
+        "max": 0.11221933364868164
+      },
+      "max_wheel_speed": {
+        "mean": 9.023667216300964,
+        "min": 7.988529205322266,
+        "max": 12.41584300994873
+      },
+      "mean_vy": {
+        "mean": 0.03592962201219052,
+        "min": 0.028608495369553566,
+        "max": 0.04844178259372711
+      },
+      "displacement_world_x": {
+        "mean": 0.03811567754019052,
+        "min": -0.04569530487060547,
+        "max": 0.11638259887695312
+      },
+      "displacement_world_y": {
+        "mean": 0.37995981611311436,
+        "min": 0.30677318572998047,
+        "max": 0.45688438415527344
+      },
+      "termination_rows": 0,
+      "termination_time_out": 0,
+      "termination_terrain_out_of_bounds": 0,
+      "termination_logic_illegal_contact": 0,
+      "termination_terrain_first_riser_success": 0,
+      "turn_gate_component_pass_counts": {
+        "no_termination": 16,
+        "tilt_lt_0p35": 16,
+        "wheel_speed_le_12": 15,
+        "mean_yaw_tracking_ge_0p80": 16,
+        "final_yaw_tracking_ge_0p70": 16,
+        "mean_yaw_sign_correct": 16,
+        "final_yaw_sign_correct": 16,
+        "mean_abs_yaw_error_lt_gate": 16,
+        "displacement_lt_0p40": 11
+      }
+    },
+    "negative": {
+      "envs": 16,
+      "success": 11,
+      "failure": 5,
+      "success_rate": 0.6875,
+      "mean_vx": {
+        "mean": 0.07978430367074907,
+        "min": 0.05787075683474541,
+        "max": 0.09746143221855164
+      },
+      "final_mean_vx": {
+        "mean": 0.07773682055994868,
+        "min": 0.06633700430393219,
+        "max": 0.08432827889919281
+      },
+      "mean_abs_vx_error": {
+        "mean": 0.08722795965149999,
+        "min": 0.07025753706693649,
+        "max": 0.0993245393037796
+      },
+      "mean_wz": {
+        "mean": -0.38806414045393467,
+        "min": -0.3914450705051422,
+        "max": -0.38206747174263
+      },
+      "final_mean_wz": {
+        "mean": -0.4008246324956417,
+        "min": -0.4039715528488159,
+        "max": -0.39245277643203735
+      },
+      "mean_abs_wz_error": {
+        "mean": 0.040405914187431335,
+        "min": 0.03775935620069504,
+        "max": 0.04304032027721405
+      },
+      "displacement": {
+        "mean": 0.3927346244454384,
+        "min": 0.35923898220062256,
+        "max": 0.45506927371025085
+      },
+      "max_tilt": {
+        "mean": 0.08245663298293948,
+        "min": 0.07606347650289536,
+        "max": 0.09943317621946335
+      },
+      "max_wheel_speed": {
+        "mean": 9.805558562278748,
+        "min": 8.692614555358887,
+        "max": 13.445344924926758
+      },
+      "mean_vy": {
+        "mean": -0.04000367596745491,
+        "min": -0.04884548485279083,
+        "max": -0.03139236196875572
+      },
+      "displacement_world_x": {
+        "mean": 0.019748405436985195,
+        "min": -0.07611656188964844,
+        "max": 0.12533193826675415
+      },
+      "displacement_world_y": {
+        "mean": -0.3862642738968134,
+        "min": -0.4417743682861328,
+        "max": -0.35120534896850586
+      },
+      "termination_rows": 0,
+      "termination_time_out": 0,
+      "termination_terrain_out_of_bounds": 0,
+      "termination_logic_illegal_contact": 0,
+      "termination_terrain_first_riser_success": 0,
+      "turn_gate_component_pass_counts": {
+        "no_termination": 16,
+        "tilt_lt_0p35": 16,
+        "wheel_speed_le_12": 15,
+        "mean_yaw_tracking_ge_0p80": 16,
+        "final_yaw_tracking_ge_0p70": 16,
+        "mean_yaw_sign_correct": 16,
+        "final_yaw_sign_correct": 16,
+        "mean_abs_yaw_error_lt_gate": 16,
+        "displacement_lt_0p40": 11
+      }
+    },
+    "zero": null
+  },
+  "gate_all_envs_success": false,
+  "turn_gate_defaults": {
+    "max_tilt_rad": 0.35,
+    "max_wheel_speed_rad_s": 12.0,
+    "mean_tracking_fraction": 0.8,
+    "final_tracking_fraction": 0.7,
+    "max_displacement_m": 0.4
+  },
+  "interpretation_limit": "This is a fixed-window yaw-authority gate, not Task A completion or production Skill Library acceptance."
+}

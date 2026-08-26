@@ -1,0 +1,41 @@
+{
+  "schema": "tandem.task_a.canonical_mixed_command_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceCanonicalMixedCommandSkill-v0",
+  "passed": true,
+  "policy_shape": [
+    256,
+    246
+  ],
+  "critic_shape": [
+    256,
+    243
+  ],
+  "action_shape": [
+    256,
+    16
+  ],
+  "sampled_commands": {
+    "straight_count": 140,
+    "arc_count": 116,
+    "positive_arc_count": 61,
+    "negative_arc_count": 55,
+    "vx_min_mps": 0.35013347864151,
+    "vx_max_mps": 0.44961437582969666,
+    "active_abs_wz_min_radps": 0.05000000074505806,
+    "active_abs_wz_max_radps": 0.11966138333082199
+  },
+  "action_terms": [
+    "TANDEMCanonicalYawLegPositionAction",
+    "TANDEMCanonicalYawWheelVelocityAction"
+  ],
+  "command_term": "SkillVelocityCommand",
+  "required_reward_terms_present": [
+    "mixed_command_wheel_speed_excess",
+    "mixed_command_yaw_error"
+  ],
+  "runner_symmetry_cfg": null,
+  "route_adapter": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "interpretation_limit": "Live acquisition contract only; no policy-quality claim."
+}

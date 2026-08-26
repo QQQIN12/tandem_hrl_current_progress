@@ -1,0 +1,99 @@
+{
+  "gate": "fixed-basin physical grasp calibration",
+  "counts_as_policy_evaluation": false,
+  "scene_contract": "current TANDEM mainline",
+  "reference_control_source": "zyb_real_grasp_8417524",
+  "object_manipulation_after_reset": false,
+  "hidden_attachment_or_constraint": false,
+  "physical_parameter_override": false,
+  "explicit_finger_material": true,
+  "finger_static_friction": 0.9,
+  "finger_dynamic_friction": 0.7,
+  "action_dim": 16,
+  "base_command_abs_max_at_reset": 0.0,
+  "closed_loop_alignment": true,
+  "retention_latch": true,
+  "event_gated_progress": true,
+  "iterative_ingress": true,
+  "resolved_finger_body_ids": [
+    23,
+    24
+  ],
+  "jacobian_finger_body_ids": [
+    23,
+    24
+  ],
+  "is_fixed_base": false,
+  "num_robot_bodies": 25,
+  "jacobian_shape": [
+    1,
+    25,
+    6,
+    30
+  ],
+  "jacobian_joint_offset": 6,
+  "retention_contact_streak": 8,
+  "retention_force_balance": 0.25,
+  "retention_transfer_steps": 100,
+  "retention_force_target_n": 0.24,
+  "retention_grip_step_m": 0.00025,
+  "num_envs": 1,
+  "passed_envs": 1,
+  "pass_rate": 1.0,
+  "first_bilateral_step": [
+    119
+  ],
+  "first_lift_step": [
+    139
+  ],
+  "max_bilateral_streak": [
+    414
+  ],
+  "max_lift_m": [
+    0.06947880983352661
+  ],
+  "final_lift_m": [
+    0.06934022903442383
+  ],
+  "max_object_gripper_slip_m": [
+    0.01899183914065361
+  ],
+  "max_base_tilt_rad": [
+    0.09297230839729309
+  ],
+  "min_support_count": [
+    4.0
+  ],
+  "final_reference_step": [
+    260
+  ],
+  "production_event_secure_memory": [
+    true
+  ],
+  "production_event_lift_memory": [
+    true
+  ],
+  "production_event_carry_memory": [
+    false
+  ],
+  "production_event_release_memory": [
+    false
+  ],
+  "production_event_settled_memory": [
+    false
+  ],
+  "production_event_placement_valid": [
+    false
+  ],
+  "production_event_drop": [
+    false
+  ],
+  "production_event_finger_platform_collision": [
+    false
+  ],
+  "source_platform_position": [
+    -0.4,
+    0.0,
+    0.7
+  ]
+}

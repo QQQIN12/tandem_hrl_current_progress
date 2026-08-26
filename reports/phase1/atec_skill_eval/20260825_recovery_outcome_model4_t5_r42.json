@@ -1,0 +1,2587 @@
+{
+  "schema": "tandem.task_a.slope_regular.recovery_outcome_eval.v1",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_recovery_outcome/2026-08-25_09-03-38_20260825_recovery_outcome_from_temporalpeak0_8x64_env2048_seed42/model_4.pt",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243RecoveryOutcomeEval-v0",
+  "terrain_seed": 5,
+  "seed": 42,
+  "num_envs": 256,
+  "steps": 100,
+  "sustained_steps": 20,
+  "condition": {
+    "tilt_rad_max": 0.15,
+    "root_roll_pitch_angular_speed_radps_max": 0.3,
+    "route_lateral_abs_m_max": 0.5,
+    "route_yaw_abs_rad_max": 0.35,
+    "forward_body_speed_mps_min": 0.08
+  },
+  "recovered": 26,
+  "terminated_before_recovery": 0,
+  "unrecovered": 230,
+  "recovery_step_median": 64.5,
+  "recovery_step_max": 88,
+  "wheel_p99_max_radps": 14.054435729980469,
+  "rows": [
+    {
+      "env_id": 0,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18846668303012848,
+      "max_abs_lateral_m": 0.127685546875,
+      "max_abs_yaw_rad": 0.11476074159145355,
+      "wheel_p99_radps": 10.458464622497559
+    },
+    {
+      "env_id": 1,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1968158781528473,
+      "max_abs_lateral_m": 0.091461181640625,
+      "max_abs_yaw_rad": 0.04001617804169655,
+      "wheel_p99_radps": 9.675857543945312
+    },
+    {
+      "env_id": 2,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.26525312662124634,
+      "max_abs_lateral_m": 0.2022247314453125,
+      "max_abs_yaw_rad": 0.0763610303401947,
+      "wheel_p99_radps": 9.322977066040039
+    },
+    {
+      "env_id": 3,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.24748794734477997,
+      "max_abs_lateral_m": 0.1054534912109375,
+      "max_abs_yaw_rad": 0.11596235632896423,
+      "wheel_p99_radps": 8.934000968933105
+    },
+    {
+      "env_id": 4,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.27164173126220703,
+      "max_abs_lateral_m": 0.3191680908203125,
+      "max_abs_yaw_rad": 0.11357083916664124,
+      "wheel_p99_radps": 9.331949234008789
+    },
+    {
+      "env_id": 5,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.32928910851478577,
+      "max_abs_lateral_m": 0.391632080078125,
+      "max_abs_yaw_rad": 0.14533300697803497,
+      "wheel_p99_radps": 9.312780380249023
+    },
+    {
+      "env_id": 6,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18418700993061066,
+      "max_abs_lateral_m": 0.1606597900390625,
+      "max_abs_yaw_rad": 0.11925914883613586,
+      "wheel_p99_radps": 9.986455917358398
+    },
+    {
+      "env_id": 7,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.13118292391300201,
+      "max_abs_lateral_m": 0.1038665771484375,
+      "max_abs_yaw_rad": 0.13484863936901093,
+      "wheel_p99_radps": 8.928525924682617
+    },
+    {
+      "env_id": 8,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.3047827482223511,
+      "max_abs_lateral_m": 0.454833984375,
+      "max_abs_yaw_rad": 0.11147930473089218,
+      "wheel_p99_radps": 10.05224323272705
+    },
+    {
+      "env_id": 9,
+      "recovered": true,
+      "recovery_step": 81,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.11785753071308136,
+      "max_abs_lateral_m": 0.171783447265625,
+      "max_abs_yaw_rad": 0.0759439766407013,
+      "wheel_p99_radps": 9.199734687805176
+    },
+    {
+      "env_id": 10,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22220081090927124,
+      "max_abs_lateral_m": 0.183685302734375,
+      "max_abs_yaw_rad": 0.10108475387096405,
+      "wheel_p99_radps": 11.519886016845703
+    },
+    {
+      "env_id": 11,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2415110319852829,
+      "max_abs_lateral_m": 0.04766845703125,
+      "max_abs_yaw_rad": 0.10440201312303543,
+      "wheel_p99_radps": 8.920758247375488
+    },
+    {
+      "env_id": 12,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17557789385318756,
+      "max_abs_lateral_m": 0.177032470703125,
+      "max_abs_yaw_rad": 0.06944677978754044,
+      "wheel_p99_radps": 10.983192443847656
+    },
+    {
+      "env_id": 13,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21717789769172668,
+      "max_abs_lateral_m": 0.123016357421875,
+      "max_abs_yaw_rad": 0.05639177933335304,
+      "wheel_p99_radps": 9.29957389831543
+    },
+    {
+      "env_id": 14,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1481824815273285,
+      "max_abs_lateral_m": 0.120269775390625,
+      "max_abs_yaw_rad": 0.22798530757427216,
+      "wheel_p99_radps": 10.562094688415527
+    },
+    {
+      "env_id": 15,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1247897818684578,
+      "max_abs_lateral_m": 0.3077850341796875,
+      "max_abs_yaw_rad": 0.09579114615917206,
+      "wheel_p99_radps": 10.308586120605469
+    },
+    {
+      "env_id": 16,
+      "recovered": true,
+      "recovery_step": 61,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14359910786151886,
+      "max_abs_lateral_m": 0.18548583984375,
+      "max_abs_yaw_rad": 0.04684906080365181,
+      "wheel_p99_radps": 8.889212608337402
+    },
+    {
+      "env_id": 17,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.31339558959007263,
+      "max_abs_lateral_m": 0.2657470703125,
+      "max_abs_yaw_rad": 0.09828124195337296,
+      "wheel_p99_radps": 8.255057334899902
+    },
+    {
+      "env_id": 18,
+      "recovered": true,
+      "recovery_step": 88,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.16827023029327393,
+      "max_abs_lateral_m": 0.047088623046875,
+      "max_abs_yaw_rad": 0.25242388248443604,
+      "wheel_p99_radps": 10.091318130493164
+    },
+    {
+      "env_id": 19,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1689358949661255,
+      "max_abs_lateral_m": 0.16986083984375,
+      "max_abs_yaw_rad": 0.0758943036198616,
+      "wheel_p99_radps": 11.840790748596191
+    },
+    {
+      "env_id": 20,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21417517960071564,
+      "max_abs_lateral_m": 0.2015838623046875,
+      "max_abs_yaw_rad": 0.10732169449329376,
+      "wheel_p99_radps": 8.232617378234863
+    },
+    {
+      "env_id": 21,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.11810252070426941,
+      "max_abs_lateral_m": 0.1375732421875,
+      "max_abs_yaw_rad": 0.07586663961410522,
+      "wheel_p99_radps": 9.703487396240234
+    },
+    {
+      "env_id": 22,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17102622985839844,
+      "max_abs_lateral_m": 0.2227630615234375,
+      "max_abs_yaw_rad": 0.09383759647607803,
+      "wheel_p99_radps": 9.228582382202148
+    },
+    {
+      "env_id": 23,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22409255802631378,
+      "max_abs_lateral_m": 0.16571044921875,
+      "max_abs_yaw_rad": 0.10422476381063461,
+      "wheel_p99_radps": 11.192691802978516
+    },
+    {
+      "env_id": 24,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1372470259666443,
+      "max_abs_lateral_m": 0.255126953125,
+      "max_abs_yaw_rad": 0.06350988894701004,
+      "wheel_p99_radps": 9.771244049072266
+    },
+    {
+      "env_id": 25,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.276215136051178,
+      "max_abs_lateral_m": 0.2089996337890625,
+      "max_abs_yaw_rad": 0.06619496643543243,
+      "wheel_p99_radps": 9.877702713012695
+    },
+    {
+      "env_id": 26,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1850738227367401,
+      "max_abs_lateral_m": 0.2465972900390625,
+      "max_abs_yaw_rad": 0.09033862501382828,
+      "wheel_p99_radps": 11.956584930419922
+    },
+    {
+      "env_id": 27,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17800375819206238,
+      "max_abs_lateral_m": 0.0962066650390625,
+      "max_abs_yaw_rad": 0.1521739512681961,
+      "wheel_p99_radps": 10.761290550231934
+    },
+    {
+      "env_id": 28,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1472795009613037,
+      "max_abs_lateral_m": 0.0691375732421875,
+      "max_abs_yaw_rad": 0.07596313208341599,
+      "wheel_p99_radps": 9.002348899841309
+    },
+    {
+      "env_id": 29,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.23516611754894257,
+      "max_abs_lateral_m": 0.078155517578125,
+      "max_abs_yaw_rad": 0.06601650267839432,
+      "wheel_p99_radps": 10.311054229736328
+    },
+    {
+      "env_id": 30,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.23653936386108398,
+      "max_abs_lateral_m": 0.04998779296875,
+      "max_abs_yaw_rad": 0.07499592751264572,
+      "wheel_p99_radps": 9.445230484008789
+    },
+    {
+      "env_id": 31,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.281643271446228,
+      "max_abs_lateral_m": 0.1790008544921875,
+      "max_abs_yaw_rad": 0.05835004150867462,
+      "wheel_p99_radps": 12.522024154663086
+    },
+    {
+      "env_id": 32,
+      "recovered": true,
+      "recovery_step": 82,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15354983508586884,
+      "max_abs_lateral_m": 0.0379638671875,
+      "max_abs_yaw_rad": 0.04936252161860466,
+      "wheel_p99_radps": 9.207701683044434
+    },
+    {
+      "env_id": 33,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2231036275625229,
+      "max_abs_lateral_m": 0.2582244873046875,
+      "max_abs_yaw_rad": 0.10909467935562134,
+      "wheel_p99_radps": 10.654461860656738
+    },
+    {
+      "env_id": 34,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.28046444058418274,
+      "max_abs_lateral_m": 0.236083984375,
+      "max_abs_yaw_rad": 0.15349063277244568,
+      "wheel_p99_radps": 10.28056812286377
+    },
+    {
+      "env_id": 35,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1762741059064865,
+      "max_abs_lateral_m": 0.187835693359375,
+      "max_abs_yaw_rad": 0.16904398798942566,
+      "wheel_p99_radps": 10.229840278625488
+    },
+    {
+      "env_id": 36,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21476933360099792,
+      "max_abs_lateral_m": 0.077056884765625,
+      "max_abs_yaw_rad": 0.16253867745399475,
+      "wheel_p99_radps": 10.739143371582031
+    },
+    {
+      "env_id": 37,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.27128681540489197,
+      "max_abs_lateral_m": 0.2278900146484375,
+      "max_abs_yaw_rad": 0.08656160533428192,
+      "wheel_p99_radps": 9.942917823791504
+    },
+    {
+      "env_id": 38,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.26833444833755493,
+      "max_abs_lateral_m": 0.08441162109375,
+      "max_abs_yaw_rad": 0.13510186970233917,
+      "wheel_p99_radps": 11.28402328491211
+    },
+    {
+      "env_id": 39,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.23396044969558716,
+      "max_abs_lateral_m": 0.2253570556640625,
+      "max_abs_yaw_rad": 0.06445237994194031,
+      "wheel_p99_radps": 8.903919219970703
+    },
+    {
+      "env_id": 40,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2589386999607086,
+      "max_abs_lateral_m": 0.23699951171875,
+      "max_abs_yaw_rad": 0.10593140125274658,
+      "wheel_p99_radps": 10.295230865478516
+    },
+    {
+      "env_id": 41,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2159300148487091,
+      "max_abs_lateral_m": 0.120208740234375,
+      "max_abs_yaw_rad": 0.10904752463102341,
+      "wheel_p99_radps": 9.93780517578125
+    },
+    {
+      "env_id": 42,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15995928645133972,
+      "max_abs_lateral_m": 0.0943603515625,
+      "max_abs_yaw_rad": 0.11999813467264175,
+      "wheel_p99_radps": 11.18893051147461
+    },
+    {
+      "env_id": 43,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.25027820467948914,
+      "max_abs_lateral_m": 0.3032073974609375,
+      "max_abs_yaw_rad": 0.04801896587014198,
+      "wheel_p99_radps": 8.982831954956055
+    },
+    {
+      "env_id": 44,
+      "recovered": true,
+      "recovery_step": 77,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.13205182552337646,
+      "max_abs_lateral_m": 0.115081787109375,
+      "max_abs_yaw_rad": 0.08524122834205627,
+      "wheel_p99_radps": 10.299263954162598
+    },
+    {
+      "env_id": 45,
+      "recovered": true,
+      "recovery_step": 62,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.10726142674684525,
+      "max_abs_lateral_m": 0.098876953125,
+      "max_abs_yaw_rad": 0.06727910786867142,
+      "wheel_p99_radps": 9.758644104003906
+    },
+    {
+      "env_id": 46,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.27780386805534363,
+      "max_abs_lateral_m": 0.2401123046875,
+      "max_abs_yaw_rad": 0.11550626903772354,
+      "wheel_p99_radps": 14.054435729980469
+    },
+    {
+      "env_id": 47,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.23144324123859406,
+      "max_abs_lateral_m": 0.174835205078125,
+      "max_abs_yaw_rad": 0.09074085205793381,
+      "wheel_p99_radps": 10.11953067779541
+    },
+    {
+      "env_id": 48,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.28846970200538635,
+      "max_abs_lateral_m": 0.2568817138671875,
+      "max_abs_yaw_rad": 0.10920783877372742,
+      "wheel_p99_radps": 8.930706024169922
+    },
+    {
+      "env_id": 49,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.11662913113832474,
+      "max_abs_lateral_m": 0.0695037841796875,
+      "max_abs_yaw_rad": 0.1712181121110916,
+      "wheel_p99_radps": 8.901718139648438
+    },
+    {
+      "env_id": 50,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.10976507514715195,
+      "max_abs_lateral_m": 0.204254150390625,
+      "max_abs_yaw_rad": 0.08090946823358536,
+      "wheel_p99_radps": 10.130319595336914
+    },
+    {
+      "env_id": 51,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18287688493728638,
+      "max_abs_lateral_m": 0.1402435302734375,
+      "max_abs_yaw_rad": 0.08771461248397827,
+      "wheel_p99_radps": 10.171926498413086
+    },
+    {
+      "env_id": 52,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2362775057554245,
+      "max_abs_lateral_m": 0.26093292236328125,
+      "max_abs_yaw_rad": 0.1992657333612442,
+      "wheel_p99_radps": 9.791810989379883
+    },
+    {
+      "env_id": 53,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14566375315189362,
+      "max_abs_lateral_m": 0.17911529541015625,
+      "max_abs_yaw_rad": 0.15145055949687958,
+      "wheel_p99_radps": 11.054851531982422
+    },
+    {
+      "env_id": 54,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2681271433830261,
+      "max_abs_lateral_m": 0.11312103271484375,
+      "max_abs_yaw_rad": 0.10242006927728653,
+      "wheel_p99_radps": 9.113553047180176
+    },
+    {
+      "env_id": 55,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21600854396820068,
+      "max_abs_lateral_m": 0.0634765625,
+      "max_abs_yaw_rad": 0.04357166960835457,
+      "wheel_p99_radps": 9.736397743225098
+    },
+    {
+      "env_id": 56,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2411186397075653,
+      "max_abs_lateral_m": 0.1071014404296875,
+      "max_abs_yaw_rad": 0.0607859343290329,
+      "wheel_p99_radps": 9.977890968322754
+    },
+    {
+      "env_id": 57,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2258831411600113,
+      "max_abs_lateral_m": 0.14427947998046875,
+      "max_abs_yaw_rad": 0.18132638931274414,
+      "wheel_p99_radps": 10.578184127807617
+    },
+    {
+      "env_id": 58,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2132808268070221,
+      "max_abs_lateral_m": 0.1266937255859375,
+      "max_abs_yaw_rad": 0.07586013525724411,
+      "wheel_p99_radps": 10.014768600463867
+    },
+    {
+      "env_id": 59,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14679421484470367,
+      "max_abs_lateral_m": 0.135711669921875,
+      "max_abs_yaw_rad": 0.14592136442661285,
+      "wheel_p99_radps": 10.02253532409668
+    },
+    {
+      "env_id": 60,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2382173240184784,
+      "max_abs_lateral_m": 0.31927490234375,
+      "max_abs_yaw_rad": 0.062177494168281555,
+      "wheel_p99_radps": 10.426041603088379
+    },
+    {
+      "env_id": 61,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17496587336063385,
+      "max_abs_lateral_m": 0.18248748779296875,
+      "max_abs_yaw_rad": 0.10086427628993988,
+      "wheel_p99_radps": 11.165739059448242
+    },
+    {
+      "env_id": 62,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.10818329453468323,
+      "max_abs_lateral_m": 0.1090087890625,
+      "max_abs_yaw_rad": 0.1677529513835907,
+      "wheel_p99_radps": 9.460915565490723
+    },
+    {
+      "env_id": 63,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.13662326335906982,
+      "max_abs_lateral_m": 0.222320556640625,
+      "max_abs_yaw_rad": 0.03502475470304489,
+      "wheel_p99_radps": 10.810688018798828
+    },
+    {
+      "env_id": 64,
+      "recovered": true,
+      "recovery_step": 81,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1353408247232437,
+      "max_abs_lateral_m": 0.09557342529296875,
+      "max_abs_yaw_rad": 0.08088558912277222,
+      "wheel_p99_radps": 8.732050895690918
+    },
+    {
+      "env_id": 65,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14339183270931244,
+      "max_abs_lateral_m": 0.084320068359375,
+      "max_abs_yaw_rad": 0.1751382052898407,
+      "wheel_p99_radps": 9.751893997192383
+    },
+    {
+      "env_id": 66,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15070654451847076,
+      "max_abs_lateral_m": 0.22264862060546875,
+      "max_abs_yaw_rad": 0.08430735021829605,
+      "wheel_p99_radps": 10.767255783081055
+    },
+    {
+      "env_id": 67,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2772436738014221,
+      "max_abs_lateral_m": 0.2545623779296875,
+      "max_abs_yaw_rad": 0.13788573443889618,
+      "wheel_p99_radps": 9.698954582214355
+    },
+    {
+      "env_id": 68,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22531446814537048,
+      "max_abs_lateral_m": 0.143707275390625,
+      "max_abs_yaw_rad": 0.15351246297359467,
+      "wheel_p99_radps": 10.168754577636719
+    },
+    {
+      "env_id": 69,
+      "recovered": true,
+      "recovery_step": 76,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.11451850086450577,
+      "max_abs_lateral_m": 0.15478515625,
+      "max_abs_yaw_rad": 0.1397455334663391,
+      "wheel_p99_radps": 9.859640121459961
+    },
+    {
+      "env_id": 70,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.330881267786026,
+      "max_abs_lateral_m": 0.36075592041015625,
+      "max_abs_yaw_rad": 0.060982588678598404,
+      "wheel_p99_radps": 8.88940143585205
+    },
+    {
+      "env_id": 71,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.20461596548557281,
+      "max_abs_lateral_m": 0.11273956298828125,
+      "max_abs_yaw_rad": 0.10825958102941513,
+      "wheel_p99_radps": 8.465194702148438
+    },
+    {
+      "env_id": 72,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1652575582265854,
+      "max_abs_lateral_m": 0.0863189697265625,
+      "max_abs_yaw_rad": 0.18576769530773163,
+      "wheel_p99_radps": 11.376209259033203
+    },
+    {
+      "env_id": 73,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.27718305587768555,
+      "max_abs_lateral_m": 0.07953643798828125,
+      "max_abs_yaw_rad": 0.1437164843082428,
+      "wheel_p99_radps": 10.400805473327637
+    },
+    {
+      "env_id": 74,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17111772298812866,
+      "max_abs_lateral_m": 0.232513427734375,
+      "max_abs_yaw_rad": 0.1278047263622284,
+      "wheel_p99_radps": 12.040380477905273
+    },
+    {
+      "env_id": 75,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18400347232818604,
+      "max_abs_lateral_m": 0.2145843505859375,
+      "max_abs_yaw_rad": 0.14786386489868164,
+      "wheel_p99_radps": 11.423906326293945
+    },
+    {
+      "env_id": 76,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17115430533885956,
+      "max_abs_lateral_m": 0.21572113037109375,
+      "max_abs_yaw_rad": 0.1626378446817398,
+      "wheel_p99_radps": 10.440387725830078
+    },
+    {
+      "env_id": 77,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.13550785183906555,
+      "max_abs_lateral_m": 0.28023529052734375,
+      "max_abs_yaw_rad": 0.06883595138788223,
+      "wheel_p99_radps": 9.332590103149414
+    },
+    {
+      "env_id": 78,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.16729962825775146,
+      "max_abs_lateral_m": 0.25811004638671875,
+      "max_abs_yaw_rad": 0.22431327402591705,
+      "wheel_p99_radps": 10.57066822052002
+    },
+    {
+      "env_id": 79,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2855827212333679,
+      "max_abs_lateral_m": 0.3205413818359375,
+      "max_abs_yaw_rad": 0.08075767010450363,
+      "wheel_p99_radps": 7.696328163146973
+    },
+    {
+      "env_id": 80,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.3303613066673279,
+      "max_abs_lateral_m": 0.26087188720703125,
+      "max_abs_yaw_rad": 0.06261330842971802,
+      "wheel_p99_radps": 9.46393871307373
+    },
+    {
+      "env_id": 81,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1564207226037979,
+      "max_abs_lateral_m": 0.04784393310546875,
+      "max_abs_yaw_rad": 0.09850489348173141,
+      "wheel_p99_radps": 8.978580474853516
+    },
+    {
+      "env_id": 82,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18291118741035461,
+      "max_abs_lateral_m": 0.30484771728515625,
+      "max_abs_yaw_rad": 0.1966601014137268,
+      "wheel_p99_radps": 9.651182174682617
+    },
+    {
+      "env_id": 83,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.31169766187667847,
+      "max_abs_lateral_m": 0.33380889892578125,
+      "max_abs_yaw_rad": 0.13578085601329803,
+      "wheel_p99_radps": 8.798779487609863
+    },
+    {
+      "env_id": 84,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2490042895078659,
+      "max_abs_lateral_m": 0.03826904296875,
+      "max_abs_yaw_rad": 0.13909371197223663,
+      "wheel_p99_radps": 9.52737045288086
+    },
+    {
+      "env_id": 85,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14213219285011292,
+      "max_abs_lateral_m": 0.05542755126953125,
+      "max_abs_yaw_rad": 0.07111010700464249,
+      "wheel_p99_radps": 9.719305038452148
+    },
+    {
+      "env_id": 86,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2325812727212906,
+      "max_abs_lateral_m": 0.0608978271484375,
+      "max_abs_yaw_rad": 0.09692441672086716,
+      "wheel_p99_radps": 9.02712631225586
+    },
+    {
+      "env_id": 87,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.11786842346191406,
+      "max_abs_lateral_m": 0.227630615234375,
+      "max_abs_yaw_rad": 0.15206819772720337,
+      "wheel_p99_radps": 10.531293869018555
+    },
+    {
+      "env_id": 88,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21950553357601166,
+      "max_abs_lateral_m": 0.16297149658203125,
+      "max_abs_yaw_rad": 0.09493150562047958,
+      "wheel_p99_radps": 10.533618927001953
+    },
+    {
+      "env_id": 89,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.3110392987728119,
+      "max_abs_lateral_m": 0.3552703857421875,
+      "max_abs_yaw_rad": 0.033005490899086,
+      "wheel_p99_radps": 8.856277465820312
+    },
+    {
+      "env_id": 90,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2607630789279938,
+      "max_abs_lateral_m": 0.07625579833984375,
+      "max_abs_yaw_rad": 0.09404831379652023,
+      "wheel_p99_radps": 10.3253755569458
+    },
+    {
+      "env_id": 91,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.19380024075508118,
+      "max_abs_lateral_m": 0.25205230712890625,
+      "max_abs_yaw_rad": 0.17229506373405457,
+      "wheel_p99_radps": 12.846556663513184
+    },
+    {
+      "env_id": 92,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.26030176877975464,
+      "max_abs_lateral_m": 0.21209716796875,
+      "max_abs_yaw_rad": 0.08676646649837494,
+      "wheel_p99_radps": 9.490300178527832
+    },
+    {
+      "env_id": 93,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.243284672498703,
+      "max_abs_lateral_m": 0.19714736938476562,
+      "max_abs_yaw_rad": 0.09566645324230194,
+      "wheel_p99_radps": 9.769639015197754
+    },
+    {
+      "env_id": 94,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.24550330638885498,
+      "max_abs_lateral_m": 0.16008377075195312,
+      "max_abs_yaw_rad": 0.2036711722612381,
+      "wheel_p99_radps": 11.047769546508789
+    },
+    {
+      "env_id": 95,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1963382214307785,
+      "max_abs_lateral_m": 0.154541015625,
+      "max_abs_yaw_rad": 0.06369025260210037,
+      "wheel_p99_radps": 10.411446571350098
+    },
+    {
+      "env_id": 96,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2305450588464737,
+      "max_abs_lateral_m": 0.11530303955078125,
+      "max_abs_yaw_rad": 0.0793185606598854,
+      "wheel_p99_radps": 11.179226875305176
+    },
+    {
+      "env_id": 97,
+      "recovered": true,
+      "recovery_step": 58,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.12273968011140823,
+      "max_abs_lateral_m": 0.22453689575195312,
+      "max_abs_yaw_rad": 0.1527639776468277,
+      "wheel_p99_radps": 11.294596672058105
+    },
+    {
+      "env_id": 98,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21102876961231232,
+      "max_abs_lateral_m": 0.265289306640625,
+      "max_abs_yaw_rad": 0.07201084494590759,
+      "wheel_p99_radps": 10.643562316894531
+    },
+    {
+      "env_id": 99,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15359464287757874,
+      "max_abs_lateral_m": 0.237213134765625,
+      "max_abs_yaw_rad": 0.125708669424057,
+      "wheel_p99_radps": 10.111442565917969
+    },
+    {
+      "env_id": 100,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2724848985671997,
+      "max_abs_lateral_m": 0.2769432067871094,
+      "max_abs_yaw_rad": 0.1075449138879776,
+      "wheel_p99_radps": 9.866532325744629
+    },
+    {
+      "env_id": 101,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1276889443397522,
+      "max_abs_lateral_m": 0.3332977294921875,
+      "max_abs_yaw_rad": 0.20487207174301147,
+      "wheel_p99_radps": 10.67276668548584
+    },
+    {
+      "env_id": 102,
+      "recovered": true,
+      "recovery_step": 57,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14415514469146729,
+      "max_abs_lateral_m": 0.1197052001953125,
+      "max_abs_yaw_rad": 0.08607538789510727,
+      "wheel_p99_radps": 11.678035736083984
+    },
+    {
+      "env_id": 103,
+      "recovered": true,
+      "recovery_step": 58,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2371281385421753,
+      "max_abs_lateral_m": 0.09873390197753906,
+      "max_abs_yaw_rad": 0.16815438866615295,
+      "wheel_p99_radps": 12.726577758789062
+    },
+    {
+      "env_id": 104,
+      "recovered": true,
+      "recovery_step": 63,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.11074211448431015,
+      "max_abs_lateral_m": 0.04235649108886719,
+      "max_abs_yaw_rad": 0.06810915470123291,
+      "wheel_p99_radps": 9.305098533630371
+    },
+    {
+      "env_id": 105,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1620640754699707,
+      "max_abs_lateral_m": 0.3575782775878906,
+      "max_abs_yaw_rad": 0.11700155586004257,
+      "wheel_p99_radps": 8.318492889404297
+    },
+    {
+      "env_id": 106,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18572473526000977,
+      "max_abs_lateral_m": 0.04731559753417969,
+      "max_abs_yaw_rad": 0.06686742603778839,
+      "wheel_p99_radps": 9.935606956481934
+    },
+    {
+      "env_id": 107,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.19810543954372406,
+      "max_abs_lateral_m": 0.0917816162109375,
+      "max_abs_yaw_rad": 0.08787968754768372,
+      "wheel_p99_radps": 8.835945129394531
+    },
+    {
+      "env_id": 108,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.25843387842178345,
+      "max_abs_lateral_m": 0.1124267578125,
+      "max_abs_yaw_rad": 0.19960008561611176,
+      "wheel_p99_radps": 10.845817565917969
+    },
+    {
+      "env_id": 109,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1677769273519516,
+      "max_abs_lateral_m": 0.10483551025390625,
+      "max_abs_yaw_rad": 0.11219128966331482,
+      "wheel_p99_radps": 9.178410530090332
+    },
+    {
+      "env_id": 110,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21671447157859802,
+      "max_abs_lateral_m": 0.22640609741210938,
+      "max_abs_yaw_rad": 0.13761074841022491,
+      "wheel_p99_radps": 9.763147354125977
+    },
+    {
+      "env_id": 111,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.3162815272808075,
+      "max_abs_lateral_m": 0.33985328674316406,
+      "max_abs_yaw_rad": 0.07379695773124695,
+      "wheel_p99_radps": 9.470479011535645
+    },
+    {
+      "env_id": 112,
+      "recovered": true,
+      "recovery_step": 81,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14526933431625366,
+      "max_abs_lateral_m": 0.1466541290283203,
+      "max_abs_yaw_rad": 0.10107410699129105,
+      "wheel_p99_radps": 8.66603946685791
+    },
+    {
+      "env_id": 113,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21633411943912506,
+      "max_abs_lateral_m": 0.2753334045410156,
+      "max_abs_yaw_rad": 0.10743618756532669,
+      "wheel_p99_radps": 10.470833778381348
+    },
+    {
+      "env_id": 114,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.13814032077789307,
+      "max_abs_lateral_m": 0.14066696166992188,
+      "max_abs_yaw_rad": 0.10942573845386505,
+      "wheel_p99_radps": 11.466526985168457
+    },
+    {
+      "env_id": 115,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15998119115829468,
+      "max_abs_lateral_m": 0.19079971313476562,
+      "max_abs_yaw_rad": 0.09404035657644272,
+      "wheel_p99_radps": 9.637407302856445
+    },
+    {
+      "env_id": 116,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2513601779937744,
+      "max_abs_lateral_m": 0.12628173828125,
+      "max_abs_yaw_rad": 0.07946474850177765,
+      "wheel_p99_radps": 10.15898609161377
+    },
+    {
+      "env_id": 117,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.19373343884944916,
+      "max_abs_lateral_m": 0.24129199981689453,
+      "max_abs_yaw_rad": 0.1274411529302597,
+      "wheel_p99_radps": 9.96699047088623
+    },
+    {
+      "env_id": 118,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.24692559242248535,
+      "max_abs_lateral_m": 0.11635780334472656,
+      "max_abs_yaw_rad": 0.10520098358392715,
+      "wheel_p99_radps": 9.501062393188477
+    },
+    {
+      "env_id": 119,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22242461144924164,
+      "max_abs_lateral_m": 0.20472049713134766,
+      "max_abs_yaw_rad": 0.043227601796388626,
+      "wheel_p99_radps": 9.06662654876709
+    },
+    {
+      "env_id": 120,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2696681618690491,
+      "max_abs_lateral_m": 0.3855628967285156,
+      "max_abs_yaw_rad": 0.1971139907836914,
+      "wheel_p99_radps": 10.52329158782959
+    },
+    {
+      "env_id": 121,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.28935548663139343,
+      "max_abs_lateral_m": 0.23609447479248047,
+      "max_abs_yaw_rad": 0.12105636298656464,
+      "wheel_p99_radps": 8.41296100616455
+    },
+    {
+      "env_id": 122,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2030007392168045,
+      "max_abs_lateral_m": 0.26727962493896484,
+      "max_abs_yaw_rad": 0.21104305982589722,
+      "wheel_p99_radps": 9.080044746398926
+    },
+    {
+      "env_id": 123,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17692439258098602,
+      "max_abs_lateral_m": 0.2746295928955078,
+      "max_abs_yaw_rad": 0.1594110131263733,
+      "wheel_p99_radps": 8.56125259399414
+    },
+    {
+      "env_id": 124,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21133077144622803,
+      "max_abs_lateral_m": 0.2647371292114258,
+      "max_abs_yaw_rad": 0.05091306194663048,
+      "wheel_p99_radps": 7.486782550811768
+    },
+    {
+      "env_id": 125,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17554020881652832,
+      "max_abs_lateral_m": 0.06577777862548828,
+      "max_abs_yaw_rad": 0.15981453657150269,
+      "wheel_p99_radps": 11.601766586303711
+    },
+    {
+      "env_id": 126,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.24575933814048767,
+      "max_abs_lateral_m": 0.24397945404052734,
+      "max_abs_yaw_rad": 0.036308612674474716,
+      "wheel_p99_radps": 9.093564987182617
+    },
+    {
+      "env_id": 127,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14943468570709229,
+      "max_abs_lateral_m": 0.0834188461303711,
+      "max_abs_yaw_rad": 0.16615356504917145,
+      "wheel_p99_radps": 9.642306327819824
+    },
+    {
+      "env_id": 128,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.16526222229003906,
+      "max_abs_lateral_m": 0.1890249252319336,
+      "max_abs_yaw_rad": 0.06857997179031372,
+      "wheel_p99_radps": 11.98568058013916
+    },
+    {
+      "env_id": 129,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.23287703096866608,
+      "max_abs_lateral_m": 0.2233114242553711,
+      "max_abs_yaw_rad": 0.05265817046165466,
+      "wheel_p99_radps": 10.219533920288086
+    },
+    {
+      "env_id": 130,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15122030675411224,
+      "max_abs_lateral_m": 0.23328685760498047,
+      "max_abs_yaw_rad": 0.2140151709318161,
+      "wheel_p99_radps": 10.153772354125977
+    },
+    {
+      "env_id": 131,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2759805917739868,
+      "max_abs_lateral_m": 0.28873348236083984,
+      "max_abs_yaw_rad": 0.04816151782870293,
+      "wheel_p99_radps": 8.35542106628418
+    },
+    {
+      "env_id": 132,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.19810612499713898,
+      "max_abs_lateral_m": 0.07928752899169922,
+      "max_abs_yaw_rad": 0.12689056992530823,
+      "wheel_p99_radps": 10.358187675476074
+    },
+    {
+      "env_id": 133,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2279389500617981,
+      "max_abs_lateral_m": 0.2249746322631836,
+      "max_abs_yaw_rad": 0.1027383953332901,
+      "wheel_p99_radps": 10.56618881225586
+    },
+    {
+      "env_id": 134,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15025962889194489,
+      "max_abs_lateral_m": 0.2991752624511719,
+      "max_abs_yaw_rad": 0.07252436876296997,
+      "wheel_p99_radps": 9.057286262512207
+    },
+    {
+      "env_id": 135,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.225871279835701,
+      "max_abs_lateral_m": 0.24328994750976562,
+      "max_abs_yaw_rad": 0.08905692398548126,
+      "wheel_p99_radps": 7.235652923583984
+    },
+    {
+      "env_id": 136,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.10513795912265778,
+      "max_abs_lateral_m": 0.1952066421508789,
+      "max_abs_yaw_rad": 0.12662822008132935,
+      "wheel_p99_radps": 9.406986236572266
+    },
+    {
+      "env_id": 137,
+      "recovered": true,
+      "recovery_step": 57,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.09731794893741608,
+      "max_abs_lateral_m": 0.2417917251586914,
+      "max_abs_yaw_rad": 0.0857081338763237,
+      "wheel_p99_radps": 10.062137603759766
+    },
+    {
+      "env_id": 138,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2564224302768707,
+      "max_abs_lateral_m": 0.10390949249267578,
+      "max_abs_yaw_rad": 0.07878435403108597,
+      "wheel_p99_radps": 8.86215591430664
+    },
+    {
+      "env_id": 139,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.20628376305103302,
+      "max_abs_lateral_m": 0.28295135498046875,
+      "max_abs_yaw_rad": 0.12569710612297058,
+      "wheel_p99_radps": 9.72549057006836
+    },
+    {
+      "env_id": 140,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.3184046149253845,
+      "max_abs_lateral_m": 0.1493396759033203,
+      "max_abs_yaw_rad": 0.11271772533655167,
+      "wheel_p99_radps": 9.199336051940918
+    },
+    {
+      "env_id": 141,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.264535516500473,
+      "max_abs_lateral_m": 0.24075889587402344,
+      "max_abs_yaw_rad": 0.10985726118087769,
+      "wheel_p99_radps": 8.25117301940918
+    },
+    {
+      "env_id": 142,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21930579841136932,
+      "max_abs_lateral_m": 0.08269119262695312,
+      "max_abs_yaw_rad": 0.15687094628810883,
+      "wheel_p99_radps": 8.732771873474121
+    },
+    {
+      "env_id": 143,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.24260194599628448,
+      "max_abs_lateral_m": 0.21041107177734375,
+      "max_abs_yaw_rad": 0.0550432950258255,
+      "wheel_p99_radps": 9.269002914428711
+    },
+    {
+      "env_id": 144,
+      "recovered": true,
+      "recovery_step": 56,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1256706267595291,
+      "max_abs_lateral_m": 0.23868560791015625,
+      "max_abs_yaw_rad": 0.054033949971199036,
+      "wheel_p99_radps": 13.19379997253418
+    },
+    {
+      "env_id": 145,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1555756777524948,
+      "max_abs_lateral_m": 0.1443939208984375,
+      "max_abs_yaw_rad": 0.062079057097435,
+      "wheel_p99_radps": 11.323782920837402
+    },
+    {
+      "env_id": 146,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.31510451436042786,
+      "max_abs_lateral_m": 0.16283607482910156,
+      "max_abs_yaw_rad": 0.1463851034641266,
+      "wheel_p99_radps": 11.839404106140137
+    },
+    {
+      "env_id": 147,
+      "recovered": true,
+      "recovery_step": 55,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15758159756660461,
+      "max_abs_lateral_m": 0.017335891723632812,
+      "max_abs_yaw_rad": 0.12796591222286224,
+      "wheel_p99_radps": 10.595850944519043
+    },
+    {
+      "env_id": 148,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22985371947288513,
+      "max_abs_lateral_m": 0.27434349060058594,
+      "max_abs_yaw_rad": 0.1581886112689972,
+      "wheel_p99_radps": 10.566601753234863
+    },
+    {
+      "env_id": 149,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.13617141544818878,
+      "max_abs_lateral_m": 0.16699600219726562,
+      "max_abs_yaw_rad": 0.18153226375579834,
+      "wheel_p99_radps": 9.436275482177734
+    },
+    {
+      "env_id": 150,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.13734640181064606,
+      "max_abs_lateral_m": 0.11030006408691406,
+      "max_abs_yaw_rad": 0.15580427646636963,
+      "wheel_p99_radps": 8.55536937713623
+    },
+    {
+      "env_id": 151,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.211943581700325,
+      "max_abs_lateral_m": 0.15274810791015625,
+      "max_abs_yaw_rad": 0.1182691901922226,
+      "wheel_p99_radps": 9.049565315246582
+    },
+    {
+      "env_id": 152,
+      "recovered": true,
+      "recovery_step": 79,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.13825543224811554,
+      "max_abs_lateral_m": 0.15926551818847656,
+      "max_abs_yaw_rad": 0.12683390080928802,
+      "wheel_p99_radps": 9.223287582397461
+    },
+    {
+      "env_id": 153,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2662566602230072,
+      "max_abs_lateral_m": 0.254364013671875,
+      "max_abs_yaw_rad": 0.21500341594219208,
+      "wheel_p99_radps": 8.183332443237305
+    },
+    {
+      "env_id": 154,
+      "recovered": true,
+      "recovery_step": 71,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22508665919303894,
+      "max_abs_lateral_m": 0.1940155029296875,
+      "max_abs_yaw_rad": 0.18823176622390747,
+      "wheel_p99_radps": 12.763705253601074
+    },
+    {
+      "env_id": 155,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1257162243127823,
+      "max_abs_lateral_m": 0.2923622131347656,
+      "max_abs_yaw_rad": 0.07788313925266266,
+      "wheel_p99_radps": 8.992986679077148
+    },
+    {
+      "env_id": 156,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1319606602191925,
+      "max_abs_lateral_m": 0.15411758422851562,
+      "max_abs_yaw_rad": 0.18769067525863647,
+      "wheel_p99_radps": 9.610102653503418
+    },
+    {
+      "env_id": 157,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17007535696029663,
+      "max_abs_lateral_m": 0.12240982055664062,
+      "max_abs_yaw_rad": 0.04592893645167351,
+      "wheel_p99_radps": 9.595946311950684
+    },
+    {
+      "env_id": 158,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1843489408493042,
+      "max_abs_lateral_m": 0.3546142578125,
+      "max_abs_yaw_rad": 0.14278310537338257,
+      "wheel_p99_radps": 8.732102394104004
+    },
+    {
+      "env_id": 159,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2545815706253052,
+      "max_abs_lateral_m": 0.2150726318359375,
+      "max_abs_yaw_rad": 0.0736180767416954,
+      "wheel_p99_radps": 11.335807800292969
+    },
+    {
+      "env_id": 160,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15820594131946564,
+      "max_abs_lateral_m": 0.14170074462890625,
+      "max_abs_yaw_rad": 0.09290361404418945,
+      "wheel_p99_radps": 9.94110107421875
+    },
+    {
+      "env_id": 161,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22733080387115479,
+      "max_abs_lateral_m": 0.12892532348632812,
+      "max_abs_yaw_rad": 0.06782424449920654,
+      "wheel_p99_radps": 9.342967987060547
+    },
+    {
+      "env_id": 162,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22956588864326477,
+      "max_abs_lateral_m": 0.17610549926757812,
+      "max_abs_yaw_rad": 0.1603090614080429,
+      "wheel_p99_radps": 11.097600936889648
+    },
+    {
+      "env_id": 163,
+      "recovered": true,
+      "recovery_step": 56,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.12915074825286865,
+      "max_abs_lateral_m": 0.21686935424804688,
+      "max_abs_yaw_rad": 0.07813850790262222,
+      "wheel_p99_radps": 12.518001556396484
+    },
+    {
+      "env_id": 164,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.20774398744106293,
+      "max_abs_lateral_m": 0.15657424926757812,
+      "max_abs_yaw_rad": 0.10178520530462265,
+      "wheel_p99_radps": 10.935537338256836
+    },
+    {
+      "env_id": 165,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1889829933643341,
+      "max_abs_lateral_m": 0.2886924743652344,
+      "max_abs_yaw_rad": 0.13833163678646088,
+      "wheel_p99_radps": 11.705178260803223
+    },
+    {
+      "env_id": 166,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2153240144252777,
+      "max_abs_lateral_m": 0.035984039306640625,
+      "max_abs_yaw_rad": 0.11092930287122726,
+      "wheel_p99_radps": 9.688058853149414
+    },
+    {
+      "env_id": 167,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1913975179195404,
+      "max_abs_lateral_m": 0.085052490234375,
+      "max_abs_yaw_rad": 0.1026998907327652,
+      "wheel_p99_radps": 8.775628089904785
+    },
+    {
+      "env_id": 168,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18210731446743011,
+      "max_abs_lateral_m": 0.089569091796875,
+      "max_abs_yaw_rad": 0.18841925263404846,
+      "wheel_p99_radps": 11.174365043640137
+    },
+    {
+      "env_id": 169,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2058708220720291,
+      "max_abs_lateral_m": 0.21047210693359375,
+      "max_abs_yaw_rad": 0.09471312165260315,
+      "wheel_p99_radps": 8.941267013549805
+    },
+    {
+      "env_id": 170,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15580543875694275,
+      "max_abs_lateral_m": 0.05608367919921875,
+      "max_abs_yaw_rad": 0.12886442244052887,
+      "wheel_p99_radps": 8.74752140045166
+    },
+    {
+      "env_id": 171,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.268117755651474,
+      "max_abs_lateral_m": 0.31037139892578125,
+      "max_abs_yaw_rad": 0.10660874098539352,
+      "wheel_p99_radps": 10.07657241821289
+    },
+    {
+      "env_id": 172,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.3121694326400757,
+      "max_abs_lateral_m": 0.39641571044921875,
+      "max_abs_yaw_rad": 0.07769955694675446,
+      "wheel_p99_radps": 9.345224380493164
+    },
+    {
+      "env_id": 173,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2781040072441101,
+      "max_abs_lateral_m": 0.412628173828125,
+      "max_abs_yaw_rad": 0.06397081166505814,
+      "wheel_p99_radps": 9.921545028686523
+    },
+    {
+      "env_id": 174,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.24766920506954193,
+      "max_abs_lateral_m": 0.19110870361328125,
+      "max_abs_yaw_rad": 0.09024332463741302,
+      "wheel_p99_radps": 9.30148983001709
+    },
+    {
+      "env_id": 175,
+      "recovered": true,
+      "recovery_step": 57,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14860466122627258,
+      "max_abs_lateral_m": 0.1153564453125,
+      "max_abs_yaw_rad": 0.11676101386547089,
+      "wheel_p99_radps": 9.345629692077637
+    },
+    {
+      "env_id": 176,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.30182546377182007,
+      "max_abs_lateral_m": 0.32324981689453125,
+      "max_abs_yaw_rad": 0.08999253064393997,
+      "wheel_p99_radps": 9.278682708740234
+    },
+    {
+      "env_id": 177,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.16112127900123596,
+      "max_abs_lateral_m": 0.0752410888671875,
+      "max_abs_yaw_rad": 0.12495846301317215,
+      "wheel_p99_radps": 8.700674057006836
+    },
+    {
+      "env_id": 178,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1791716367006302,
+      "max_abs_lateral_m": 0.285186767578125,
+      "max_abs_yaw_rad": 0.18149340152740479,
+      "wheel_p99_radps": 10.062064170837402
+    },
+    {
+      "env_id": 179,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22499868273735046,
+      "max_abs_lateral_m": 0.12348175048828125,
+      "max_abs_yaw_rad": 0.14249904453754425,
+      "wheel_p99_radps": 10.745087623596191
+    },
+    {
+      "env_id": 180,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17466998100280762,
+      "max_abs_lateral_m": 0.2654571533203125,
+      "max_abs_yaw_rad": 0.15303511917591095,
+      "wheel_p99_radps": 9.530815124511719
+    },
+    {
+      "env_id": 181,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2789267599582672,
+      "max_abs_lateral_m": 0.11418914794921875,
+      "max_abs_yaw_rad": 0.11784525215625763,
+      "wheel_p99_radps": 9.369873046875
+    },
+    {
+      "env_id": 182,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2141861915588379,
+      "max_abs_lateral_m": 0.32828521728515625,
+      "max_abs_yaw_rad": 0.19541901350021362,
+      "wheel_p99_radps": 9.503445625305176
+    },
+    {
+      "env_id": 183,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2343924343585968,
+      "max_abs_lateral_m": 0.109954833984375,
+      "max_abs_yaw_rad": 0.07766669988632202,
+      "wheel_p99_radps": 8.786604881286621
+    },
+    {
+      "env_id": 184,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21742787957191467,
+      "max_abs_lateral_m": 0.219879150390625,
+      "max_abs_yaw_rad": 0.10544958710670471,
+      "wheel_p99_radps": 10.873064041137695
+    },
+    {
+      "env_id": 185,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21901576220989227,
+      "max_abs_lateral_m": 0.1945037841796875,
+      "max_abs_yaw_rad": 0.08086099475622177,
+      "wheel_p99_radps": 10.450554847717285
+    },
+    {
+      "env_id": 186,
+      "recovered": true,
+      "recovery_step": 67,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.12381256371736526,
+      "max_abs_lateral_m": 0.2131500244140625,
+      "max_abs_yaw_rad": 0.13671335577964783,
+      "wheel_p99_radps": 9.328344345092773
+    },
+    {
+      "env_id": 187,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.24734361469745636,
+      "max_abs_lateral_m": 0.31854248046875,
+      "max_abs_yaw_rad": 0.050011470913887024,
+      "wheel_p99_radps": 10.043578147888184
+    },
+    {
+      "env_id": 188,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.19245797395706177,
+      "max_abs_lateral_m": 0.25295257568359375,
+      "max_abs_yaw_rad": 0.18067461252212524,
+      "wheel_p99_radps": 10.173798561096191
+    },
+    {
+      "env_id": 189,
+      "recovered": true,
+      "recovery_step": 69,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21360722184181213,
+      "max_abs_lateral_m": 0.1710052490234375,
+      "max_abs_yaw_rad": 0.12878091633319855,
+      "wheel_p99_radps": 12.960732460021973
+    },
+    {
+      "env_id": 190,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18836936354637146,
+      "max_abs_lateral_m": 0.3504180908203125,
+      "max_abs_yaw_rad": 0.13189999759197235,
+      "wheel_p99_radps": 9.376474380493164
+    },
+    {
+      "env_id": 191,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.10817522555589676,
+      "max_abs_lateral_m": 0.2165985107421875,
+      "max_abs_yaw_rad": 0.11798135191202164,
+      "wheel_p99_radps": 9.087218284606934
+    },
+    {
+      "env_id": 192,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.33079978823661804,
+      "max_abs_lateral_m": 0.1838226318359375,
+      "max_abs_yaw_rad": 0.17987582087516785,
+      "wheel_p99_radps": 9.720370292663574
+    },
+    {
+      "env_id": 193,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14408569037914276,
+      "max_abs_lateral_m": 0.08841705322265625,
+      "max_abs_yaw_rad": 0.18815113604068756,
+      "wheel_p99_radps": 12.634449005126953
+    },
+    {
+      "env_id": 194,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15336740016937256,
+      "max_abs_lateral_m": 0.1094207763671875,
+      "max_abs_yaw_rad": 0.07235649973154068,
+      "wheel_p99_radps": 10.291437149047852
+    },
+    {
+      "env_id": 195,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2403712123632431,
+      "max_abs_lateral_m": 0.28989410400390625,
+      "max_abs_yaw_rad": 0.07344897836446762,
+      "wheel_p99_radps": 8.040708541870117
+    },
+    {
+      "env_id": 196,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14949926733970642,
+      "max_abs_lateral_m": 0.046356201171875,
+      "max_abs_yaw_rad": 0.13721008598804474,
+      "wheel_p99_radps": 9.991268157958984
+    },
+    {
+      "env_id": 197,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18541429936885834,
+      "max_abs_lateral_m": 0.11351776123046875,
+      "max_abs_yaw_rad": 0.1394897997379303,
+      "wheel_p99_radps": 9.4969482421875
+    },
+    {
+      "env_id": 198,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17834597826004028,
+      "max_abs_lateral_m": 0.08440399169921875,
+      "max_abs_yaw_rad": 0.14043721556663513,
+      "wheel_p99_radps": 9.635154724121094
+    },
+    {
+      "env_id": 199,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2193276733160019,
+      "max_abs_lateral_m": 0.263092041015625,
+      "max_abs_yaw_rad": 0.08883124589920044,
+      "wheel_p99_radps": 9.396066665649414
+    },
+    {
+      "env_id": 200,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17993074655532837,
+      "max_abs_lateral_m": 0.09365081787109375,
+      "max_abs_yaw_rad": 0.1563805639743805,
+      "wheel_p99_radps": 8.847506523132324
+    },
+    {
+      "env_id": 201,
+      "recovered": true,
+      "recovery_step": 66,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15068425238132477,
+      "max_abs_lateral_m": 0.2524261474609375,
+      "max_abs_yaw_rad": 0.07255195081233978,
+      "wheel_p99_radps": 9.23543930053711
+    },
+    {
+      "env_id": 202,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2269534021615982,
+      "max_abs_lateral_m": 0.21437835693359375,
+      "max_abs_yaw_rad": 0.20770546793937683,
+      "wheel_p99_radps": 8.959300994873047
+    },
+    {
+      "env_id": 203,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2942448556423187,
+      "max_abs_lateral_m": 0.19055938720703125,
+      "max_abs_yaw_rad": 0.15540961921215057,
+      "wheel_p99_radps": 10.319315910339355
+    },
+    {
+      "env_id": 204,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1942192167043686,
+      "max_abs_lateral_m": 0.2205047607421875,
+      "max_abs_yaw_rad": 0.10667843371629715,
+      "wheel_p99_radps": 9.889141082763672
+    },
+    {
+      "env_id": 205,
+      "recovered": true,
+      "recovery_step": 57,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15902337431907654,
+      "max_abs_lateral_m": 0.1582183837890625,
+      "max_abs_yaw_rad": 0.10186199098825455,
+      "wheel_p99_radps": 8.052183151245117
+    },
+    {
+      "env_id": 206,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2899284362792969,
+      "max_abs_lateral_m": 0.2657470703125,
+      "max_abs_yaw_rad": 0.12585806846618652,
+      "wheel_p99_radps": 8.753656387329102
+    },
+    {
+      "env_id": 207,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1755097508430481,
+      "max_abs_lateral_m": 0.2577972412109375,
+      "max_abs_yaw_rad": 0.11545225977897644,
+      "wheel_p99_radps": 9.859562873840332
+    },
+    {
+      "env_id": 208,
+      "recovered": true,
+      "recovery_step": 79,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14327898621559143,
+      "max_abs_lateral_m": 0.1780853271484375,
+      "max_abs_yaw_rad": 0.10321352630853653,
+      "wheel_p99_radps": 8.12191104888916
+    },
+    {
+      "env_id": 209,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.20416368544101715,
+      "max_abs_lateral_m": 0.1486053466796875,
+      "max_abs_yaw_rad": 0.19686259329319,
+      "wheel_p99_radps": 10.447749137878418
+    },
+    {
+      "env_id": 210,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.19921758770942688,
+      "max_abs_lateral_m": 0.0723419189453125,
+      "max_abs_yaw_rad": 0.09455306082963943,
+      "wheel_p99_radps": 9.443796157836914
+    },
+    {
+      "env_id": 211,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2372477650642395,
+      "max_abs_lateral_m": 0.28607177734375,
+      "max_abs_yaw_rad": 0.03348956257104874,
+      "wheel_p99_radps": 9.641097068786621
+    },
+    {
+      "env_id": 212,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.236344113945961,
+      "max_abs_lateral_m": 0.07977294921875,
+      "max_abs_yaw_rad": 0.07209387421607971,
+      "wheel_p99_radps": 10.383306503295898
+    },
+    {
+      "env_id": 213,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18099303543567657,
+      "max_abs_lateral_m": 0.0673828125,
+      "max_abs_yaw_rad": 0.11144071817398071,
+      "wheel_p99_radps": 9.660025596618652
+    },
+    {
+      "env_id": 214,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.32675597071647644,
+      "max_abs_lateral_m": 0.2835540771484375,
+      "max_abs_yaw_rad": 0.18125171959400177,
+      "wheel_p99_radps": 11.660639762878418
+    },
+    {
+      "env_id": 215,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.30166247487068176,
+      "max_abs_lateral_m": 0.29052734375,
+      "max_abs_yaw_rad": 0.12848235666751862,
+      "wheel_p99_radps": 8.469897270202637
+    },
+    {
+      "env_id": 216,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1617153286933899,
+      "max_abs_lateral_m": 0.057647705078125,
+      "max_abs_yaw_rad": 0.17288894951343536,
+      "wheel_p99_radps": 10.210306167602539
+    },
+    {
+      "env_id": 217,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2467326521873474,
+      "max_abs_lateral_m": 0.11138916015625,
+      "max_abs_yaw_rad": 0.06195363402366638,
+      "wheel_p99_radps": 8.897394180297852
+    },
+    {
+      "env_id": 218,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18917278945446014,
+      "max_abs_lateral_m": 0.0578765869140625,
+      "max_abs_yaw_rad": 0.10307653993368149,
+      "wheel_p99_radps": 10.087926864624023
+    },
+    {
+      "env_id": 219,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.20603208243846893,
+      "max_abs_lateral_m": 0.1287689208984375,
+      "max_abs_yaw_rad": 0.08281973749399185,
+      "wheel_p99_radps": 10.7302827835083
+    },
+    {
+      "env_id": 220,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.24021193385124207,
+      "max_abs_lateral_m": 0.1641387939453125,
+      "max_abs_yaw_rad": 0.10995016247034073,
+      "wheel_p99_radps": 8.874524116516113
+    },
+    {
+      "env_id": 221,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2734265923500061,
+      "max_abs_lateral_m": 0.09893798828125,
+      "max_abs_yaw_rad": 0.10130318254232407,
+      "wheel_p99_radps": 11.495360374450684
+    },
+    {
+      "env_id": 222,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.18627461791038513,
+      "max_abs_lateral_m": 0.0866546630859375,
+      "max_abs_yaw_rad": 0.15846587717533112,
+      "wheel_p99_radps": 11.195671081542969
+    },
+    {
+      "env_id": 223,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22090494632720947,
+      "max_abs_lateral_m": 0.267852783203125,
+      "max_abs_yaw_rad": 0.165245920419693,
+      "wheel_p99_radps": 8.88043212890625
+    },
+    {
+      "env_id": 224,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2504000663757324,
+      "max_abs_lateral_m": 0.30859375,
+      "max_abs_yaw_rad": 0.10025079548358917,
+      "wheel_p99_radps": 12.039453506469727
+    },
+    {
+      "env_id": 225,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.3108428120613098,
+      "max_abs_lateral_m": 0.2361907958984375,
+      "max_abs_yaw_rad": 0.07103699445724487,
+      "wheel_p99_radps": 10.055244445800781
+    },
+    {
+      "env_id": 226,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14886681735515594,
+      "max_abs_lateral_m": 0.0505218505859375,
+      "max_abs_yaw_rad": 0.06341350823640823,
+      "wheel_p99_radps": 9.054779052734375
+    },
+    {
+      "env_id": 227,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.26898980140686035,
+      "max_abs_lateral_m": 0.2598724365234375,
+      "max_abs_yaw_rad": 0.06753917038440704,
+      "wheel_p99_radps": 11.218160629272461
+    },
+    {
+      "env_id": 228,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2721719741821289,
+      "max_abs_lateral_m": 0.04913330078125,
+      "max_abs_yaw_rad": 0.08776863664388657,
+      "wheel_p99_radps": 10.318402290344238
+    },
+    {
+      "env_id": 229,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.34933245182037354,
+      "max_abs_lateral_m": 0.2655181884765625,
+      "max_abs_yaw_rad": 0.09365758299827576,
+      "wheel_p99_radps": 9.673517227172852
+    },
+    {
+      "env_id": 230,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.25530073046684265,
+      "max_abs_lateral_m": 0.3040924072265625,
+      "max_abs_yaw_rad": 0.051502525806427,
+      "wheel_p99_radps": 9.677140235900879
+    },
+    {
+      "env_id": 231,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2354453057050705,
+      "max_abs_lateral_m": 0.169647216796875,
+      "max_abs_yaw_rad": 0.03718524053692818,
+      "wheel_p99_radps": 10.549275398254395
+    },
+    {
+      "env_id": 232,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1783011257648468,
+      "max_abs_lateral_m": 0.2088470458984375,
+      "max_abs_yaw_rad": 0.13212177157402039,
+      "wheel_p99_radps": 10.799783706665039
+    },
+    {
+      "env_id": 233,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2572597861289978,
+      "max_abs_lateral_m": 0.233734130859375,
+      "max_abs_yaw_rad": 0.08819320052862167,
+      "wheel_p99_radps": 8.145352363586426
+    },
+    {
+      "env_id": 234,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1521880030632019,
+      "max_abs_lateral_m": 0.1889190673828125,
+      "max_abs_yaw_rad": 0.12618690729141235,
+      "wheel_p99_radps": 10.29329776763916
+    },
+    {
+      "env_id": 235,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.13633224368095398,
+      "max_abs_lateral_m": 0.0655517578125,
+      "max_abs_yaw_rad": 0.12587235867977142,
+      "wheel_p99_radps": 9.535592079162598
+    },
+    {
+      "env_id": 236,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.3051714301109314,
+      "max_abs_lateral_m": 0.2741241455078125,
+      "max_abs_yaw_rad": 0.08359098434448242,
+      "wheel_p99_radps": 9.404088973999023
+    },
+    {
+      "env_id": 237,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.19955812394618988,
+      "max_abs_lateral_m": 0.1703338623046875,
+      "max_abs_yaw_rad": 0.21194171905517578,
+      "wheel_p99_radps": 11.695963859558105
+    },
+    {
+      "env_id": 238,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2263687252998352,
+      "max_abs_lateral_m": 0.1907501220703125,
+      "max_abs_yaw_rad": 0.036609794944524765,
+      "wheel_p99_radps": 10.928974151611328
+    },
+    {
+      "env_id": 239,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.1508423238992691,
+      "max_abs_lateral_m": 0.0624847412109375,
+      "max_abs_yaw_rad": 0.1334022432565689,
+      "wheel_p99_radps": 8.860608100891113
+    },
+    {
+      "env_id": 240,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.24719926714897156,
+      "max_abs_lateral_m": 0.0996551513671875,
+      "max_abs_yaw_rad": 0.055059969425201416,
+      "wheel_p99_radps": 11.962234497070312
+    },
+    {
+      "env_id": 241,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14339815080165863,
+      "max_abs_lateral_m": 0.3307037353515625,
+      "max_abs_yaw_rad": 0.08819227665662766,
+      "wheel_p99_radps": 8.884760856628418
+    },
+    {
+      "env_id": 242,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17713934183120728,
+      "max_abs_lateral_m": 0.1613311767578125,
+      "max_abs_yaw_rad": 0.08650963008403778,
+      "wheel_p99_radps": 9.333795547485352
+    },
+    {
+      "env_id": 243,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.22048349678516388,
+      "max_abs_lateral_m": 0.26318359375,
+      "max_abs_yaw_rad": 0.0589076392352581,
+      "wheel_p99_radps": 11.299749374389648
+    },
+    {
+      "env_id": 244,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2532067596912384,
+      "max_abs_lateral_m": 0.0836944580078125,
+      "max_abs_yaw_rad": 0.1815623790025711,
+      "wheel_p99_radps": 9.200551986694336
+    },
+    {
+      "env_id": 245,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2343084216117859,
+      "max_abs_lateral_m": 0.1923828125,
+      "max_abs_yaw_rad": 0.10724037140607834,
+      "wheel_p99_radps": 9.465779304504395
+    },
+    {
+      "env_id": 246,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.17318344116210938,
+      "max_abs_lateral_m": 0.1876068115234375,
+      "max_abs_yaw_rad": 0.13309232890605927,
+      "wheel_p99_radps": 10.025443077087402
+    },
+    {
+      "env_id": 247,
+      "recovered": true,
+      "recovery_step": 56,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.15812179446220398,
+      "max_abs_lateral_m": 0.046539306640625,
+      "max_abs_yaw_rad": 0.2299761027097702,
+      "wheel_p99_radps": 12.089898109436035
+    },
+    {
+      "env_id": 248,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.19430147111415863,
+      "max_abs_lateral_m": 0.307037353515625,
+      "max_abs_yaw_rad": 0.07523933798074722,
+      "wheel_p99_radps": 9.468080520629883
+    },
+    {
+      "env_id": 249,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.23240795731544495,
+      "max_abs_lateral_m": 0.1670989990234375,
+      "max_abs_yaw_rad": 0.1248665302991867,
+      "wheel_p99_radps": 11.795587539672852
+    },
+    {
+      "env_id": 250,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2012118697166443,
+      "max_abs_lateral_m": 0.145263671875,
+      "max_abs_yaw_rad": 0.1202014908194542,
+      "wheel_p99_radps": 10.110929489135742
+    },
+    {
+      "env_id": 251,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.2445986270904541,
+      "max_abs_lateral_m": 0.1952056884765625,
+      "max_abs_yaw_rad": 0.12081833928823471,
+      "wheel_p99_radps": 8.706342697143555
+    },
+    {
+      "env_id": 252,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.11158642917871475,
+      "max_abs_lateral_m": 0.1100921630859375,
+      "max_abs_yaw_rad": 0.059947796165943146,
+      "wheel_p99_radps": 9.540032386779785
+    },
+    {
+      "env_id": 253,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.21349301934242249,
+      "max_abs_lateral_m": 0.0586090087890625,
+      "max_abs_yaw_rad": 0.07030611485242844,
+      "wheel_p99_radps": 9.866142272949219
+    },
+    {
+      "env_id": 254,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.14667510986328125,
+      "max_abs_lateral_m": 0.1817474365234375,
+      "max_abs_yaw_rad": 0.128806933760643,
+      "wheel_p99_radps": 9.813470840454102
+    },
+    {
+      "env_id": 255,
+      "recovered": false,
+      "recovery_step": -1,
+      "terminated_before_recovery": false,
+      "max_tilt_rad": 0.27465665340423584,
+      "max_abs_lateral_m": 0.2093505859375,
+      "max_abs_yaw_rad": 0.17884758114814758,
+      "wheel_p99_radps": 9.60577392578125
+    }
+  ],
+  "accepted": false,
+  "interpretation_limit": "Recovery outcome only. No transition, upper termination, route, or Task-A completion claim."
+}

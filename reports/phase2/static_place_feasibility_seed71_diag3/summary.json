@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "test_kind": "scripted_natural_grasp_to_physical_static_place_feasibility",
+  "counts_as_learned_policy_evaluation": false,
+  "object_pose_writes_after_reset": false,
+  "physics_parameter_sweep": false,
+  "seed": 71,
+  "num_envs": 1,
+  "steps": 10,
+  "local_target_position": [
+    -0.4,
+    0.24,
+    0.7
+  ],
+  "far_mainline_target_unchanged_in_source": [
+    0.65,
+    0.45,
+    0.82
+  ],
+  "place_started_count": 0,
+  "max_place_step": 0,
+  "event_counts": {
+    "bilateral": 0,
+    "secure": 0,
+    "lift": 0,
+    "target_support": 0,
+    "release": 0,
+    "settled": 0,
+    "placement": 0,
+    "drop": 0
+  },
+  "final_xy_error_m": [
+    0.2399997115135193
+  ],
+  "final_object_z_m": [
+    0.7689999938011169
+  ],
+  "finger_platform_collision_steps": [
+    0
+  ],
+  "termination_rows": 0
+}

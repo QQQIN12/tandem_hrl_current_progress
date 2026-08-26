@@ -1,0 +1,33 @@
+{
+  "schema": "tandem.task_a.slope_regular_temporalresidual_live_contract.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243TemporalResidualSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_heightresidual/2026-08-25_04-29-40_20260825_slope_regular_heightresidual_from_migrated0_15_env2048_seed42/model_10.pt",
+  "passed": true,
+  "policy_shape": [
+    64,
+    243
+  ],
+  "critic_shape": [
+    64,
+    243
+  ],
+  "action_dim": 16,
+  "is_recurrent": true,
+  "source_parameter_map_max_error": 0.0,
+  "zero_init_action_error_first_step": 0.0,
+  "zero_init_action_error_second_step": 0.0,
+  "residual_output_parameter_max_abs": 0.0,
+  "base_actor_frozen": true,
+  "base_critic_frozen": true,
+  "noise_frozen": true,
+  "temporal_actor_trainable": true,
+  "temporal_critic_trainable": true,
+  "checkpoint_contains_actor_and_critic_memory": true,
+  "residual_scale": 0.25,
+  "anchor_kl_coef": 0.0,
+  "asset_or_physics_changed": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "accepted": false,
+  "interpretation_limit": "Architecture and exact source initialization only."
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "tandem.task_a.slope_regular_temporalimpact_exposure_train6_decision.v1",
+  "date": "2026-08-25",
+  "source_baseline": {
+    "checkpoint": "temporal-peak model_0.pt",
+    "pass": 121,
+    "safe_pass": 121,
+    "total": 132,
+    "termination_failures": 0,
+    "wheel_p99_max_radps": 10.284939765930176
+  },
+  "fixed_screen": {
+    "model2": "12/12 safe, wheel p99 max 8.251974",
+    "model4": "12/12 safe, wheel p99 max 8.183908",
+    "model5": "12/12 safe, wheel p99 max 8.183250"
+  },
+  "perturbed_screen": {
+    "2": {
+      "checkpoint": "model_2.pt",
+      "sources": [
+        {
+          "terrain_seed": 5,
+          "reset_seed": 42,
+          "rows": 48
+        },
+        {
+          "terrain_seed": 6,
+          "reset_seed": 43,
+          "rows": 44
+        },
+        {
+          "terrain_seed": 7,
+          "reset_seed": 44,
+          "rows": 40
+        }
+      ],
+      "total": 132,
+      "pass": 119,
+      "safe_pass": 119,
+      "termination_failures": 0,
+      "wheel_p99_max_radps": 10.394635200500488,
+      "max_lateral_m": 0.7137908935546875,
+      "max_yaw_rad": 1.0984580516815186,
+      "max_tilt_rad": 0.826886773109436,
+      "failure_reasons_overlapping": {
+        "termination": 0,
+        "incomplete": 0,
+        "progress_below_1m": 0,
+        "mean_vx_below_0p08": 0,
+        "lateral_over_1m": 0,
+        "yaw_over_0p60": 2,
+        "tilt_over_0p60": 13,
+        "wheel_p99_over_12": 0
+      },
+      "failed_peak_tilt_time_s_median": 8.06,
+      "failed_peak_tilt_progress_m_median": 3.8675718307495117,
+      "failed_final_tilt_rad_median": 0.06013292446732521,
+      "tilt_impact_front_peak_risk_max": 0.6912823915481567,
+      "tilt_impact_front_peak_risk_failure_median": 0.44225364923477173,
+      "accepted": false
+    },
+    "4": {
+      "checkpoint": "model_4.pt",
+      "sources": [
+        {
+          "terrain_seed": 5,
+          "reset_seed": 42,
+          "rows": 48
+        },
+        {
+          "terrain_seed": 6,
+          "reset_seed": 43,
+          "rows": 44
+        },
+        {
+          "terrain_seed": 7,
+          "reset_seed": 44,
+          "rows": 40
+        }
+      ],
+      "total": 132,
+      "pass": 120,
+      "safe_pass": 120,
+      "termination_failures": 0,
+      "wheel_p99_max_radps": 10.626383781433105,
+      "max_lateral_m": 0.9652137756347656,
+      "max_yaw_rad": 1.1359554529190063,
+      "max_tilt_rad": 0.8222243189811707,
+      "failure_reasons_overlapping": {
+        "termination": 0,
+        "incomplete": 0,
+        "progress_below_1m": 0,
+        "mean_vx_below_0p08": 0,
+        "lateral_over_1m": 0,
+        "yaw_over_0p60": 4,
+        "tilt_over_0p60": 12,
+        "wheel_p99_over_12": 0
+      },
+      "failed_peak_tilt_time_s_median": 7.720000000000001,
+      "failed_peak_tilt_progress_m_median": 3.494295120239258,
+      "failed_final_tilt_rad_median": 0.07138310000300407,
+      "tilt_impact_front_peak_risk_max": 0.6317048668861389,
+      "tilt_impact_front_peak_risk_failure_median": 0.4099666029214859,
+      "accepted": false
+    },
+    "5": {
+      "checkpoint": "model_5.pt",
+      "sources": [
+        {
+          "terrain_seed": 5,
+          "reset_seed": 42,
+          "rows": 48
+        },
+        {
+          "terrain_seed": 6,
+          "reset_seed": 43,
+          "rows": 44
+        },
+        {
+          "terrain_seed": 7,
+          "reset_seed": 44,
+          "rows": 40
+        }
+      ],
+      "total": 132,
+      "pass": 119,
+      "safe_pass": 119,
+      "termination_failures": 0,
+      "wheel_p99_max_radps": 12.074807167053223,
+      "max_lateral_m": 0.6916017532348633,
+      "max_yaw_rad": 1.1362953186035156,
+      "max_tilt_rad": 0.7967336773872375,
+      "failure_reasons_overlapping": {
+        "termination": 0,
+        "incomplete": 0,
+        "progress_below_1m": 0,
+        "mean_vx_below_0p08": 0,
+        "lateral_over_1m": 0,
+        "yaw_over_0p60": 3,
+        "tilt_over_0p60": 13,
+        "wheel_p99_over_12": 1
+      },
+      "failed_peak_tilt_time_s_median": 8.24,
+      "failed_peak_tilt_progress_m_median": 3.822873115539551,
+      "failed_final_tilt_rad_median": 0.0707472711801529,
+      "tilt_impact_front_peak_risk_max": 0.5871237516403198,
+      "tilt_impact_front_peak_risk_failure_median": 0.3501216471195221,
+      "accepted": false
+    }
+  },
+  "accepted_checkpoint": null,
+  "decision": "reject all checkpoints for Skill acceptance and do not extend or retune the exposure-corrected temporal-impact branch",
+  "reason": "the corrected 192-step rollout exposed the target reward, but no checkpoint reached the predeclared 132/132 safe gate; therefore the checkpoints and this reward branch are rejected",
+  "best_acquisition_checkpoint": "model_4.pt",
+  "asset_or_physics_changed": false,
+  "terrain_label_or_scripted_fsm": false,
+  "skill_accepted": false
+}

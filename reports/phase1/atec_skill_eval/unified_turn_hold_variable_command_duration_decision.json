@@ -1,0 +1,318 @@
+{
+  "schema": "tandem.task_a.turn_hold_variable_command_duration_decision.v1",
+  "created_date": "2026-08-24",
+  "turn_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_canonical_drift_l1/2026-08-24_19-33-46_unified_turn_canonical243_driftl1_wheelexcess_final_from_contm14_15_env2048_seed42/model_14.pt",
+  "hold_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_hold_lateral_recovery/2026-08-24_21-02-05_unified_hold_lateral_recovery_from_transition14_15_env2048_seed42/model_14.pt",
+  "contract": {
+    "actor_observation_dim": 243,
+    "action_dim": 16,
+    "action_ownership": "legs12+wheels4",
+    "control_hz": 50,
+    "asset_or_physics_changed": false,
+    "scripted_final_controller": false
+  },
+  "protocol": {
+    "sequence": [
+      "Hold",
+      "Turn",
+      "Hold"
+    ],
+    "steps": 400,
+    "turn_end_step": 200,
+    "seeds": [
+      42,
+      7,
+      2026
+    ],
+    "envs_per_seed": 32,
+    "command_wz_abs_rad_s": [
+      0.25,
+      0.4,
+      0.5
+    ],
+    "pre_hold_steps": [
+      25,
+      50,
+      100
+    ],
+    "initial_perturbations": {
+      "yaw_rad": [
+        -0.15,
+        0.15
+      ],
+      "roll_pitch_rad": [
+        -0.05,
+        0.05
+      ],
+      "six_axis_velocity": [
+        -0.1,
+        0.1
+      ]
+    }
+  },
+  "cases": {
+    "wz0p25_pre50": {
+      "success": 95,
+      "envs": 96,
+      "component_pass_counts": {
+        "no_termination": 96,
+        "tilt_lt_0p35": 96,
+        "wheel_speed_le_12": 95,
+        "motion_mean_yaw_tracking_ge_0p80": 96,
+        "motion_mean_yaw_sign_correct": 96,
+        "motion_mean_abs_yaw_error_lt_0p08": 96,
+        "stop_final_abs_vx_lt_0p08": 96,
+        "stop_final_abs_vy_lt_0p08": 96,
+        "stop_final_abs_wz_lt_0p08": 96,
+        "stop_displacement_lt_0p15": 96
+      },
+      "wheel_speed_phase_max_rad_s": {
+        "pre_hold": 11.763548851013184,
+        "turn": 14.311528205871582,
+        "post_hold": 10.345185279846191
+      },
+      "failure_details": [
+        {
+          "case": "wz0p25_pre50",
+          "seed": 2026,
+          "env_id": 8,
+          "command_wz": 0.25,
+          "max_wheel_speed_rad_s": 14.311528205871582,
+          "peak_step": 129,
+          "peak_phase": "turn",
+          "wheel_joint_index": 1,
+          "base_wz_at_peak_rad_s": 0.18604952096939087
+        }
+      ],
+      "summaries": [
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz025_perturbed_seed42_env32_steps400_pre50/turn_then_stop_bidir_seed42_summary.json",
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz025_perturbed_seed7_env32_steps400_pre50/turn_then_stop_bidir_seed7_summary.json",
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz025_perturbed_seed2026_env32_steps400_pre50/turn_then_stop_bidir_seed2026_summary.json"
+      ]
+    },
+    "wz0p40_pre25": {
+      "success": 95,
+      "envs": 96,
+      "component_pass_counts": {
+        "no_termination": 96,
+        "tilt_lt_0p35": 96,
+        "wheel_speed_le_12": 95,
+        "motion_mean_yaw_tracking_ge_0p80": 96,
+        "motion_mean_yaw_sign_correct": 96,
+        "motion_mean_abs_yaw_error_lt_0p08": 96,
+        "stop_final_abs_vx_lt_0p08": 96,
+        "stop_final_abs_vy_lt_0p08": 96,
+        "stop_final_abs_wz_lt_0p08": 96,
+        "stop_displacement_lt_0p15": 96
+      },
+      "wheel_speed_phase_max_rad_s": {
+        "pre_hold": 11.763548851013184,
+        "turn": 12.619165420532227,
+        "post_hold": 10.774187088012695
+      },
+      "failure_details": [
+        {
+          "case": "wz0p40_pre25",
+          "seed": 2026,
+          "env_id": 6,
+          "command_wz": 0.4000000059604645,
+          "max_wheel_speed_rad_s": 12.619165420532227,
+          "peak_step": 79,
+          "peak_phase": "turn",
+          "wheel_joint_index": 1,
+          "base_wz_at_peak_rad_s": 0.41625460982322693
+        }
+      ],
+      "summaries": [
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz040_perturbed_seed42_env32_steps400_pre25/turn_then_stop_bidir_seed42_summary.json",
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz040_perturbed_seed7_env32_steps400_pre25/turn_then_stop_bidir_seed7_summary.json",
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz040_perturbed_seed2026_env32_steps400_pre25/turn_then_stop_bidir_seed2026_summary.json"
+      ]
+    },
+    "wz0p40_pre50": {
+      "success": 96,
+      "envs": 96,
+      "component_pass_counts": {
+        "no_termination": 96,
+        "tilt_lt_0p35": 96,
+        "wheel_speed_le_12": 96,
+        "motion_mean_yaw_tracking_ge_0p80": 96,
+        "motion_mean_yaw_sign_correct": 96,
+        "motion_mean_abs_yaw_error_lt_0p08": 96,
+        "stop_final_abs_vx_lt_0p08": 96,
+        "stop_final_abs_vy_lt_0p08": 96,
+        "stop_final_abs_wz_lt_0p08": 96,
+        "stop_displacement_lt_0p15": 96
+      },
+      "wheel_speed_phase_max_rad_s": {
+        "pre_hold": 11.763548851013184,
+        "turn": 10.27916145324707,
+        "post_hold": 6.630415916442871
+      },
+      "failure_details": [],
+      "summaries": [
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_to_turnfinal14_to_holdlateral14_phasewheel_perturbed_seed42_env32_steps400_pre50/turn_then_stop_bidir_seed42_summary.json",
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_to_turnfinal14_to_holdlateral14_phasewheel_perturbed_seed7_env32_steps400_pre50/turn_then_stop_bidir_seed7_summary.json",
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_to_turnfinal14_to_holdlateral14_phasewheel_perturbed_seed2026_env32_steps400_pre50/turn_then_stop_bidir_seed2026_summary.json"
+      ]
+    },
+    "wz0p40_pre100": {
+      "success": 94,
+      "envs": 96,
+      "component_pass_counts": {
+        "no_termination": 96,
+        "tilt_lt_0p35": 96,
+        "wheel_speed_le_12": 94,
+        "motion_mean_yaw_tracking_ge_0p80": 96,
+        "motion_mean_yaw_sign_correct": 96,
+        "motion_mean_abs_yaw_error_lt_0p08": 96,
+        "stop_final_abs_vx_lt_0p08": 96,
+        "stop_final_abs_vy_lt_0p08": 96,
+        "stop_final_abs_wz_lt_0p08": 96,
+        "stop_displacement_lt_0p15": 96
+      },
+      "wheel_speed_phase_max_rad_s": {
+        "pre_hold": 11.763548851013184,
+        "turn": 14.969138145446777,
+        "post_hold": 9.728755950927734
+      },
+      "failure_details": [
+        {
+          "case": "wz0p40_pre100",
+          "seed": 7,
+          "env_id": 5,
+          "command_wz": -0.4000000059604645,
+          "max_wheel_speed_rad_s": 14.969138145446777,
+          "peak_step": 166,
+          "peak_phase": "turn",
+          "wheel_joint_index": 0,
+          "base_wz_at_peak_rad_s": -0.44167837500572205
+        },
+        {
+          "case": "wz0p40_pre100",
+          "seed": 7,
+          "env_id": 23,
+          "command_wz": -0.4000000059604645,
+          "max_wheel_speed_rad_s": 14.44713020324707,
+          "peak_step": 165,
+          "peak_phase": "turn",
+          "wheel_joint_index": 0,
+          "base_wz_at_peak_rad_s": -0.4067116379737854
+        }
+      ],
+      "summaries": [
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz040_perturbed_seed42_env32_steps400_pre100/turn_then_stop_bidir_seed42_summary.json",
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz040_perturbed_seed7_env32_steps400_pre100/turn_then_stop_bidir_seed7_summary.json",
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz040_perturbed_seed2026_env32_steps400_pre100/turn_then_stop_bidir_seed2026_summary.json"
+      ]
+    },
+    "wz0p50_pre50": {
+      "success": 95,
+      "envs": 96,
+      "component_pass_counts": {
+        "no_termination": 96,
+        "tilt_lt_0p35": 96,
+        "wheel_speed_le_12": 95,
+        "motion_mean_yaw_tracking_ge_0p80": 96,
+        "motion_mean_yaw_sign_correct": 96,
+        "motion_mean_abs_yaw_error_lt_0p08": 96,
+        "stop_final_abs_vx_lt_0p08": 96,
+        "stop_final_abs_vy_lt_0p08": 96,
+        "stop_final_abs_wz_lt_0p08": 96,
+        "stop_displacement_lt_0p15": 96
+      },
+      "wheel_speed_phase_max_rad_s": {
+        "pre_hold": 11.763548851013184,
+        "turn": 11.24374771118164,
+        "post_hold": 12.285576820373535
+      },
+      "failure_details": [
+        {
+          "case": "wz0p50_pre50",
+          "seed": 42,
+          "env_id": 21,
+          "command_wz": -0.5,
+          "max_wheel_speed_rad_s": 12.285576820373535,
+          "peak_step": 200,
+          "peak_phase": "hold",
+          "wheel_joint_index": 0,
+          "base_wz_at_peak_rad_s": -0.20199044048786163
+        }
+      ],
+      "summaries": [
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz050_perturbed_seed42_env32_steps400_pre50/turn_then_stop_bidir_seed42_summary.json",
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz050_perturbed_seed7_env32_steps400_pre50/turn_then_stop_bidir_seed7_summary.json",
+        "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/reports/phase1/atec_skill_eval/unified243_holdlateral14_turnfinal14_holdlateral14_wz050_perturbed_seed2026_env32_steps400_pre50/turn_then_stop_bidir_seed2026_summary.json"
+      ]
+    }
+  },
+  "all_failures": [
+    {
+      "case": "wz0p25_pre50",
+      "seed": 2026,
+      "env_id": 8,
+      "command_wz": 0.25,
+      "max_wheel_speed_rad_s": 14.311528205871582,
+      "peak_step": 129,
+      "peak_phase": "turn",
+      "wheel_joint_index": 1,
+      "base_wz_at_peak_rad_s": 0.18604952096939087
+    },
+    {
+      "case": "wz0p40_pre25",
+      "seed": 2026,
+      "env_id": 6,
+      "command_wz": 0.4000000059604645,
+      "max_wheel_speed_rad_s": 12.619165420532227,
+      "peak_step": 79,
+      "peak_phase": "turn",
+      "wheel_joint_index": 1,
+      "base_wz_at_peak_rad_s": 0.41625460982322693
+    },
+    {
+      "case": "wz0p40_pre100",
+      "seed": 7,
+      "env_id": 5,
+      "command_wz": -0.4000000059604645,
+      "max_wheel_speed_rad_s": 14.969138145446777,
+      "peak_step": 166,
+      "peak_phase": "turn",
+      "wheel_joint_index": 0,
+      "base_wz_at_peak_rad_s": -0.44167837500572205
+    },
+    {
+      "case": "wz0p40_pre100",
+      "seed": 7,
+      "env_id": 23,
+      "command_wz": -0.4000000059604645,
+      "max_wheel_speed_rad_s": 14.44713020324707,
+      "peak_step": 165,
+      "peak_phase": "turn",
+      "wheel_joint_index": 0,
+      "base_wz_at_peak_rad_s": -0.4067116379737854
+    },
+    {
+      "case": "wz0p50_pre50",
+      "seed": 42,
+      "env_id": 21,
+      "command_wz": -0.5,
+      "max_wheel_speed_rad_s": 12.285576820373535,
+      "peak_step": 200,
+      "peak_phase": "hold",
+      "wheel_joint_index": 0,
+      "base_wz_at_peak_rad_s": -0.20199044048786163
+    }
+  ],
+  "decision": {
+    "variable_command_duration_gate_passed": false,
+    "reason": "Only wz0p40_pre50 reached 96/96. All other misses were isolated wheel-speed peaks above 12 rad/s; tracking, stop, tilt, and termination components passed.",
+    "fixed_wz0p40_pre50_composition_remains_passed": true,
+    "hold_lateral14_remains_acquisition_candidate": true,
+    "turn_final14_remains_acquisition_candidate": true,
+    "accepted_as_task_a_skill_library_entries": false,
+    "upper_policy_validated": false,
+    "repeat_rejected_peaksafe_training": false,
+    "next_action": "Preserve these candidates and move to the next unclosed Task A low-level Skill/transition gate; retain rare Turn transient wheel peaks as a known contract risk."
+  },
+  "interpretation_limit": "Fixed timing among learned low-level policies is diagnostic composition evidence, not learned upper PPO, route evidence, or Task A completion."
+}

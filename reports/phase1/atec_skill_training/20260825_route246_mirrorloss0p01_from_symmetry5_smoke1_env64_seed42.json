@@ -1,0 +1,25 @@
+{
+  "schema": "tandem.task_a.route246_mirrorloss_training_smoke.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedForwardSurfaceRouteMirrorLossSkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_symmetry/2026-08-25_01-06-43_20260825_route246_symmetry_rows0to9_from_forward14_15_env2048_seed42/model_5.pt",
+  "seed": 42,
+  "num_envs": 64,
+  "max_iterations": 1,
+  "symmetry": {
+    "data_augmentation_factor": 2,
+    "use_mirror_loss": true,
+    "mirror_loss_coeff": 0.01
+  },
+  "pid": 1517801,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_route246_mirrorloss0p01_from_symmetry5_smoke1_env64_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260825_route246_mirrorloss0p01_from_symmetry5_smoke1_env64_seed42.exit",
+  "exit_code": 0,
+  "run_dir": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_mirrorloss/2026-08-25_01-18-15_20260825_route246_mirrorloss0p01_from_symmetry5_smoke1_env64_seed42",
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_forward_surface_route246_mirrorloss/2026-08-25_01-18-15_20260825_route246_mirrorloss0p01_from_symmetry5_smoke1_env64_seed42/model_0.pt",
+  "logged_symmetry_losses": [
+    1.1041
+  ],
+  "passed": true,
+  "policy_quality_evidence": false,
+  "interpretation_limit": "One-update optimizer-path smoke only; no behavior or Skill claim."
+}

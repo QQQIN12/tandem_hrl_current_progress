@@ -1,0 +1,27 @@
+{
+  "schema": "tandem.task_a.unified_slope_regular243_recovery_train15_decision.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243Skill-v0",
+  "source": "legacy_model99_exact_53_to_243_zero190_migration",
+  "training": {"terrain_family": "slope_regular_only", "iterations": 15, "num_envs": 2048, "seed": 42, "reward_change": "none"},
+  "fixed_seed_screen": {
+    "model0": {"pass": 12, "safe_pass": 12, "total": 12},
+    "model5": {"pass": 12, "safe_pass": 12, "total": 12},
+    "model10": {"pass": 12, "safe_pass": 12, "total": 12},
+    "model14": {"pass": 12, "safe_pass": 12, "total": 12}
+  },
+  "perturbed_three_pair_screen": {
+    "zero_update_source": {"behavior_pass": 109, "wheel_safe_rollouts": 132, "total": 132, "termination_failures": 0, "wheel_p99_max_radps": 11.456679344177246},
+    "model0": {"behavior_pass": 105, "safe_pass": 104, "total": 132, "termination_failures": 0, "wheel_p99_max_radps": 20.96052360534668, "max_lateral_m": 1.8404273986816406, "max_yaw_rad": 1.0695788860321045, "max_tilt_rad": 0.7772563099861145},
+    "model5": {"behavior_pass": 99, "safe_pass": 97, "total": 132, "termination_failures": 1, "wheel_p99_max_radps": 21.63821792602539, "max_lateral_m": 1.9549179077148438, "max_yaw_rad": 0.6725647449493408, "max_tilt_rad": 1.0122088193893433},
+    "model10": {"behavior_pass": 104, "safe_pass": 104, "total": 132, "termination_failures": 1, "wheel_p99_max_radps": 20.98046875, "max_lateral_m": 1.82501220703125, "max_yaw_rad": 0.803482711315155, "max_tilt_rad": 1.0269471406936646},
+    "model14": {"behavior_pass": 105, "safe_pass": 104, "total": 132, "termination_failures": 2, "wheel_p99_max_radps": 18.15828514099121, "max_lateral_m": 2.0908889770507812, "max_yaw_rad": 0.7378376722335815, "max_tilt_rad": 1.0678914785385132}
+  },
+  "decision": {
+    "accepted_checkpoint": null,
+    "branch_rejected": true,
+    "repeat_same_training": false,
+    "best_retained_candidate": "zero_update_migrated_source_but_not_robustness_accepted",
+    "reason": "Every learned checkpoint preserved the deterministic fixed gate but regressed the unchanged perturbed gate below the zero-update source and introduced lateral, wheel-speed, tilt or termination failures.",
+    "next": "Preserve all legacy actor parameters exactly and allow PPO to learn only the previously zeroed 190 height-feedback input columns plus critic; this directly tests whether perceptive residual correction can improve perturbation recovery without core actor drift."
+  }
+}

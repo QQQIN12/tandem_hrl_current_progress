@@ -1,0 +1,87 @@
+{
+  "schema": "tandem.task_a.slope_regular.attitude_recovery_live_contract.v1",
+  "passed": true,
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedSlopeRegular243AttitudeRecoverySkill-v0",
+  "source_checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "source_state_max_error": 0.0,
+  "policy_shape": [
+    64,
+    243
+  ],
+  "critic_shape": [
+    64,
+    243
+  ],
+  "action_shape": [
+    64,
+    16
+  ],
+  "runtime_step_passed": true,
+  "is_recurrent": true,
+  "base_and_noise_frozen": true,
+  "temporal_actor_and_critic_trainable": true,
+  "pose_range": {
+    "x": [
+      1.0,
+      1.2
+    ],
+    "y": [
+      -0.25,
+      0.25
+    ],
+    "z": [
+      0.0,
+      0.03
+    ],
+    "roll": [
+      -0.12,
+      0.12
+    ],
+    "pitch": [
+      -0.12,
+      0.12
+    ],
+    "yaw": [
+      -0.12,
+      0.12
+    ]
+  },
+  "velocity_range": {
+    "x": [
+      -0.08,
+      0.08
+    ],
+    "y": [
+      -0.08,
+      0.08
+    ],
+    "z": [
+      -0.08,
+      0.08
+    ],
+    "roll": [
+      -0.4,
+      0.4
+    ],
+    "pitch": [
+      -0.4,
+      0.4
+    ],
+    "yaw": [
+      -0.2,
+      0.2
+    ]
+  },
+  "reset_ranges_signed_symmetric": true,
+  "late_failure_reward_terms_absent": {
+    "slope_tilt_peak_increment": true,
+    "slope_front_tilt_impact_peak_increment": true
+  },
+  "num_steps_per_env": 64,
+  "max_iterations": 8,
+  "asset_or_physics_changed": false,
+  "terrain_label": false,
+  "scripted_fsm": false,
+  "accepted": false,
+  "interpretation_limit": "Contract and one runtime step only; no recovery or Skill behavior claim."
+}

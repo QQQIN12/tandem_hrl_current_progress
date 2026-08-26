@@ -10,6 +10,7 @@ import torch.nn.functional as F
 
 from rsl_rl.algorithms import PPO
 
+from ..hrl_stage_contract import TACTICStageContract
 from ..tactic_layout import (
     ACTION_LAYOUT,
     BASE_TILT_INDEX,
@@ -160,6 +161,10 @@ class TACTICPPO(PPO):
         constraint_dual_ema_decay: float = 0.95,
         decomposition_trust_region_radius: float = 0.006,
         freeze_locomotion_executor: bool = True,
+        training_stage: str = "joint",
+        mobility_mode: str = "wheeled",
+        base_authority_verified: bool = False,
+        allow_unverified_base: bool = False,
         **kwargs,
     ):
         super().__init__(*args, **kwargs)
@@ -497,6 +502,13 @@ class TACTICPPO(PPO):
             self._successor_adapter_parameters,
             lr=self.successor_adapter_learning_rate,
         )
+        self.stage_contract = TACTICStageContract(
+            training_stage=training_stage,
+            mobility_mode=mobility_mode,
+            base_authority_verified=bool(base_authority_verified),
+            allow_unverified_base=bool(allow_unverified_base),
+        )
+        self.stage_contract.validate()
         self.training_stage = "joint"
         self._physical_adaptation_stage: int | None = None
         self._stability_teacher_backbone = None
@@ -522,11 +534,15 @@ class TACTICPPO(PPO):
             torch.utils.hooks.RemovableHandle
         ] = []
         self.policy.update_normalization = lambda obs: None
-        self._configure_physical_stage()
+        if training_stage == "joint":
+            self._configure_physical_stage()
+        else:
+            self.set_training_stage(training_stage)
 
     def set_training_stage(self, stage: str) -> None:
         """Select joint, hierarchy-only, or recovery-adapter learning."""
 
+        self.stage_contract.validate_stage(stage)
         if stage not in (
             "joint",
             "stability",

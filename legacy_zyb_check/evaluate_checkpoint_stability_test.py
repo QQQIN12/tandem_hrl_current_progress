@@ -28,6 +28,11 @@ parser.add_argument("--method", type=str, default="", help="Method label for CSV
 parser.add_argument("--out_csv", type=Path, required=True, help="Output one-row CSV path.")
 parser.add_argument("--trace_csv", type=Path, default=None, help="Optional per-step metric trace CSV path.")
 parser.add_argument("--trace_env", type=int, default=0, help="Environment index recorded in the trace CSV.")
+parser.add_argument(
+    "--trace_all_envs",
+    action="store_true",
+    help="Record one trace row per environment instead of only --trace_env.",
+)
 parser.add_argument("--trace_stride", type=int, default=1, help="Record every Nth simulation step.")
 parser.add_argument("--video", action="store_true", help="Record the evaluated rollout.")
 parser.add_argument("--video_length", type=int, default=None, help="Recorded rollout length in simulation steps.")
@@ -133,6 +138,16 @@ parser.add_argument(
     help=(
         "Per-environment command grid formatted as "
         "vx_min,vx_max,vx_count,wz_min,wz_max,wz_count."
+    ),
+)
+parser.add_argument(
+    "--p13_scenario",
+    type=str,
+    default="",
+    help=(
+        "Run the fixed-seed P1.3 lower-provider screening controller. "
+        "Supported values: turn:+30, turn:-30, turn:+60, turn:-60, "
+        "straight:0.5, lpath, stop."
     ),
 )
 parser.add_argument(
@@ -758,6 +773,7 @@ def _compact_evaluation_leaves(leaves):
                 "Safety/",
                 "Termination/",
                 "Actor/",
+                "P13/",
             )
         ):
             compact[key] = value
@@ -771,6 +787,8 @@ def _compact_evaluation_leaves(leaves):
                 "State/base_wx",
                 "State/base_wy",
                 "State/base_wz",
+                "State/base_wz_world",
+                "State/base_yaw",
                 "State/base_gravity_x",
                 "State/base_gravity_y",
                 "State/base_tilt",
@@ -780,6 +798,11 @@ def _compact_evaluation_leaves(leaves):
                 "State/rear_any_airborne",
                 "State/rear_both_airborne",
                 "State/all_feet_airborne",
+                "State/leg_command_rate_gate",
+                "State/leg_target_delta",
+                "State/base_v2_turn_signal",
+                "State/base_v2_raw_asymmetry",
+                "State/base_v2_projected_asymmetry",
             }
             or key.startswith(
                 (
@@ -789,6 +812,16 @@ def _compact_evaluation_leaves(leaves):
                     "State/finger_left_",
                     "State/finger_right_",
                     "State/wheel_",
+                    "State/foot_",
+                    "State/calf_",
+                    "State/FL_contact_force_",
+                    "State/FR_contact_force_",
+                    "State/RL_contact_force_",
+                    "State/RR_contact_force_",
+                    "State/FL_friction_force_",
+                    "State/FR_friction_force_",
+                    "State/RL_friction_force_",
+                    "State/RR_friction_force_",
                 )
             )
             or key.endswith("_contact")
@@ -820,6 +853,21 @@ def _physical_state_leaves(env):
         "State/base_wy": ang_vel[:, 1],
         "State/base_wz": ang_vel[:, 2],
     }
+    root_ang_vel_w = getattr(robot.data, "root_ang_vel_w", None)
+    if torch.is_tensor(root_ang_vel_w):
+        leaves["State/base_wz_world"] = root_ang_vel_w[:, 2]
+    root_quat_w = getattr(robot.data, "root_quat_w", None)
+    if torch.is_tensor(root_quat_w) and root_quat_w.shape[1] >= 4:
+        qw, qx, qy, qz = (
+            root_quat_w[:, 0],
+            root_quat_w[:, 1],
+            root_quat_w[:, 2],
+            root_quat_w[:, 3],
+        )
+        leaves["State/base_yaw"] = torch.atan2(
+            2.0 * (qw * qz + qx * qy),
+            1.0 - 2.0 * (qy.square() + qz.square()),
+        )
     projected_gravity = getattr(robot.data, "projected_gravity_b", None)
     if torch.is_tensor(projected_gravity) and projected_gravity.shape[1] >= 2:
         leaves["State/base_gravity_x"] = projected_gravity[:, 0]
@@ -827,6 +875,49 @@ def _physical_state_leaves(env):
         leaves["State/base_tilt"] = torch.asin(
             torch.linalg.vector_norm(projected_gravity[:, :2], dim=1).clamp(0.0, 1.0)
         )
+
+    # AUTH-CONTACT telemetry: record the wheel/foot rigid-body kinematics
+    # independently of joint velocity.  This is read-only evidence for
+    # rolling/slip diagnosis; it does not alter the executor or asset.
+    foot_names = ("FL_foot", "FR_foot", "RL_foot", "RR_foot")
+    foot_body_ids = getattr(base_env, "_evaluation_foot_body_ids", None)
+    if foot_body_ids is None:
+        body_ids, _ = robot.find_bodies(list(foot_names), preserve_order=True)
+        foot_body_ids = tuple(int(index) for index in body_ids)
+        base_env._evaluation_foot_body_ids = foot_body_ids
+    body_pos_w = getattr(robot.data, "body_pos_w", None)
+    body_lin_vel_w = getattr(robot.data, "body_lin_vel_w", None)
+    body_ang_vel_w = getattr(robot.data, "body_ang_vel_w", None)
+    if len(foot_body_ids) == 4:
+        for foot_id, foot_name in enumerate(("FL", "FR", "RL", "RR")):
+            body_id = foot_body_ids[foot_id]
+            if torch.is_tensor(body_pos_w):
+                for axis, axis_id in zip(("x", "y", "z"), range(3)):
+                    leaves[f"State/foot_{foot_name}_pos_{axis}"] = body_pos_w[
+                        :, body_id, axis_id
+                    ]
+            if torch.is_tensor(body_lin_vel_w):
+                for axis, axis_id in zip(("x", "y", "z"), range(3)):
+                    leaves[f"State/foot_{foot_name}_lin_vel_{axis}"] = body_lin_vel_w[
+                        :, body_id, axis_id
+                    ]
+            if torch.is_tensor(body_ang_vel_w):
+                for axis, axis_id in zip(("x", "y", "z"), range(3)):
+                    leaves[f"State/foot_{foot_name}_ang_vel_{axis}"] = body_ang_vel_w[
+                        :, body_id, axis_id
+                    ]
+    calf_names = ("FL_calf", "FR_calf", "RL_calf", "RR_calf")
+    calf_body_ids = getattr(base_env, "_evaluation_calf_body_ids", None)
+    if calf_body_ids is None:
+        body_ids, _ = robot.find_bodies(list(calf_names), preserve_order=True)
+        calf_body_ids = tuple(int(index) for index in body_ids)
+        base_env._evaluation_calf_body_ids = calf_body_ids
+    if len(calf_body_ids) == 4 and torch.is_tensor(body_ang_vel_w):
+        for calf_id, calf_name in enumerate(("FL", "FR", "RL", "RR")):
+            body_id = calf_body_ids[calf_id]
+            leaves[f"State/calf_{calf_name}_ang_vel_y"] = body_ang_vel_w[
+                :, body_id, 1
+            ]
 
     wheel_names = ("FL", "FR", "RL", "RR")
     wheel_joint_ids = getattr(base_env, "_evaluation_wheel_joint_ids", None)
@@ -865,6 +956,7 @@ def _physical_state_leaves(env):
             ("safe_wheel_actual_velocity", "wheel_actual_velocity"),
             ("safe_wheel_brake_target", "wheel_brake_target"),
             ("safe_wheel_speed_brake", "wheel_speed_brake"),
+            ("safe_wheel_residual_gate", "wheel_residual_gate"),
             ("safe_wheel_torque_feedforward", "wheel_torque_feedforward"),
             ("safe_wheel_torque_residual", "wheel_torque_residual"),
             ("safe_wheel_torque_target", "wheel_torque_target"),
@@ -879,6 +971,22 @@ def _physical_state_leaves(env):
         wz_reference = getattr(base_env, "safe_wheel_torque_wz_reference", None)
         if torch.is_tensor(wz_reference):
             leaves["State/wheel_torque_wz_reference"] = wz_reference
+    leg_command_rate_gate = getattr(
+        base_env, "safe_leg_command_rate_gate", None
+    )
+    if torch.is_tensor(leg_command_rate_gate):
+        leaves["State/leg_command_rate_gate"] = leg_command_rate_gate
+    leg_target_delta = getattr(base_env, "safe_leg_target_delta", None)
+    if torch.is_tensor(leg_target_delta):
+        leaves["State/leg_target_delta"] = leg_target_delta
+    for env_attr, metric_name in (
+        ("base_v2_turn_signal", "base_v2_turn_signal"),
+        ("base_v2_raw_asymmetry", "base_v2_raw_asymmetry"),
+        ("base_v2_projected_asymmetry", "base_v2_projected_asymmetry"),
+    ):
+        tensor = getattr(base_env, env_attr, None)
+        if torch.is_tensor(tensor):
+            leaves["State/" + metric_name] = tensor
     gripper_joint_ids = getattr(
         base_env, "_evaluation_gripper_joint_ids", None
     )
@@ -959,6 +1067,24 @@ def _physical_state_leaves(env):
                     leaves[f"State/{name}_contact_force"] = foot_force[
                         :, foot_id
                     ]
+                    for axis, axis_id in zip(("x", "y", "z"), range(3)):
+                        leaves[f"State/{name}_contact_force_{axis}"] = net_forces[
+                            :, foot_ids[foot_id], axis_id
+                        ]
+                    friction_forces = getattr(
+                        contact_sensor.data, "friction_forces_w", None
+                    )
+                    if torch.is_tensor(friction_forces):
+                        friction = torch.nan_to_num(
+                            friction_forces[:, foot_ids[foot_id]],
+                            nan=0.0,
+                            posinf=0.0,
+                            neginf=0.0,
+                        ).sum(dim=1)
+                        for axis, axis_id in zip(("x", "y", "z"), range(3)):
+                            leaves[f"State/{name}_friction_force_{axis}"] = friction[
+                                :, axis_id
+                            ]
                     leaves[f"State/{name}_contact"] = foot_contact[
                         :, foot_id
                     ].float()
@@ -1236,6 +1362,233 @@ def _apply_fixed_base_command(env, command):
         hierarchy_context[:, 10] = command_tensor[:, 2]
 
 
+def _parse_p13_scenario(value):
+    """Parse the bounded P1.3 screening scenario without changing physics."""
+
+    value = (value or "").strip().lower()
+    if not value:
+        return None
+    if ":" in value:
+        kind, payload = value.split(":", 1)
+    else:
+        kind, payload = value, ""
+    kind = kind.strip()
+    payload = payload.strip()
+    if kind == "turn":
+        if not payload:
+            raise ValueError("--p13_scenario turn requires degrees")
+        degrees = float(payload)
+        if abs(degrees) not in (30.0, 60.0):
+            raise ValueError("P1.3 turn target must be +30, -30, +60, or -60 degrees")
+        return {"kind": kind, "value": degrees}
+    if kind == "straight":
+        distance = float(payload or "0.5")
+        if distance <= 0.0 or distance > 1.5:
+            raise ValueError("P1.3 straight distance must be in (0, 1.5] meters")
+        return {"kind": kind, "value": distance}
+    if kind in ("lpath", "stop"):
+        if payload:
+            raise ValueError("P1.3 lpath/stop scenarios do not take a payload")
+        return {"kind": kind, "value": 0.0}
+    raise ValueError(
+        "unsupported --p13_scenario; use turn:+30, turn:-30, turn:+60, "
+        "turn:-60, straight:0.5, lpath, or stop"
+    )
+
+
+def _p13_root_yaw(env):
+    """Return the unwrapped-local yaw proxy used by the P1.3 screen."""
+
+    robot = env.unwrapped.scene["robot"]
+    quat = robot.data.root_quat_w
+    qw, qx, qy, qz = quat[:, 0], quat[:, 1], quat[:, 2], quat[:, 3]
+    return torch.atan2(
+        2.0 * (qw * qz + qx * qy),
+        1.0 - 2.0 * (qy.square() + qz.square()),
+    )
+
+
+def _p13_wrap_angle(value):
+    return torch.remainder(value + math.pi, 2.0 * math.pi) - math.pi
+
+
+def _p13_initialize(env, spec):
+    """Initialize one deterministic vectorized P1.3 controller."""
+
+    robot = env.unwrapped.scene["robot"]
+    start_pos = robot.data.root_pos_w[:, :2].detach().clone()
+    start_yaw = _p13_root_yaw(env).detach().clone()
+    device = start_pos.device
+    count = start_pos.shape[0]
+    phase = torch.zeros(count, dtype=torch.long, device=device)
+    state = {
+        "spec": spec,
+        "initial_pos": start_pos.clone(),
+        "segment_pos": start_pos.clone(),
+        "initial_yaw": start_yaw.clone(),
+        "segment_yaw": start_yaw.clone(),
+        "target_yaw": start_yaw.clone(),
+        # Quaternion-yaw delta has a known timing/sign contract gap in this
+        # asset.  The P1.3 controller therefore closes its loop on the same
+        # measured body wz used by the lower-provider gate.
+        "integrated_heading": torch.zeros(count, dtype=start_pos.dtype, device=device),
+        "segment_heading": torch.zeros(count, dtype=start_pos.dtype, device=device),
+        "target_heading": torch.zeros(count, dtype=start_pos.dtype, device=device),
+        "last_step": -1,
+        "phase": phase,
+        "hold": torch.zeros(count, dtype=torch.long, device=device),
+        "completed": torch.zeros(count, dtype=torch.bool, device=device),
+        "tolerance": math.radians(3.0),
+        "hold_steps": 5,
+        "stop_drive_steps": 120,
+        "stop_total_steps": 240,
+    }
+    if spec["kind"] == "turn":
+        state["target_heading"].fill_(math.radians(spec["value"]))
+    return state
+
+
+def _p13_control(env, state, step):
+    """Return a bounded command and evidence leaves for one P1.3 step."""
+
+    robot = env.unwrapped.scene["robot"]
+    pos = robot.data.root_pos_w[:, :2]
+    yaw = _p13_root_yaw(env)
+    if step > int(state["last_step"]):
+        if int(state["last_step"]) >= 0:
+            state["integrated_heading"] += (
+                robot.data.root_ang_vel_b[:, 2] * float(env.unwrapped.step_dt)
+            )
+        state["last_step"] = int(step)
+    spec = state["spec"]
+    phase = state["phase"]
+    command = torch.zeros(
+        (pos.shape[0], 3), device=pos.device, dtype=pos.dtype
+    )
+    forward = ((pos - state["segment_pos"]) * torch.stack(
+        (state["segment_yaw"].cos(), state["segment_yaw"].sin()), dim=1
+    )).sum(dim=1)
+    heading_error = _p13_wrap_angle(
+        state["target_heading"] - state["integrated_heading"]
+    )
+    tolerance = float(state["tolerance"])
+    hold_steps = int(state["hold_steps"])
+
+    if spec["kind"] == "turn":
+        reached = heading_error.abs() <= tolerance
+        state["hold"] = torch.where(
+            reached, state["hold"] + 1, torch.zeros_like(state["hold"])
+        )
+        state["completed"] = state["completed"] | (state["hold"] >= hold_steps)
+        active = ~state["completed"]
+        # The lower policy was screened on rolling commands with nonzero vx.
+        # Keep in-place turning explicitly unsupported and use a bounded arc
+        # for P1.3 heading screening instead of extrapolating an unseen vx=0
+        # command domain.
+        command[:, 0] = torch.where(
+            active, torch.full_like(heading_error, 0.25), torch.zeros_like(heading_error)
+        )
+        command[:, 2] = torch.where(
+            active,
+            (1.5 * heading_error).clamp(-0.10, 0.10),
+            torch.zeros_like(heading_error),
+        )
+    elif spec["kind"] == "straight":
+        target_distance = float(spec["value"])
+        reached = forward >= target_distance
+        state["hold"] = torch.where(
+            reached, state["hold"] + 1, torch.zeros_like(state["hold"])
+        )
+        state["completed"] = state["completed"] | (state["hold"] >= hold_steps)
+        active = ~state["completed"]
+        command[:, 0] = torch.where(
+            active,
+            torch.full_like(forward, 0.25),
+            torch.zeros_like(forward),
+        )
+        command[:, 2] = torch.where(
+            active,
+            (1.5 * _p13_wrap_angle(state["segment_heading"] - state["integrated_heading"])).clamp(
+                -0.10, 0.10
+            ),
+            torch.zeros_like(heading_error),
+        )
+    elif spec["kind"] == "lpath":
+        # Forward 0.5 m -> +90 deg turn -> forward 0.5 m.  Each transition
+        # resets the local segment frame, keeping the controller bounded.
+        phase_zero = phase == 0
+        phase_one = phase == 1
+        phase_two = phase == 2
+        forward_reached = forward >= 0.5
+        turn_error = _p13_wrap_angle(
+            state["target_heading"] - state["integrated_heading"]
+        )
+        turn_reached = turn_error.abs() <= tolerance
+        transition_forward = (phase_zero | phase_two) & forward_reached
+        transition_turn = phase_one & turn_reached
+        transition = transition_forward | transition_turn
+        if bool(transition.any().item()):
+            state["segment_pos"][transition] = pos[transition]
+            state["segment_yaw"][transition] = yaw[transition]
+            state["segment_heading"][transition] = state["integrated_heading"][transition]
+            state["target_heading"][transition] = (
+                state["integrated_heading"][transition] + math.pi / 2.0
+            )
+            state["phase"][transition_forward & phase_zero] = 1
+            state["phase"][transition_turn] = 2
+            state["phase"][transition_forward & phase_two] = 3
+            state["hold"][transition] = 0
+            phase = state["phase"]
+        state["completed"] = phase >= 3
+        active = ~state["completed"]
+        phase_zero = phase == 0
+        phase_one = phase == 1
+        phase_two = phase == 2
+        command[:, 0] = torch.where(
+            active & (phase_zero | phase_two),
+            torch.full_like(forward, 0.25),
+            torch.zeros_like(forward),
+        )
+        command[:, 2] = torch.where(
+            active & phase_one,
+            (1.5 * _p13_wrap_angle(
+                state["target_heading"] - state["integrated_heading"]
+            )).clamp(
+                -0.10, 0.10
+            ),
+            torch.where(
+                active & (phase_zero | phase_two),
+                (1.5 * _p13_wrap_angle(
+                    state["segment_heading"] - state["integrated_heading"]
+                )).clamp(
+                    -0.10, 0.10
+                ),
+                torch.zeros_like(forward),
+            ),
+        )
+    elif spec["kind"] == "stop":
+        active = torch.full_like(
+            forward, step < int(state["stop_drive_steps"]), dtype=torch.bool
+        )
+        command[:, 0] = torch.where(
+            active, torch.full_like(forward, 0.25), torch.zeros_like(forward)
+        )
+        state["completed"] = torch.full_like(
+            state["completed"], step >= int(state["stop_total_steps"])
+        )
+
+    leaves = {
+        "P13/phase": state["phase"].float(),
+        "P13/integrated_heading": state["integrated_heading"],
+        "P13/heading_error": heading_error,
+        "P13/forward_distance": forward,
+        "P13/command_vx": command[:, 0],
+        "P13/command_wz": command[:, 2],
+        "P13/completed": state["completed"].float(),
+    }
+    return command, leaves
+
+
 def _categorical_actor_diagnostics(prefix, probability, target):
     """Return per-environment accuracy, calibration, and class coverage."""
 
@@ -1350,29 +1703,38 @@ def _apply_rear_stance_override(actions, override):
     actions[:, action_ids] = raw_actions
 
 
-def _accumulate_per_env(accumulator, key, value, num_envs):
+def _accumulate_per_env(accumulator, key, value, num_envs, valid_mask=None):
     if not torch.is_tensor(value) or value.numel() == 0 or value.shape[0] != num_envs:
         return
     values = value.detach().float()
     if values.ndim > 1:
         values = values.reshape(num_envs, -1).mean(dim=1)
     values = values.cpu()
+    if valid_mask is None:
+        valid = torch.ones(num_envs, dtype=torch.bool)
+    else:
+        valid = valid_mask.detach().reshape(num_envs).cpu().bool()
+    valid &= torch.isfinite(values)
     if key not in accumulator:
         accumulator[key] = {
             "sum": torch.zeros(num_envs),
-            "count": 0,
+            "count": torch.zeros(num_envs, dtype=torch.long),
             "last": torch.zeros(num_envs),
             "min": torch.full((num_envs,), float("inf")),
             "max": torch.full((num_envs,), -float("inf")),
         }
-    accumulator[key]["sum"] += values
-    accumulator[key]["count"] += 1
-    accumulator[key]["last"] = values
+    accumulator[key]["sum"] += torch.where(valid, values, torch.zeros_like(values))
+    accumulator[key]["count"] += valid.to(dtype=torch.long)
+    accumulator[key]["last"] = torch.where(
+        valid, values, accumulator[key]["last"]
+    )
     accumulator[key]["min"] = torch.minimum(
-        accumulator[key]["min"], values
+        accumulator[key]["min"],
+        torch.where(valid, values, accumulator[key]["min"]),
     )
     accumulator[key]["max"] = torch.maximum(
-        accumulator[key]["max"], values
+        accumulator[key]["max"],
+        torch.where(valid, values, accumulator[key]["max"]),
     )
 
 
@@ -1435,11 +1797,20 @@ def _write_per_env_csv(
         row = dict(metadata)
         row["env_id"] = env_id
         for key, stats in accumulator.items():
-            count = max(1, int(stats["count"]))
-            row[key + "__mean"] = float(stats["sum"][env_id].item() / count)
-            row[key + "__last"] = float(stats["last"][env_id].item())
-            row[key + "__min"] = float(stats["min"][env_id].item())
-            row[key + "__max"] = float(stats["max"][env_id].item())
+            count = int(stats["count"][env_id].item())
+            if count > 0:
+                row[key + "__mean"] = float(
+                    stats["sum"][env_id].item() / count
+                )
+                row[key + "__last"] = float(stats["last"][env_id].item())
+                row[key + "__min"] = float(stats["min"][env_id].item())
+                row[key + "__max"] = float(stats["max"][env_id].item())
+            else:
+                row[key + "__mean"] = float("nan")
+                row[key + "__last"] = float("nan")
+                row[key + "__min"] = float("nan")
+                row[key + "__max"] = float("nan")
+            row[key + "__count"] = count
         for key, values in (per_env_fields or {}).items():
             row[key] = float(values[env_id].item())
         rows.append(row)
@@ -2206,6 +2577,12 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     command_override = (
         command_grid if command_grid is not None else fixed_base_command
     )
+    p13_spec = _parse_p13_scenario(args_cli.p13_scenario)
+    if p13_spec is not None and command_override is not None:
+        raise ValueError(
+            "--p13_scenario cannot be combined with --fixed_base_command "
+            "or --base_command_grid"
+        )
     required_task_ids = _required_task_grid(
         args_cli.required_task_grid,
         int(args_cli.num_envs),
@@ -2228,7 +2605,13 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     env.seed(evaluation_seed)
     obs, _ = env.reset()
     print("post_load_evaluation_seed={}".format(evaluation_seed))
-    _apply_fixed_base_command(env, command_override)
+    p13_state = _p13_initialize(env, p13_spec) if p13_spec is not None else None
+    if p13_state is not None:
+        p13_command, p13_control_leaves = _p13_control(env, p13_state, 0)
+        _apply_fixed_base_command(env, p13_command)
+    else:
+        p13_control_leaves = {}
+        _apply_fixed_base_command(env, command_override)
     _apply_required_tasks(
         env,
         required_task_ids,
@@ -2239,6 +2622,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         command_override is not None
         or required_task_ids is not None
         or required_task_sets is not None
+        or p13_state is not None
     ):
         obs = env.get_observations()
     obs = _tactic_ablation_observation(obs, args_cli.ablation)
@@ -2319,6 +2703,12 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     start = time.time()
     for step in range(int(args_cli.num_steps)):
         actor_diagnostic_leaves = {}
+        if p13_state is not None:
+            p13_command, p13_control_leaves = _p13_control(
+                env, p13_state, step
+            )
+            _apply_fixed_base_command(env, p13_command)
+            obs = env.get_observations()
         with torch.inference_mode():
             if zyb_baseline_active:
                 actions = _zyb_fixed_dispatcher_actions(policy_nn, obs)
@@ -3123,7 +3513,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             _apply_rear_stance_override(actions, rear_stance_override)
             obs, rewards, dones, extras = env.step(actions)
             policy_nn.reset(dones)
-            _apply_fixed_base_command(env, command_override)
+            if p13_state is None:
+                _apply_fixed_base_command(env, command_override)
             _apply_required_tasks(
                 env,
                 required_task_ids,
@@ -3152,6 +3543,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
                 series.setdefault(key, []).append(value)
 
         command_leaves = _command_metric_leaves(env)
+        command_leaves.update(p13_control_leaves)
         command_leaves.update(_tactic_object_event_leaves(env))
         command_leaves.update(_physical_state_leaves(env))
         command_leaves.update(_termination_leaves(env))
@@ -3200,64 +3592,90 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             _accumulate_per_env(per_env_accumulator, "reward", rewards, int(args_cli.num_envs))
             _accumulate_per_env(per_env_accumulator, "done", dones, int(args_cli.num_envs))
             for key, value in command_leaves.items():
-                _accumulate_per_env(per_env_accumulator, key, value, int(args_cli.num_envs))
+                valid_mask = None
+                if key.startswith(("State/", "Safety/")):
+                    # Isaac Lab auto-resets terminated environments inside
+                    # env.step().  Do not let that first post-reset sample
+                    # contaminate physical-state statistics.
+                    valid_mask = ~dones.detach().bool()
+                _accumulate_per_env(
+                    per_env_accumulator,
+                    key,
+                    value,
+                    int(args_cli.num_envs),
+                    valid_mask=valid_mask,
+                )
 
-        trace_done = bool(dones[args_cli.trace_env].detach().cpu().item())
+        trace_done_primary = bool(
+            dones[args_cli.trace_env].detach().cpu().item()
+        )
         if args_cli.trace_csv is not None and step % int(args_cli.trace_stride) == 0:
-            trace_row = {
-                "scenario": args_cli.scenario,
-                "method": args_cli.method,
-                "task": args_cli.task,
-                "checkpoint": str(resume_path),
-                "ablation": args_cli.ablation,
-                "fixed_skill_id": (
-                    args_cli.fixed_skill_id
-                    if args_cli.ablation == "fixed_skill"
-                    else ""
-                ),
-                "release_target_radius_override": (
-                    args_cli.release_target_radius_override
-                    if args_cli.release_target_radius_override is not None
-                    else ""
-                ),
-                "interaction_phase_prior_gain_override": (
-                    args_cli.interaction_phase_prior_gain_override
-                    if args_cli.interaction_phase_prior_gain_override
-                    is not None
-                    else ""
-                ),
-                "zyb_baseline_checkpoint": (
-                    str(args_cli.zyb_baseline_checkpoint)
-                    if zyb_baseline_active
-                    else ""
-                ),
-                "fixed_base_command": args_cli.fixed_base_command,
-                "required_task_grid": args_cli.required_task_grid,
-                "required_task_sets": args_cli.required_task_sets,
-                "camera_env_index": args_cli.camera_env_index,
-                "compact_metrics": int(args_cli.compact_metrics),
-                "seed": (
-                    int(args_cli.seed)
-                    if args_cli.seed is not None
-                    else int(env_cfg.seed)
-                ),
-                "num_steps": int(args_cli.num_steps),
-                "step_dt_s": step_dt,
-                "env_id": int(args_cli.trace_env),
-                "episode_id": trace_episode_id,
-                "episode_step": trace_episode_step,
-                "global_step": step,
-                "sim_time_s": step * step_dt,
-                "reward": _value_at_env(rewards, args_cli.trace_env),
-                "done": float(trace_done),
-            }
-            for key, value in command_leaves.items():
-                number = _value_at_env(value, args_cli.trace_env)
-                if number is not None:
-                    trace_row[key] = number
-            trace_rows.append(trace_row)
+            trace_env_ids = (
+                range(int(args_cli.num_envs))
+                if args_cli.trace_all_envs
+                else (args_cli.trace_env,)
+            )
+            for trace_env_id in trace_env_ids:
+                trace_done_env = bool(
+                    dones[trace_env_id].detach().cpu().item()
+                )
+                trace_row = {
+                    "scenario": args_cli.scenario,
+                    "method": args_cli.method,
+                    "task": args_cli.task,
+                    "checkpoint": str(resume_path),
+                    "ablation": args_cli.ablation,
+                    "fixed_skill_id": (
+                        args_cli.fixed_skill_id
+                        if args_cli.ablation == "fixed_skill"
+                        else ""
+                    ),
+                    "release_target_radius_override": (
+                        args_cli.release_target_radius_override
+                        if args_cli.release_target_radius_override is not None
+                        else ""
+                    ),
+                    "interaction_phase_prior_gain_override": (
+                        args_cli.interaction_phase_prior_gain_override
+                        if args_cli.interaction_phase_prior_gain_override
+                        is not None
+                        else ""
+                    ),
+                    "zyb_baseline_checkpoint": (
+                        str(args_cli.zyb_baseline_checkpoint)
+                        if zyb_baseline_active
+                        else ""
+                    ),
+                    "fixed_base_command": args_cli.fixed_base_command,
+                    "required_task_grid": args_cli.required_task_grid,
+                    "required_task_sets": args_cli.required_task_sets,
+                    "camera_env_index": args_cli.camera_env_index,
+                    "compact_metrics": int(args_cli.compact_metrics),
+                    "seed": (
+                        int(args_cli.seed)
+                        if args_cli.seed is not None
+                        else int(env_cfg.seed)
+                    ),
+                    "num_steps": int(args_cli.num_steps),
+                    "step_dt_s": step_dt,
+                    "env_id": int(trace_env_id),
+                    "episode_id": trace_episode_id,
+                    "episode_step": trace_episode_step,
+                    "global_step": step,
+                    "sim_time_s": step * step_dt,
+                    "reward": _value_at_env(rewards, trace_env_id),
+                    "done": float(trace_done_env),
+                    "post_reset_state_excluded": int(trace_done_env),
+                }
+                for key, value in command_leaves.items():
+                    if trace_done_env and key.startswith(("State/", "Safety/")):
+                        continue
+                    number = _value_at_env(value, trace_env_id)
+                    if number is not None:
+                        trace_row[key] = number
+                trace_rows.append(trace_row)
 
-        if trace_done:
+        if trace_done_primary:
             trace_episode_id += 1
             trace_episode_step = 0
         else:

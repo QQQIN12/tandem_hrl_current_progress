@@ -1,0 +1,16 @@
+{
+  "schema": "tandem.task_a.slope_regular.temporalimpact_smoke_parameter_audit.v1",
+  "passed": true,
+  "source": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_temporalpeak/2026-08-25_06-32-18_20260825_slope_regular_temporalpeak_from_temporal9_5_env2048_seed42/model_0.pt",
+  "candidate": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_slope_regular243_recovery_outcome/2026-08-25_09-02-28_20260825_recovery_outcome_smoke64_iter1/model_0.pt",
+  "protected_parameter_max_error": 0.0,
+  "trainable_parameter_max_deltas": {
+    "memory_a": 0.013228818774223328,
+    "memory_c": 0.013472795486450195,
+    "residual_actor": 0.01159472856670618,
+    "residual_critic": 0.0107413986697793
+  },
+  "protected_key_count": 17,
+  "state_key_count": 29,
+  "interpretation_limit": "One-update partition and serialization only; no behavior claim."
+}

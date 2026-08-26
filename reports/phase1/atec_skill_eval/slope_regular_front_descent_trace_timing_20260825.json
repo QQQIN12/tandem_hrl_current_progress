@@ -1,0 +1,142 @@
+{
+  "schema": "tandem.task_a.slope_regular.front_descent_trace_timing.v1",
+  "scope": "saved enhanced matched-row traces for temporal-peak model0, terrain seeds 6 and 7",
+  "risk_contract": "square(normalized max FL/FR downward speed 0.20..0.45 mps) times normalized tilt 0.15..0.45 rad",
+  "threshold": 0.5,
+  "traced_rows": 11,
+  "failure_rows": 9,
+  "pass_rows": 2,
+  "failure_rows_crossing_threshold": 9,
+  "pass_rows_crossing_threshold": 0,
+  "failure_lead_steps": {
+    "count": 9,
+    "positive_count": 3,
+    "median": -22,
+    "min": -57,
+    "max": 29
+  },
+  "rows": [
+    {
+      "terrain_seed": 6,
+      "reset_seed": 43,
+      "env_id": 3,
+      "terrain_column": 0,
+      "pass": 1,
+      "peak_risk": 0.1503922996034839,
+      "first_risk_ge_0p50_step": null,
+      "first_tilt_ge_0p60_step": null,
+      "lead_steps": null
+    },
+    {
+      "terrain_seed": 6,
+      "reset_seed": 43,
+      "env_id": 6,
+      "terrain_column": 2,
+      "pass": 0,
+      "peak_risk": 1.0,
+      "first_risk_ge_0p50_step": 295,
+      "first_tilt_ge_0p60_step": 277,
+      "lead_steps": -18
+    },
+    {
+      "terrain_seed": 6,
+      "reset_seed": 43,
+      "env_id": 10,
+      "terrain_column": 3,
+      "pass": 0,
+      "peak_risk": 1.0,
+      "first_risk_ge_0p50_step": 300,
+      "first_tilt_ge_0p60_step": 329,
+      "lead_steps": 29
+    },
+    {
+      "terrain_seed": 6,
+      "reset_seed": 43,
+      "env_id": 19,
+      "terrain_column": 7,
+      "pass": 0,
+      "peak_risk": 1.0,
+      "first_risk_ge_0p50_step": 447,
+      "first_tilt_ge_0p60_step": 390,
+      "lead_steps": -57
+    },
+    {
+      "terrain_seed": 6,
+      "reset_seed": 43,
+      "env_id": 20,
+      "terrain_column": 9,
+      "pass": 0,
+      "peak_risk": 1.0,
+      "first_risk_ge_0p50_step": 337,
+      "first_tilt_ge_0p60_step": 315,
+      "lead_steps": -22
+    },
+    {
+      "terrain_seed": 6,
+      "reset_seed": 43,
+      "env_id": 28,
+      "terrain_column": 12,
+      "pass": 0,
+      "peak_risk": 1.0,
+      "first_risk_ge_0p50_step": 306,
+      "first_tilt_ge_0p60_step": 309,
+      "lead_steps": 3
+    },
+    {
+      "terrain_seed": 6,
+      "reset_seed": 43,
+      "env_id": 31,
+      "terrain_column": 12,
+      "pass": 0,
+      "peak_risk": 1.0,
+      "first_risk_ge_0p50_step": 311,
+      "first_tilt_ge_0p60_step": 321,
+      "lead_steps": 10
+    },
+    {
+      "terrain_seed": 7,
+      "reset_seed": 44,
+      "env_id": 9,
+      "terrain_column": 4,
+      "pass": 0,
+      "peak_risk": 1.0,
+      "first_risk_ge_0p50_step": 324,
+      "first_tilt_ge_0p60_step": 294,
+      "lead_steps": -30
+    },
+    {
+      "terrain_seed": 7,
+      "reset_seed": 44,
+      "env_id": 30,
+      "terrain_column": 14,
+      "pass": 1,
+      "peak_risk": 0.3823497703871504,
+      "first_risk_ge_0p50_step": null,
+      "first_tilt_ge_0p60_step": null,
+      "lead_steps": null
+    },
+    {
+      "terrain_seed": 7,
+      "reset_seed": 44,
+      "env_id": 33,
+      "terrain_column": 17,
+      "pass": 0,
+      "peak_risk": 1.0,
+      "first_risk_ge_0p50_step": 398,
+      "first_tilt_ge_0p60_step": 366,
+      "lead_steps": -32
+    },
+    {
+      "terrain_seed": 7,
+      "reset_seed": 44,
+      "env_id": 39,
+      "terrain_column": 19,
+      "pass": 0,
+      "peak_risk": 1.0,
+      "first_risk_ge_0p50_step": 312,
+      "first_tilt_ge_0p60_step": 282,
+      "lead_steps": -30
+    }
+  ],
+  "interpretation_limit": "Targeted matched traces only; timing evidence is not a reward or policy acceptance result."
+}

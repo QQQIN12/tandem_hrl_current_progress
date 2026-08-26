@@ -1,0 +1,21 @@
+{
+  "schema": "tandem.task_a.recurrent_compatibility_smoke.v1",
+  "task": "TANDEM-HRL-ATEC-TaskA-LogicB2W-UnifiedTurnRecurrentCompatibilitySkill-v0",
+  "scope": "registration_checkpoint_serialization_only_not_policy_acceptance",
+  "seed": 42,
+  "num_envs": 64,
+  "max_iterations": 1,
+  "actor_observation_dim": 243,
+  "action_dim": 16,
+  "policy_class": "ActorCriticRecurrent",
+  "rnn_type": "lstm",
+  "rnn_hidden_dim": 256,
+  "rnn_num_layers": 1,
+  "pid": 1434073,
+  "log": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260824_unified_turn_recurrent_compatibility_smoke1_env64_seed42.log",
+  "exit_file": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/train/20260824_unified_turn_recurrent_compatibility_smoke1_env64_seed42.exit",
+  "exit_code": 0,
+  "checkpoint": "/root/gpufree-data/tandem_hrl_workspace/tandem_hrl_current_progress/logs/rsl_rl/tandem_logic_tars_b2w_unified_turn_recurrent_compatibility/2026-08-24_22-11-19_20260824_unified_turn_recurrent_compatibility_smoke1_env64_seed42/model_0.pt",
+  "passed": true,
+  "interpretation_limit": "A pass proves only recurrent runner compatibility and checkpoint creation; it is not locomotion, Skill Library, HRL, or route evidence."
+}

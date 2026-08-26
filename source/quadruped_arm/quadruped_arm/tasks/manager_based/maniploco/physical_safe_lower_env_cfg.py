@@ -110,6 +110,284 @@ class PhysicalSafeTeacherLearningLowerEnvCfg(PhysicalSafeLearningLowerEnvCfg):
 
 
 @configclass
+class PhysicalSafeCommandTeacherLowerEnvCfg(PhysicalSafeLowerEnvCfg):
+    """Deterministic four-wheel command teacher for the policy-path A/B.
+
+    This changes only the action interpretation: the command is converted to
+    bounded differential-wheel targets and PPO wheel residuals are disabled.
+    The existing PhysicalSafe asset/actuator envelope is inherited unchanged.
+    ``turn_speed_gain=8`` is one fixed migration hypothesis taken from the
+    existing Stable/Mobility teacher profiles; it is not a parameter sweep.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.wheel_vel.turn_speed_gain = 8.0
+        self.actions.wheel_vel.vx_feedback_gain = 0.35
+        self.actions.wheel_vel.wz_feedback_gain = 0.20
+        self.actions.wheel_vel.residual_scale = 0.0
+
+
+@configclass
+class PhysicalSafeCommandTeacherContactDiagLowerEnvCfg(
+    PhysicalSafeCommandTeacherLowerEnvCfg
+):
+    """Command-teacher variant that records tangential contact forces.
+
+    This is a read-only AUTH-CONTACT diagnostic.  It does not change the
+    wheel executor, actuator limits, asset, or policy.  Isaac Lab's default
+    ``net_forces_w`` contains normal forces only; enabling the optional
+    friction-force buffer is required before diagnosing slip/contact authority.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.scene.contact_forces.track_friction_forces = True
+        self.scene.contact_forces.max_contact_data_count_per_prim = 8
+
+
+@configclass
+class PhysicalSafeCommandTeacherAssetGeometryLowerEnvCfg(
+    PhysicalSafeCommandTeacherLowerEnvCfg
+):
+    """One bounded mixer A/B using the USD-derived nominal wheel track.
+
+    The USD wheel joint anchors are at y=+/-0.19172999 m in the nominal
+    asset, so this candidate uses 0.38346 m in the command mixer.  It does
+    not alter the USD, contact material, actuator limits, or policy.  The
+    candidate exists to test an action-geometry contract mismatch, not to
+    sweep a physical parameter.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        asset_track_width = 0.38346
+        self.actions.wheel_vel.track_width = asset_track_width
+        self.rewards.wheel_turn_support.params["track_width"] = asset_track_width
+
+
+@configclass
+class PhysicalSafeCommandStudentLowerEnvCfg(
+    PhysicalSafeTeacherLearningLowerEnvCfg
+):
+    """Frozen-support teacher/student bridge with bounded PPO residuals."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.wheel_vel.turn_speed_gain = 8.0
+        self.actions.wheel_vel.vx_feedback_gain = 0.35
+        self.actions.wheel_vel.wz_feedback_gain = 0.20
+        self.actions.wheel_vel.residual_scale = 0.10
+
+
+@configclass
+class PhysicalSafeCommandJointStudentLowerEnvCfg(
+    PhysicalSafeCommandStudentLowerEnvCfg
+):
+    """ATEC-inspired 12-leg + 4-wheel lower student.
+
+    The deterministic command teacher remains the nominal wheel target, but
+    PPO is allowed to learn the full lower-body coordination contract.  This
+    is an action-capacity change, not a USD/actuator change: frozen arm and
+    upper HRL layers remain outside the experiment, while legs may coordinate
+    support and wheel residuals may correct the command response.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.leg_pos.max_policy_residual = 0.22
+        self.actions.wheel_vel.residual_scale = 0.10
+
+        # Fixed action-path shield for the joint student.  Keep the analytic
+        # wheel command available, but attenuate learned leg/wheel residuals
+        # when measured yaw rate runs materially beyond the command.  This is
+        # a policy-safety rule, not a USD or actuator-parameter sweep.
+        self.actions.leg_pos.command_rate_gate_enabled = True
+        self.actions.leg_pos.command_rate_error_limit = 0.25
+        self.actions.leg_pos.command_rate_gate_width = 0.08
+        self.actions.wheel_vel.command_rate_gate_enabled = True
+        self.actions.wheel_vel.command_rate_error_limit = 0.25
+        self.actions.wheel_vel.command_rate_gate_width = 0.08
+
+
+@configclass
+class PhysicalSafeCommandLegOnlyStudentLowerEnvCfg(
+    PhysicalSafeCommandJointStudentLowerEnvCfg
+):
+    """Policy-path ablation: learn leg coordination, keep wheel teacher fixed.
+
+    This isolates whether the current student oscillation is introduced by
+    the learned four-wheel residual.  The checkpoint/action shape is unchanged
+    (12 leg + 4 wheel outputs), but the wheel residual is ignored by the
+    command executor.  No USD, actuator, or physical-limit change is made.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.wheel_vel.residual_scale = 0.0
+
+
+@configclass
+class PhysicalSafeCommandBaseV2StudentLowerEnvCfg(
+    PhysicalSafeCommandLegOnlyStudentLowerEnvCfg
+):
+    """Versioned lower action contract with command-signed leg symmetry.
+
+    PPO learns the common stance and turn amplitude.  The executor projects
+    left/right pairs into a yaw-command-signed differential subspace, so a
+    wrong-quadrant sign cannot be memorized as a separate action convention.
+    The wheel residual remains frozen and the USD/actuator envelope is
+    inherited unchanged.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.leg_pos.base_v2_symmetry_projection_enabled = True
+        self.actions.leg_pos.base_v2_command_name = "locomotion"
+        self.actions.leg_pos.base_v2_command_basis = "wz"
+        self.actions.leg_pos.base_v2_max_command_vx = 0.25
+        self.actions.leg_pos.base_v2_max_command_wz = 0.10
+        self.actions.leg_pos.base_v2_turn_sign = 1.0
+        self.actions.leg_pos.base_v2_command_deadband = 0.01
+        self.actions.leg_pos.base_v2_zero_command_freeze = True
+
+
+@configclass
+class PhysicalSafeCommandBaseV2CurvatureStudentLowerEnvCfg(
+    PhysicalSafeCommandBaseV2StudentLowerEnvCfg
+):
+    """BASE_V2 structural A/B using the walking curvature command basis."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.leg_pos.base_v2_command_basis = "curvature"
+
+
+@configclass
+class PhysicalSafeCommandBaseV2ActualSpeedGuardLowerEnvCfg(
+    PhysicalSafeCommandBaseV2StudentLowerEnvCfg
+):
+    """BASE_V2 with the existing measured-speed action safety guard.
+
+    The current reference clamp limits the command target but does not
+    guarantee the implicit drive's actual wheel velocity.  This candidate
+    enables the already implemented measured-speed feedback brake at the
+    action boundary.  It changes no USD, contact, actuator, damping, effort,
+    stiffness, friction, or wheel geometry setting and requires no PPO
+    retraining.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.wheel_vel.actual_speed_limit = 3.0
+        self.actions.wheel_vel.actual_speed_brake_margin = 0.5
+
+
+@configclass
+class PhysicalSafeCommandBaseV2ProjectedJointAdaptLowerEnvCfg(
+    PhysicalSafeCommandBaseV2StudentLowerEnvCfg
+):
+    """BASE_V2 support projection with a bounded symmetric wheel residual.
+
+    The BASE_V2 acceptance run intentionally froze the wheel residual.  P1.3
+    then showed that the analytic wheel command alone cannot remove all
+    left/right yaw bias or braking transients.  This branch preserves the
+    signed leg-pair projection and grants PPO only a side-averaged wheel
+    residual, so it can learn a command-conditioned correction without
+    reopening four independent wheel sign conventions.  No USD, contact,
+    actuator, or physical-limit setting is changed here.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.rewards.teacher_ensemble_match.weight = 0.0
+        self.actions.wheel_vel.residual_scale = 0.10
+        self.actions.wheel_vel.residual_projection = "side_average"
+
+
+@configclass
+class PhysicalSafeCommandBaseV2TeacherWheelStudentLowerEnvCfg(
+    PhysicalSafeCommandBaseV2StudentLowerEnvCfg
+):
+    """BASE_V2 with a privileged signed yaw teacher for wheel residuals.
+
+    The failed side-average branch allowed PPO to inject common-mode wheel
+    speed.  This branch instead uses a yaw-only action projection and a
+    measured-rate teacher target during training.  The teacher is supplied by
+    ``MultiTeacherVecEnv`` and is absent at deployment, so the resulting
+    checkpoint is still evaluated as a student policy.  No USD/contact,
+    actuator, or physical-limit setting is changed.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.rewards.teacher_ensemble_match.weight = 0.25
+        self.rewards.teacher_ensemble_match.params["sigma"] = 0.15
+        self.actions.wheel_vel.residual_scale = 0.03
+        self.actions.wheel_vel.residual_projection = "yaw_only"
+        self.actions.wheel_vel.teacher_residual_enabled = True
+
+
+@configclass
+class PhysicalSafeCommandBaseV2TeacherWheelStudentV2LowerEnvCfg(
+    PhysicalSafeCommandBaseV2TeacherWheelStudentLowerEnvCfg
+):
+    """Yaw-authority continuation with a still-bounded learned differential.
+
+    Multi-seed evaluation showed that the 0.03 rad/s residual scale was too
+    small: positive yaw passed 9/12 but negative yaw only 3/12.  The policy
+    remains restricted to the yaw-only symmetry subspace; this continuation
+    only widens that learned residual to 0.12 rad/s and enables the existing
+    measured-wheel-speed brake.  It does not change the robot asset, contacts,
+    actuator effort limits, or the upper HRL contract.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.wheel_vel.residual_scale = 0.12
+        self.actions.wheel_vel.actual_speed_limit = 4.0
+        self.actions.wheel_vel.actual_speed_brake_margin = 0.75
+        self.rewards.teacher_ensemble_match.weight = 0.50
+
+
+@configclass
+class PhysicalSafeCommandLegOnlyRateLimitedStudentLowerEnvCfg(
+    PhysicalSafeCommandLegOnlyStudentLowerEnvCfg
+):
+    """Leg-only student with a fixed action-space target trust region."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.leg_pos.target_rate_limit_enabled = True
+        self.actions.leg_pos.max_target_delta = 0.03
+
+
+@configclass
+class PhysicalSafeCommandLegOnlyCoordStudentLowerEnvCfg(
+    PhysicalSafeCommandLegOnlyStudentLowerEnvCfg
+):
+    """Leg-only student plus a fixed command-conditioned hip symmetry term."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.leg_pos.turn_coordination_enabled = True
+        self.actions.leg_pos.turn_hip_offset_gain = 0.08
+        self.actions.leg_pos.turn_hip_offset_limit = 0.08
+        self.actions.leg_pos.turn_signal_smoothing = 0.20
+
+
+@configclass
+class PhysicalSafeCommandProjectedJointStudentLowerEnvCfg(
+    PhysicalSafeCommandJointStudentLowerEnvCfg
+):
+    """Joint student with a symmetry-preserving wheel residual projection."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions.wheel_vel.residual_projection = "side_average"
+
+
+@configclass
 class PhysicalSafeGain3LowerEnvCfg(PhysicalSafeLowerEnvCfg):
     """Bounded yaw-authority ablation below the rejected gain-8 regime."""
 
